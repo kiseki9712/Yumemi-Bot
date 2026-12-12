@@ -1,0 +1,170 @@
+name: Publish WebUI Dist
+
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - "dashboard/**"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-webui-dist-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-24.04
+    environment: webui
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+
+      - name: Verify dashboard version is ahead of all published stable releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-project --with packaging python - <<'PY'
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          import json
+          import re
+          import time
+
+          from packaging.version import InvalidVersion, Version
+
+          base_version = str(json.loads(Path("dashboard/package.json").read_text(encoding="utf-8"))["version"]).strip()
+          if re.fullmatch(r"\d+\.\d+\.\d+", base_version) is None:
+              raise SystemExit(f"dashboard/package.json 版本号必须为正式 x.y.z 序列（如 1.10.10），当前为: {base_version}")
+          target = Version(base_version)
+
+          data = None
+          last_error = None
+          for attempt in range(1, 4):
+              try:
+                  req = Request("https://pypi.org/pypi/maibot-dashboard/json", headers={"User-Agent": "MaiBot-CI"})
+                  with urlopen(req, timeout=30) as resp:
+                      data = json.load(resp)
+                  break
+              except HTTPError as exc:
+                  if exc.code == 404:
+                      data = {"releases": {}}
+                      break
+                  last_error = exc
+              except Exception as exc:
+                  last_error = exc
+              if attempt < 3:
+                  time.sleep(5)
+          if data is None:
+              raise SystemExit(f"检查 PyPI maibot-dashboard 发布列表失败: {last_error}")
+
+          stable_versions = []
+          for raw_ver, files in data.get("releases", {}).items():
+              if not files or all(f.get("yanked", False) for f in files):
+                  continue
+              try:
+                  parsed = Version(raw_ver)
+              except InvalidVersion:
+                  continue
+              if not parsed.is_prerelease and not parsed.is_devrelease:
+                  stable_versions.append(parsed)
+
+          latest_stable = max(stable_versions) if stable_versions else None
+          if latest_stable is not None and latest_stable >= target:
+              raise SystemExit(
+                  f"PyPI 已存在正式版 maibot-dashboard=={latest_stable}（>= 当前 dashboard/package.json 的 {target}）；"
+                  f"请先将 dev 分支的 dashboard/package.json 推进到高于 {latest_stable} 的未发布版本号，避免 PEP 440 排序倒挂"
+              )
+          print(f"版本号校验通过：目标序列 {target} 严格高于 PyPI 最新正式版 {latest_stable}")
+          PY
+
+      - name: Setup Dashboard (Bun + Cache)
+        uses: ./.github/actions/setup-dashboard
+
+      - name: Type check dashboard
+        working-directory: dashboard
+        run: bun run typecheck
+
+      - name: Lint dashboard
+        working-directory: dashboard
+        run: bun run lint
+
+      - name: Test dashboard
+        working-directory: dashboard
+        run: bun run test:run
+
+      - name: Build dashboard
+        working-directory: dashboard
+        run: bun run build
+
+      - name: Prepare dist package
+        id: package_version
+        run: |
+          set -euo pipefail
+
+          rm -rf .webui_dist_pkg
+          mkdir -p .webui_dist_pkg/maibot_dashboard/dist
+          BASE_VERSION=$(python3 -c "import json; print(json.load(open('dashboard/package.json', encoding='utf-8'))['version'])")
+          TODAY=$(date -u +%Y%m%d)
+          WEBUI_VERSION="${BASE_VERSION}.dev${TODAY}${GITHUB_RUN_NUMBER}"
+          echo "webui_version=${WEBUI_VERSION}" >> "$GITHUB_OUTPUT"
+          cat > .webui_dist_pkg/pyproject.toml <<EOF
+          [project]
+          name = "maibot-dashboard"
+          version = "${WEBUI_VERSION}"
+          description = "MaiBot WebUI static assets"
+          readme = "README.md"
+          requires-python = ">=3.10"
+
+          [build-system]
+          requires = ["setuptools>=80.9.0", "wheel"]
+          build-backend = "setuptools.build_meta"
+
+          [tool.setuptools]
+          include-package-data = true
+
+          [tool.setuptools.packages.find]
+          where = ["."]
+          include = ["maibot_dashboard"]
+          exclude = ["maibot_dashboard.dist*"]
+
+          [tool.setuptools.package-data]
+          maibot_dashboard = ["dist/**"]
+          EOF
+          cat > .webui_dist_pkg/README.md <<'EOF'
+          # MaiBot WebUI Dist
+
+          该包仅包含 MaiBot WebUI 的前端构建产物（dist）。
+          EOF
+          cat > .webui_dist_pkg/maibot_dashboard/__init__.py <<'EOF'
+          from .resources import get_dist_path
+
+          __all__ = ["get_dist_path"]
+          EOF
+          cat > .webui_dist_pkg/maibot_dashboard/resources.py <<'EOF'
+          from pathlib import Path
+
+          def get_dist_path() -> Path:
+              return Path(__file__).parent / "dist"
+          EOF
+          cp -a dashboard/dist/. .webui_dist_pkg/maibot_dashboard/dist/
+
+      - name: Build and publish
+        working-directory: .webui_dist_pkg
+        env:
+          UV_INDEX: https://pypi.org/simple
+          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          uv build
+          uvx twine check --strict dist/*
+          uvx twine upload -u __token__ -p "$PYPI_API_TOKEN" dist/*

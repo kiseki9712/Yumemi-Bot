@@ -1,0 +1,55 @@
+# MaiBot v1.4.10 宿主目录 overlay。安装器把 api_key_env 映射到宿主 api_key。
+[inner]
+version = "3.0.0"
+
+[[api_providers]]
+name = "yumemi-deepseek"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+client_type = "openai"
+auth_type = "bearer"
+reasoning_parse_mode = "native"
+tool_argument_parse_mode = "strict"
+timeout = 40
+max_retry = 1
+
+[[api_providers]]
+name = "yumemi-dashscope"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_key_env = "DASHSCOPE_API_KEY"
+client_type = "openai"
+auth_type = "bearer"
+timeout = 15
+max_retry = 1
+
+[[models]]
+name = "yumemi-flash-quick"
+model_identifier = "deepseek-flash"
+model_type = "llm"
+api_provider = "yumemi-deepseek"
+visual = true
+send_temperature = false
+extra_params = { thinking = { type = "disabled" } }
+
+[[models]]
+name = "yumemi-flash-think"
+model_identifier = "deepseek-flash"
+model_type = "llm"
+api_provider = "yumemi-deepseek"
+visual = true
+send_temperature = false
+extra_params = { thinking = { type = "enabled" }, reasoning_effort = "high" }
+
+[[models]]
+name = "yumemi-embedding-v4"
+model_identifier = "text-embedding-v4"
+model_type = "embedding"
+api_provider = "yumemi-dashscope"
+price_in = 0.5
+extra_params = { dimensions = 1024, encoding_format = "float" }
+
+[web.services.yumemi-deepseek-web]
+adapter = "deepseek"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+timeout = 12.0

@@ -1,0 +1,48 @@
+# MaiBot v1.4.10 实例任务 overlay。已有任务仅在空列表或显式 --select 时切换。
+[inner]
+version = "1.17.30"
+
+[web]
+preview_chars = 4000
+
+[model_task_config.replyer]
+model_list = ["yumemi-flash-quick"]
+max_tokens = 1024
+hard_timeout = 25.0
+
+[model_task_config.planner]
+model_list = ["yumemi-flash-think"]
+max_tokens = 4096
+hard_timeout = 40.0
+
+[model_task_config.memory]
+model_list = ["yumemi-flash-think"]
+max_tokens = 4096
+hard_timeout = 40.0
+
+[model_task_config.utils]
+model_list = ["yumemi-flash-quick"]
+max_tokens = 2048
+hard_timeout = 20.0
+
+[model_task_config.fast_model]
+model_list = ["yumemi-flash-quick"]
+max_tokens = 768
+hard_timeout = 12.0
+
+[model_task_config.learner]
+model_list = ["yumemi-flash-think"]
+max_tokens = 4096
+hard_timeout = 40.0
+
+[model_task_config.vlm]
+model_list = ["yumemi-flash-quick"]
+max_tokens = 1536
+hard_timeout = 25.0
+
+[model_task_config.embedding]
+model_list = ["yumemi-embedding-v4"]
+hard_timeout = 15.0
+
+[model_task_config.web_search]
+model_list = ["yumemi-deepseek-web"]

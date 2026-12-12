@@ -1,0 +1,57 @@
+name: Check WebUI
+
+on:
+  pull_request:
+    paths:
+      - "dashboard/**"
+      - ".github/actions/setup-dashboard/**"
+      - ".github/workflows/check-webui.yml"
+  push:
+    branches:
+      - main
+      - dev
+    paths:
+      - "dashboard/**"
+      - ".github/actions/setup-dashboard/**"
+      - ".github/workflows/check-webui.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: check-webui-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Dashboard (Bun + Cache)
+        uses: ./.github/actions/setup-dashboard
+
+      - name: Type check
+        working-directory: dashboard
+        run: bun run typecheck
+
+      - name: Lint
+        working-directory: dashboard
+        run: bun run lint
+
+      - name: Test
+        working-directory: dashboard
+        run: bun run test:run
+
+      - name: Build
+        working-directory: dashboard
+        run: bun run build
+
+      - name: Build Electron
+        working-directory: dashboard
+        run: |
+          bun run electron:build
+          bun run electron:verify

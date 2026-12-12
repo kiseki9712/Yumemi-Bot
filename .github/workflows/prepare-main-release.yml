@@ -1,0 +1,391 @@
+name: Prepare Main Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      allow_large_jump:
+        description: '允许异常大跨度版本号（仅在明确跨大版本发布时勾选）'
+        required: false
+        default: false
+        type: boolean
+
+env:
+  # GitHub 运行器优先使用官方 PyPI，项目保留国内运行的混合源配置。
+  UV_INDEX: https://pypi.org/simple
+
+concurrency:
+  group: prepare-main-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+  statuses: write
+  id-token: write
+
+jobs:
+  preflight:
+    name: Release Preflight Checks
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      dev_sha: ${{ steps.checkout-sha.outputs.sha }}
+    steps:
+      - name: Check out dev
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Record tested dev commit SHA
+        id: checkout-sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+
+      - name: Set up Node for Pyright
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache Pyright npm package
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: pyright-1.1.410-${{ runner.os }}
+
+      - name: Validate release version, monotonicity, changelog, dependency sync, and package audit
+        env:
+          ALLOW_LARGE_JUMP: ${{ inputs.allow_large_jump && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          git fetch origin main:refs/remotes/origin/main --tags
+          git fetch --prune origin '+refs/heads/release/*:refs/remotes/origin/release/*' || true
+          ARGS=()
+          if [ "$ALLOW_LARGE_JUMP" = "true" ]; then
+            ARGS+=(--allow-large-jump)
+          fi
+          uv run --isolated --no-project --with packaging --with tomlkit python .github/scripts/release_preflight.py "${ARGS[@]}"
+
+      - name: Install Python dependencies
+        run: uv sync --group dev
+
+      - name: Run Ruff check
+        uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.15.11"
+          args: "check --output-format=github"
+
+      - name: Run Pyright
+        run: npx --yes pyright@1.1.410
+
+      - name: Run full pytest suite
+        run: uv run pytest -q pytests/ .github/scripts/
+
+      - name: Setup Dashboard (Bun + Cache)
+        uses: ./.github/actions/setup-dashboard
+
+      - name: Run WebUI checks and build
+        working-directory: dashboard
+        run: |
+          bun run typecheck
+          bun run lint
+          bun run test:run
+          bun run build
+
+  prepare-dashboard-release:
+    name: Prepare Dashboard Stable Release
+    needs: preflight
+    runs-on: ubuntu-24.04
+    environment: webui
+    outputs:
+      version: ${{ steps.release-branch.outputs.version }}
+      commit: ${{ steps.push-release.outputs.commit }}
+    steps:
+      - name: Check out verified dev commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preflight.outputs.dev_sha }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.0'
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+
+      - name: Prepare idempotent release branch
+        id: release-branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main:refs/remotes/origin/main --tags
+          VERSION=$(uv run --no-project --with packaging --with tomlkit python -c "import sys; sys.path.insert(0, '.github/scripts'); from pathlib import Path; from release_version import parse_stable_version, read_pyproject_version; print(parse_stable_version(str(read_pyproject_version(Path('pyproject.toml')))))")
+          if git show-ref --verify --quiet "refs/tags/v$VERSION"; then
+            echo "Tag v$VERSION 已存在，停止准备发布分支" >&2
+            exit 1
+          fi
+          BRANCH="release/$VERSION"
+          DEV_SHA=$(git rev-parse HEAD)
+          FORCE_PUSH="false"
+          OLD_REMOTE_SHA=""
+
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null 2>&1; then
+            MERGED_PR=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --state merged --json number --jq '.[0].number // empty')
+            if [ -n "$MERGED_PR" ]; then
+              echo "发布分支 $BRANCH 已有已合并 PR #$MERGED_PR，禁止覆盖" >&2
+              exit 1
+            fi
+            git fetch origin "$BRANCH"
+            OLD_REMOTE_SHA=$(git rev-parse FETCH_HEAD)
+            SAME_BASE="false"
+            if [ "$OLD_REMOTE_SHA" = "$DEV_SHA" ]; then
+              SAME_BASE="true"
+            elif PARENT_SHA=$(git rev-parse "${OLD_REMOTE_SHA}^1" 2>/dev/null) && [ "$PARENT_SHA" = "$DEV_SHA" ]; then
+              CHANGED_FILES=$(git diff --name-only "$DEV_SHA" "$OLD_REMOTE_SHA" | sort)
+              EXTRA_FILES=$(printf '%s\n' "$CHANGED_FILES" | grep -Ev '^(pyproject\.toml|requirements\.txt)$' || true)
+              if [ -z "$EXTRA_FILES" ]; then
+                SAME_BASE="true"
+              fi
+            fi
+
+            if [ "$SAME_BASE" = "true" ]; then
+              # 同一 dev 提交上的纯粹重试：沿用原发布分支，保证完全幂等不产生新 SHA。
+              git checkout -B "$BRANCH" "$OLD_REMOTE_SHA"
+            else
+              # dev 已推入新修复（如 lint/测试/缺陷修复）：基于最新 dev 重建未合并的发布分支。
+              git checkout -B "$BRANCH" "$DEV_SHA"
+              FORCE_PUSH="true"
+            fi
+          else
+            git checkout -B "$BRANCH" "$DEV_SHA"
+          fi
+
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "force_push=$FORCE_PUSH" >> "$GITHUB_OUTPUT"
+          echo "old_remote_sha=$OLD_REMOTE_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Read Dashboard stable version
+        id: dashboard-version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          VERSION=$(python -c "import json; print(json.load(open('dashboard/package.json'))['version'])")
+          uv run --no-project --with packaging python -c "from packaging.version import Version; version = Version('${VERSION}'); assert not version.is_prerelease, f'{version} 不是正式版本'"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          PUBLISHED=$(uv run --no-project --with packaging python - "$VERSION" <<'PY'
+          import json
+          import sys
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          version = sys.argv[1]
+          req = Request(f"https://pypi.org/pypi/maibot-dashboard/{version}/json", headers={"User-Agent": "MaiBot-release"})
+          try:
+              with urlopen(req, timeout=30) as resp:
+                  data = json.load(resp)
+          except HTTPError as exc:
+              if exc.code == 404:
+                  print("false")
+                  raise SystemExit(0)
+              raise
+          filenames = [str(item.get("filename", "")) for item in data.get("urls", []) if isinstance(item, dict)]
+          has_whl = any(name.endswith(".whl") for name in filenames)
+          has_sdist = any(name.endswith(".tar.gz") for name in filenames)
+          # 只有 wheel 与 sdist 均已在 PyPI 完整存在时才跳过上传；半途只传了单个文件时继续用 --skip-existing 补齐。
+          print("true" if (has_whl and has_sdist) else "false")
+          PY
+          )
+          echo "published=${PUBLISHED}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Dashboard (Bun + Cache)
+        if: steps.dashboard-version.outputs.published == 'false'
+        uses: ./.github/actions/setup-dashboard
+
+      - name: Build Dashboard
+        if: steps.dashboard-version.outputs.published == 'false'
+        working-directory: dashboard
+        run: bun run build
+
+      - name: Prepare Dashboard package
+        if: steps.dashboard-version.outputs.published == 'false'
+        shell: bash
+        env:
+          WEBUI_VERSION: ${{ steps.dashboard-version.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          rm -rf .webui_dist_pkg
+          mkdir -p .webui_dist_pkg/maibot_dashboard/dist
+          cat > .webui_dist_pkg/pyproject.toml <<EOF
+          [project]
+          name = "maibot-dashboard"
+          version = "${WEBUI_VERSION}"
+          description = "MaiBot WebUI static assets"
+          readme = "README.md"
+          requires-python = ">=3.10"
+
+          [build-system]
+          requires = ["setuptools>=80.9.0", "wheel"]
+          build-backend = "setuptools.build_meta"
+
+          [tool.setuptools]
+          include-package-data = true
+
+          [tool.setuptools.packages.find]
+          where = ["."]
+          include = ["maibot_dashboard"]
+          exclude = ["maibot_dashboard.dist*"]
+
+          [tool.setuptools.package-data]
+          maibot_dashboard = ["dist/**"]
+          EOF
+          cat > .webui_dist_pkg/README.md <<'EOF'
+          # MaiBot WebUI Dist
+
+          该包仅包含 MaiBot WebUI 的前端构建产物（dist）。
+          EOF
+          cat > .webui_dist_pkg/maibot_dashboard/__init__.py <<'EOF'
+          from .resources import get_dist_path
+
+          __all__ = ["get_dist_path"]
+          EOF
+          cat > .webui_dist_pkg/maibot_dashboard/resources.py <<'EOF'
+          from pathlib import Path
+
+          def get_dist_path() -> Path:
+              return Path(__file__).parent / "dist"
+          EOF
+          cp -a dashboard/dist/. .webui_dist_pkg/maibot_dashboard/dist/
+
+      - name: Publish Dashboard stable package
+        if: steps.dashboard-version.outputs.published == 'false'
+        working-directory: .webui_dist_pkg
+        env:
+          UV_INDEX: https://pypi.org/simple
+          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          uv build
+          uvx twine check --strict dist/*
+          uvx twine upload --skip-existing -u __token__ -p "$PYPI_API_TOKEN" dist/*
+
+      - name: Update stable dependency declarations
+        run: |
+          uv run --no-project --with packaging --with tomlkit python .github/scripts/update_dashboard_stable_dependency.py
+
+      - name: Verify runtime dependencies
+        env:
+          UV_NO_CACHE: "1"
+        run: uv sync --no-dev --no-install-project
+
+      - name: Commit release dependency update
+        shell: bash
+        env:
+          DASHBOARD_VERSION: ${{ steps.dashboard-version.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- pyproject.toml requirements.txt; then
+            echo "Dashboard 正式版依赖已就绪"
+            exit 0
+          fi
+
+          # 仅推送发布分支，dev 继续使用开发版依赖。
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pyproject.toml requirements.txt
+          git commit -m "chore: 准备 Dashboard 正式版 ${DASHBOARD_VERSION}"
+
+      - name: Record release commit and validation status
+        id: push-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: ${{ steps.release-branch.outputs.branch }}
+          FORCE_PUSH: ${{ steps.release-branch.outputs.force_push }}
+          OLD_REMOTE_SHA: ${{ steps.release-branch.outputs.old_remote_sha }}
+        run: |
+          set -euo pipefail
+          # 即使无需修改依赖，新发布分支也必须推送到远端；dev 推进后使用 force-with-lease 幂等更新未合并发布分支。
+          if [ "$FORCE_PUSH" = "true" ]; then
+            git push --force-with-lease="refs/heads/${RELEASE_BRANCH}:${OLD_REMOTE_SHA}" origin "HEAD:${RELEASE_BRANCH}"
+          else
+            git push origin "HEAD:${RELEASE_BRANCH}"
+          fi
+          COMMIT=$(git rev-parse HEAD)
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" \
+            -f state=pending -f context='Release validation' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: Create or update release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: ${{ steps.release-branch.outputs.branch }}
+        run: |
+          set -euo pipefail
+
+          uv run --no-project --with packaging --with tomlkit python - <<'PY'
+          from pathlib import Path
+          import json
+          import os
+          import sys
+          import tomllib
+
+          sys.path.insert(0, str(Path(".github/scripts").resolve()))
+          from maibot_release import release_notes
+
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          dashboard_version = json.loads(Path("dashboard/package.json").read_text(encoding="utf-8"))["version"]
+          notes = release_notes(Path("changelogs/changelog.md").read_text(encoding="utf-8"), version)
+          run_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          body = (
+              notes
+              + "\n## 验证\n\n"
+              + f"- [Prepare Main Release]({run_url}) 已完成 WebUI 正式版准备、依赖更新及安装验证。\n"
+              + "- 本 PR 自动进行构建与安装验证；合并后自动上传 PyPI 并创建 GitHub Release。\n"
+          )
+          Path(os.environ["RUNNER_TEMP"], "main-release-pr.md").write_text(body, encoding="utf-8")
+          Path(os.environ["RUNNER_TEMP"], "main-release-title.txt").write_text(
+              f"feat: 发布 {version} 与 WebUI {dashboard_version}", encoding="utf-8"
+          )
+          PY
+          PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$RELEASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          TITLE=$(cat "$RUNNER_TEMP/main-release-title.txt")
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/main-release-pr.md"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$RELEASE_BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/main-release-pr.md"
+          fi
+
+  validate-release:
+    needs: prepare-dashboard-release
+    # GITHUB_TOKEN 创建的 PR 不触发 pull_request；显式复用同一验证流程。
+    uses: ./.github/workflows/publish-maibot.yml
+    with:
+      version: ${{ needs.prepare-dashboard-release.outputs.version }}
+      ref: ${{ needs.prepare-dashboard-release.outputs.commit }}
+      publish: false
+      report_commit: ${{ needs.prepare-dashboard-release.outputs.commit }}

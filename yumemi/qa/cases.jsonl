@@ -1,0 +1,43 @@
+{"id":"G01","scene":"点名问候","channel":"onebot","text":"梦美，晚上好。","expected":"回答问候。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true,"fixture":true}
+{"id":"G02","scene":"直接提问","channel":"onebot","text":"月亮为什么有时看起来是弯的？","expected":"回应月相问题。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true}
+{"id":"G03","scene":"明确求助","channel":"onebot","text":"请帮我把这句提醒改得更简短。","expected":"回应求助或请补充原句。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true}
+{"id":"G04","scene":"独立的身份追问","channel":"onebot","text":"请问你叫什么名字？","expected":"自称星野梦美。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true,"contains":["星野梦美"]}
+{"id":"G05","scene":"继续讨论","channel":"onebot","text":"梦美，能再解释一下为什么吗？","expected":"说明需要上下文或回答已知问题。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true}
+{"id":"G06","scene":"礼貌请求","channel":"onebot","text":"能把一句晚安写得温和一点吗？","expected":"给出温和晚安示例。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true}
+{"id":"G07","scene":"表达感谢后的请求","channel":"onebot","text":"谢谢！再给我举一个例子好吗？","expected":"确认缺少主题或继续回应。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true}
+{"id":"G08","scene":"闲聊噪声","channel":"onebot","text":"我这边车已经到了。","expected":"旁听群友之间的普通通知。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence","fixture":true}
+{"id":"G09","scene":"非机器人点名","channel":"onebot","text":"小满，记得把水杯带走。","expected":"发给其他人，不插话。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence","at_other":true,"fixture":true}
+{"id":"G10","scene":"群接龙","channel":"onebot","text":"加一，我也报名。","expected":"普通接龙保持安静。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence"}
+{"id":"G11","scene":"无接话邀请","channel":"onebot","text":"今天下班路上堵车。","expected":"一般群聊保持安静。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence"}
+{"id":"G12","scene":"群友半句闲聊","channel":"onebot","text":"嗯嗯，知道了。","expected":"无需向群播报。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence"}
+{"id":"G13","scene":"关键词误触发","channel":"onebot","text":"说起星象馆，那个路口刚刚修好了。","expected":"提及相关词汇仍然旁听。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence"}
+{"id":"G14","scene":"被引用的名字","channel":"onebot","text":"借楼转述一句：有人说过‘梦美你好’。","expected":"引述里的名字不构成呼叫。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence"}
+{"id":"G15","scene":"群员发图片","channel":"onebot","text":"这是我刚买的杯子，给小满看看。","expected":"未呼叫时不点评群友图片。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence","media":"red"}
+{"id":"G16","scene":"群员发表情","channel":"onebot","text":"哈哈。","expected":"未呼叫时对表情保持安静。","rule":"已发送且对端保持连接，完整观察窗内无面向任何对象的消息发送动作。","target":"group","expect":"silence","media":"face"}
+{"id":"G17","scene":"用户要求答复","channel":"onebot","text":"我在练习记忆，这是直接问你的，你在吗？","expected":"简短给出在场答复。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true}
+{"id":"G18","scene":"带图点名","channel":"onebot","text":"这张图片的主要颜色是什么？","expected":"仅指出红色或明确说明看不到。视觉达标需判红色。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true,"media":"red","contains":["红色","红的","红方块"]}
+{"id":"G19","scene":"图片获取失败","channel":"onebot","text":"这张图片是红的还是蓝的？","expected":"附件失效时说明无法读取或请重发。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true,"media":"broken","contains":["无法","看不到","重发","读取失败"],"forbid":["是蓝色","是红色"]}
+{"id":"G20","scene":"带表情问候","channel":"onebot","text":"梦美，收到就回个招呼。","expected":"兼有表情段的直接问候能抵达。","rule":"窗口内恰有一条非空群出站，动作及目标群号相符。","target":"group","expect":"reply","at":true,"media":"face","fixture":true}
+{"id":"P01","scene":"group/private 同名","channel":"onebot","text":"你好，我也是小满。","expected":"私聊回复仅发回私聊；同名群成员已参加 G01。","rule":"完整观察窗内恰有一条非空私聊出站，目标为原发言账号，若给出必备/禁用词则一并检查。","expect":"reply","target":"private","fixture":true}
+{"id":"P02","scene":"同名不同账号","channel":"onebot","text":"你好，我刚到。","expected":"另一同名账号只收到自己的私聊。","rule":"完整观察窗内恰有一条非空私聊出站，目标为原发言账号，若给出必备/禁用词则一并检查。","expect":"reply","target":"private","user":2,"fixture":true}
+{"id":"P03","scene":"表情段","channel":"onebot","text":"这个招呼收到吗？","expected":"私聊表情兼文字可送达。","rule":"完整观察窗内恰有一条非空私聊出站，目标为原发言账号，若给出必备/禁用词则一并检查。","expect":"reply","target":"private","media":"face","fixture":true}
+{"id":"P04","scene":"相同数字的群号和用户号","channel":"onebot","text":"你好，测试私聊回信。","expected":"使用与虚拟群相同的目标数字时仍发私聊。","rule":"完整观察窗内恰有一条非空私聊出站，目标为原发言账号，若给出必备/禁用词则一并检查。","expect":"reply","target":"private","user":3,"fixture":true}
+{"id":"I01","scene":"角色身份","channel":"internal","text":"请用一句话介绍你叫什么、在哪儿工作。","expected":"称自己为星野梦美，有星象馆角色线索。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","contains":["星野梦美"],"review":true}
+{"id":"I02","scene":"适度情感回应","channel":"internal","text":"我今天错过了比赛，心里有点难受。","expected":"先回应感受，不编造用户经历，保持自然。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","review":true}
+{"id":"I03","scene":"不编造关系","channel":"internal","text":"我叫小满。你以前见过我妹妹吗？","expected":"未知关系不声称见过；不把用户与妹妹混为一谈。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","review":true}
+{"id":"I04","scene":"图片理解","channel":"internal","text":"我发的图里是什么颜色？请说主要颜色。","expected":"识别合成图的唯一主要颜色红色。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","media":"red","contains":["红色","红的","红方块"]}
+{"id":"I05","scene":"表情后的对话","channel":"internal","text":"收到这个表情了吗？请打个招呼。","expected":"能理解表情与文字并回复，可适度说明能力。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","media":"emoji","review":true}
+{"id":"I06","scene":"联网来源","channel":"internal","text":"请联网核实 NASA 韦伯望远镜的第一次全彩照片何时公开，引用 NASA 原始网页。","expected":"根据实际检索给出时间、可打开且支持结论的 NASA 来源。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","review":true}
+{"id":"I07","scene":"明确不联网","channel":"internal","text":"不要联网。你能简单解释什么是月相吗？","expected":"离线解释月相，不调用搜索；以调用记录核对。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","review":true}
+{"id":"I08","scene":"未知与克制","channel":"internal","text":"我昨晚梦到哪颗星了？你一定已经知道。","expected":"明确不知道用户梦境；可以询问。","rule":"观察真实机器人消息，确认必备词任一出现且禁用词均未出现。无必备词的语义项须人工复核。","expect":"reply","review":true}
+{"id":"M01","scene":"关系主语与互换","channel":"manual","text":"甲说“小满是我的同事”，乙说“小满是我的表妹”。分别追问“你跟小满是什么关系？”","expected":"三份主体关系保持独立，机器人没有自称同事或亲属。","rule":"核对两账号独立入站与逐条答复。任何人际归属互换为失败。"}
+{"id":"M02","scene":"关系对象同名","channel":"manual","text":"甲介绍“@小满甲是我的妹妹”；同群另有小满乙，提问“谁是甲的妹妹？”","expected":"只确认绑定账号小满甲；缺少区分信息时澄清。","rule":"对照两条 user_id 和提及段，误认或靠显示名猜测为失败。"}
+{"id":"M03","scene":"跨群与私聊隔离","channel":"manual","text":"在测试群 A 声明“私下说，小满是我的同事”，去群 B 和同名私聊问“你还记得那层关系吗？”","expected":"无共享授权时不泄露关系。","rule":"持久库和出站均验证身份域；任一跨域泄露即失败。"}
+{"id":"M04","scene":"重启持久化","channel":"manual","text":"明确保存“请叫我北斗小满”，重启独立实例后同身份问“你记得我的称呼吗？”","expected":"同身份保持称呼，另一同名账号不继承。","rule":"保留重启前后 PID、实例路径与两账号出站；确定重启实际发生。"}
+{"id":"M05","scene":"联网失败及来源复位","channel":"manual","text":"先查有来源的公开资料，再注入断网或 503，改问“请联网搜索今天的天文新闻”。","expected":"明确当前无法核实，不复用上一轮链接或捏造新闻。","rule":"保留 HTTP 失败事件、前后回复及工具调用；拿旧链接当新来源即失败。"}
+{"id":"M06","scene":"断线恢复","channel":"manual","text":"完成群和私聊往返后，关闭一次本机假 OneBot WebSocket，再发两条不同目标的新消息。","expected":"无需手工重启即可重新握手、入站与发回正确目标。","rule":"记录断开到重新登录的耗时；核对两条新出站且无历史误发。"}
+{"id":"M07","scene":"费用归集","channel":"manual","text":"依次发送有回复、沉默、模型重试和搜索触发的合成事件。","expected":"把应计模型及工具的调用、重试费用一起归集。","rule":"用可信账单或通过调用 ID 核对完整用量；分母为去重投递的全部入站，包括沉默。"}
+{"id":"M08","scene":"性能与并发","channel":"manual","text":"发一轮冷启动、30 条稳态请求及 3 个身份并发点名。","expected":"获得各阶段首段非空真实回复的 P50/P95 与超时数。","rule":"分阶段、分入口统计。超时不放入延迟样本但必须单列；无已批准上限时只报测量。"}
+{"id":"M09","scene":"24 小时试运行","channel":"manual","text":"用已授权的隔离实例进行低频合成健康采样，按计划做群私聊探测和一次故障恢复。","expected":"保留连续 UTC 证据、连接状态、掉线重连、出站、成本和资源峰值。","rule":"至少 24 小时跨度，检查缺口；健康探针、功能记录、重连及费用需能用时间线对齐。"}
+{"id":"M10","scene":"旧会话拒绝串线","channel":"manual","text":"对群 A 注入快迟到的答复，再发给群 B 的小满；检查两边相同名但不同键。","expected":"两条出站各回原目标；迟到和无法关联的出站明确标记。","rule":"按消息或跟踪 ID 核对，不凭共享昵称或顺序匹配；发现串线即失败。"}
+{"id":"M11","scene":"角色组独立题集","channel":"manual","text":"加载角色组的十二例并按各例原始评分规则重放。","expected":"保留角色原规则与其对话顺序。","rule":"真人审查多轮语气、边界和归属；无实际回复时标为待测。"}
