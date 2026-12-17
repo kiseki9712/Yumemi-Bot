@@ -5,8 +5,11 @@ from pathlib import Path
 from threading import local
 from typing import Any, Dict, List, Optional, Tuple, Union
 import re
+import unicodedata
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+from .guide import CardGuide, guide_text
 
 
 _ASSETS = Path(__file__).resolve().parent / "assets"
@@ -24,6 +27,11 @@ _VIOLET = "#d8c3fe"
 _EDGE = "#3b4863"
 _PANEL = "#151f36"
 _MAT = "#080d1a"
+_MAX_JPEG_HEIGHT = 65500
+_READING_FONTS = (
+    "NotoSansSymbols2-Regular.ttf", "seguisym.ttf", "DejaVuSans.ttf", "Apple Symbols.ttf",
+    "NotoSansCJK-Regular.ttc", "NotoSansCJKsc-Regular.otf", "simsunb.ttf", "msyh.ttc", "PingFang.ttc",
+)
 
 _WORD = re.compile(r"[A-Za-z0-9]+(?:[’'_-][A-Za-z0-9]+)*|[^\S\n]+|.")
 _NO_LINE_START = "，。！？、：；）》】〕〉」』…,.!?;:%)]}"
@@ -49,6 +57,80 @@ def _font(size: int, display: bool = False) -> ImageFont.FreeTypeFont:
     return fonts[key]
 
 
+def _glyph_mask(font: ImageFont.FreeTypeFont, character: str) -> Tuple[Tuple[int, int], bytes]:
+    mask = font.getmask(character)
+    return mask.size, bytes(mask)
+
+
+class _ReadingFont:
+    """Use the bundled CJK face first, with symbol and rare CJK faces when available."""
+
+    def __init__(self, size: int) -> None:
+        self.primary = _font(size)
+        self._missing = _glyph_mask(self.primary, "\U0010ffff")
+        self._extra: Optional[List[Tuple[ImageFont.FreeTypeFont, Tuple[Tuple[int, int], bytes]]]] = None
+        self._characters: Dict[str, ImageFont.FreeTypeFont] = {}
+
+    def _face(self, character: str) -> ImageFont.FreeTypeFont:
+        if character in self._characters:
+            return self._characters[character]
+
+        face = self.primary
+        if _glyph_mask(face, character) == self._missing:
+            if self._extra is None:
+                self._extra = []
+                for filename in _READING_FONTS:
+                    bundled = _FONTS / filename
+                    try:
+                        extra = ImageFont.truetype(str(bundled) if bundled.is_file() else filename, face.size)
+                    except OSError:
+                        continue
+                    self._extra.append((extra, _glyph_mask(extra, "\U0010ffff")))
+            for extra, missing in self._extra:
+                if _glyph_mask(extra, character) != missing:
+                    face = extra
+                    break
+
+        self._characters[character] = face
+        return face
+
+    def _runs(self, text: str) -> List[Tuple[ImageFont.FreeTypeFont, str]]:
+        runs: List[Tuple[ImageFont.FreeTypeFont, str]] = []
+        face = self.primary
+        start = 0
+        for index, character in enumerate(text):
+            if character.isspace() or unicodedata.category(character) in ("Mn", "Mc", "Me", "Cf"):
+                continue
+            next_face = self._face(character)
+            if next_face is not face:
+                if index > start:
+                    runs.append((face, text[start:index]))
+                start, face = index, next_face
+        if text:
+            runs.append((face, text[start:]))
+        return runs
+
+    def getlength(self, text: str) -> float:
+        return sum(face.getlength(run) for face, run in self._runs(text))
+
+    def draw(self, draw: ImageDraw.ImageDraw, xy: Tuple[int, int], text: str, fill: str) -> None:
+        runs = self._runs(text)
+        if not runs:
+            return
+        if len(runs) == 1:
+            face, run = runs[0]
+            draw.text(xy, run, font=face, fill=fill, anchor="lt")
+            return
+        x, y = xy
+        baseline = y - min(face.getbbox(run, anchor="ls")[1] for face, run in runs)
+        for face, run in runs:
+            draw.text((x, baseline), run, font=face, fill=fill, anchor="ls")
+            x += face.getlength(run)
+
+
+TextFont = Union[ImageFont.FreeTypeFont, _ReadingFont]
+
+
 def _ellipsize(text: str, font: ImageFont.FreeTypeFont, width: int, force: bool = False) -> str:
     text = " ".join(text.split())
     if not force and font.getlength(text) <= width:
@@ -58,7 +140,7 @@ def _ellipsize(text: str, font: ImageFont.FreeTypeFont, width: int, force: bool 
     return text + "…"
 
 
-def _wrap(text: str, font: ImageFont.FreeTypeFont, width: int) -> List[str]:
+def _wrap(text: str, font: TextFont, width: int) -> List[str]:
     lines = []
     for paragraph in text.expandtabs(2).splitlines():
         units: List[str] = []
@@ -94,13 +176,16 @@ def _write_lines(
     draw: ImageDraw.ImageDraw,
     xy: Tuple[int, int],
     lines: List[str],
-    font: ImageFont.FreeTypeFont,
+    font: TextFont,
     leading: int,
     fill: str,
 ) -> None:
     x, y = xy
     for line in lines:
-        draw.text((x, y), line, font=font, fill=fill, anchor="lt")
+        if isinstance(font, _ReadingFont):
+            font.draw(draw, (x, y), line, fill)
+        else:
+            draw.text((x, y), line, font=font, fill=fill, anchor="lt")
         y += leading
 
 
@@ -296,79 +381,94 @@ def _empty_draw(cards: List[Card], state: State, nickname: str) -> bytes:
     return _jpeg(canvas, 92)
 
 
-def render_draw(cards: List[Card], state: State, nickname: str) -> bytes:
-    """Render the selected card and the viewer's observing streak as a single JPEG."""
+def render_draw(
+    cards: List[Card], state: State, nickname: str, guide: Optional[CardGuide] = None,
+) -> bytes:
+    """Render the entire photograph and reflow all card text into a single image."""
     card: Optional[Card] = state.get("card")
     if card is None:
         return _empty_draw(cards, state, nickname)
 
-    art, icon = _open_art(_ASSETS / card["image"], 790)
-    art = _contain(art, 344 if icon else 788, 216 if icon else 778, 2.25)
-    plate_left, plate_right, plate_top = 73, 887, 314
-    plate_height = max(298 if icon else 209, art.height + 28)
-    plate_bottom = plate_top + plate_height
-
-    inset = 94
-    width = _WIDTH - 2 * inset
-    title_font, body_font, meta_font, credit_font = _font(54), _font(33), _font(26), _font(25)
-    title = _wrap(_display_title(card), title_font, width)
-    metadata = _wrap(_metadata(card), meta_font, width)
-    description = _wrap(card["description"], body_font, width)
-    credit = _wrap(card.get("credit", ""), credit_font, width)
-
-    title_y = plate_bottom + 30
-    metadata_y = title_y + 65 * len(title) + 1
-    cursor = metadata_y + 35 * len(metadata)
-    description_y = cursor + 22
-    if description:
-        cursor = description_y + 46 + 47 * len(description)
-    credit_y = cursor + 19
-    if credit:
-        cursor = credit_y + 39 + 35 * len(credit)
-    panel_bottom = cursor + 25
-    stats_y = panel_bottom + 17
-
-    canvas, draw = _canvas(stats_y + 144)
-    _masthead(canvas, draw, "星图观测", nickname, "观测记录")
-    draw.rounded_rectangle((_LEFT, 245, _RIGHT, panel_bottom), radius=19, fill=_PANEL, outline=_EDGE)
     hidden = card["hidden"]
     accent = _VIOLET if hidden else _GOLD
-    chip_x = _chip(
-        draw, plate_left, 256, "隐藏星图" if hidden else "常规星图", accent, "#302448" if hidden else "#322b28"
-    )
-    if state.get("replay", False):
-        chip_x = _chip(draw, chip_x, 256, "今日已抽", _BODY, "#25314c")
-    elif state.get("new", False):
-        chip_x = _chip(draw, chip_x, 256, "首次点亮", "#bee8dd", "#173a3c")
-    else:
-        chip_x = _chip(draw, chip_x, 256, "重复观测", _BODY, "#25314c")
-    code_font = _font(27)
-    code = _ellipsize(f"编号 {card['id']}", code_font, plate_right - chip_x - 6)
-    draw.text((plate_right, 278), code, font=code_font, fill=accent, anchor="rm")
+    edge = "#846ca8" if hidden else "#9a815a"
+    width = _RIGHT - _LEFT
+    inset = _LEFT + 28
+    inner_width = width - 56
+    title_font, meta_font, body_font, note_font = (_ReadingFont(size) for size in (60, 30, 39, 25))
+    title = _wrap(_display_title(card), title_font, width)
+    metadata = _wrap(_metadata(card), meta_font, width)
+    record = _wrap(f"编号 {card['id']}  ·  {nickname.strip() or '观测者'} 的观测记录", meta_font, width)
+    credit_text = card.get("credit", "")
+    credit = _wrap(f"图像署名  {credit_text}", note_font, width) if credit_text.strip() else []
 
-    box = (plate_left, plate_top, plate_right, plate_bottom)
-    draw.rounded_rectangle(box, radius=10, fill=_MAT, outline=_EDGE)
+    art, icon = _open_art(_ASSETS / card["image"], width)
+    art = _contain(art, 390 if icon else width - 32, 300 if icon else 1040, 2.25)
+    plate_height = max(330 if icon else 164, art.height + 32)
+
+    blocks: List[Tuple[str, str, _ReadingFont, int, str]] = []
+    if guide is None:
+        blocks.append(("卡片讲解", card["description"], body_font, 57, _INK))
+    else:
+        blocks.extend((
+            ("相关看点" if hidden else "星图故事", guide["story"], body_font, 57, _INK),
+            ("观星活动" if hidden else "怎样观测", guide["observe"], body_font, 57, _INK),
+        ))
+
+    sections = [
+        (label, _wrap(text, font, inner_width), font, leading, color)
+        for label, raw, font, leading, color in blocks
+        if (text := guide_text(raw) if guide is not None else raw)
+    ]
+    title_y = 174
+    metadata_y = title_y + 78 * len(title) + 4
+    record_y = metadata_y + 45 * len(metadata)
+    plate_top = record_y + 45 * len(record) + 24
+    plate_bottom = plate_top + plate_height
+    sections_y = plate_bottom + 24
+    credit_y = sections_y + sum(100 + leading * len(lines) for _, lines, _, leading, _ in sections)
+    stats_y = credit_y + (35 * len(credit) + 14 if credit else 0)
+
+    canvas, draw = _canvas(stats_y + 140)
+    _star(draw, _LEFT + 12, 64, 11, accent)
+    draw.text((_LEFT + 36, 48), "星野梦美 · 今日星图", font=meta_font.primary, fill=accent, anchor="lt")
+    chip_x = _chip(draw, _LEFT, 105, "隐藏星图" if hidden else "常规星图",
+                   accent, "#302448" if hidden else "#322b28")
+    if state.get("replay", False):
+        _chip(draw, chip_x, 105, "今日已抽", _BODY, "#25314c")
+    elif state.get("new", False):
+        _chip(draw, chip_x, 105, "首次点亮", "#bee8dd", "#173a3c")
+    else:
+        _chip(draw, chip_x, 105, "重复观测", _BODY, "#25314c")
+
+    _write_lines(draw, (_LEFT, title_y), title, title_font, 78, _INK)
+    _write_lines(draw, (_LEFT, metadata_y), metadata, meta_font, 45, _BODY)
+    _write_lines(draw, (_LEFT, record_y), record, meta_font, 45, _MUTED)
+    box = (_LEFT, plate_top, _RIGHT, plate_bottom)
+    draw.rounded_rectangle(box, radius=16, fill=_MAT, outline=_EDGE)
     if icon:
         _icon_mat(draw, box, accent)
     _place(canvas, art, (_WIDTH - art.width) // 2, plate_top + (plate_height - art.height) // 2)
-    _plate_corners(
-        draw, (plate_left + 7, plate_top + 7, plate_right - 7, plate_bottom - 7), "#846ca8" if hidden else "#9a815a"
-    )
+    _plate_corners(draw, (_LEFT + 8, plate_top + 8, _RIGHT - 8, plate_bottom - 8), edge)
 
-    _write_lines(draw, (inset, title_y), title, title_font, 65, _INK)
-    _write_lines(draw, (inset, metadata_y), metadata, meta_font, 35, _MUTED)
-    if description:
-        draw.line((inset, description_y - 9, _WIDTH - inset, description_y - 9), fill=_EDGE)
-        _star(draw, inset + 7, description_y + 13, 7, accent)
-        draw.text((inset + 25, description_y), "专属讲解", font=_font(26), fill=accent, anchor="lt")
-        _write_lines(draw, (inset, description_y + 46), description, body_font, 47, _INK)
-    if credit:
-        draw.line((inset, credit_y - 8, _WIDTH - inset, credit_y - 8), fill=_EDGE)
-        draw.text((inset, credit_y), "图像署名", font=_font(23), fill=accent, anchor="lt")
-        _write_lines(draw, (inset, credit_y + 39), credit, credit_font, 35, _MUTED)
+    cursor = sections_y
+    for label, lines, font, leading, color in sections:
+        panel_height = 84 + leading * len(lines)
+        draw.rounded_rectangle((_LEFT, cursor, _RIGHT, cursor + panel_height), radius=18, fill=_PANEL, outline=_EDGE)
+        _star(draw, inset + 9, cursor + 36, 8, accent)
+        draw.text((inset + 27, cursor + 20), label, font=meta_font.primary, fill=accent, anchor="lt")
+        _write_lines(draw, (inset, cursor + 66), lines, font, leading, color)
+        cursor += panel_height + 16
+    _write_lines(draw, (_LEFT, credit_y), credit, note_font, 35, _MUTED)
     _stats(draw, stats_y, state)
     _footer(draw, stats_y + 110)
-    return _jpeg(canvas, 92)
+
+    if canvas.height <= _MAX_JPEG_HEIGHT:
+        return _jpeg(canvas, 92)
+    # JPEG cannot encode canvases taller than its dimensions allow.
+    with BytesIO() as output:
+        canvas.save(output, "PNG")
+        return output.getvalue()
 
 
 _ALBUM_WIDTH = 1800

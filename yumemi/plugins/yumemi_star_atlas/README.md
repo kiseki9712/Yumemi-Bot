@@ -5,7 +5,7 @@
 ## 安装和导入卡池
 
 1. 使用 MaiBot 1.4.10、插件 SDK 2.24.0 和 Pillow 12.3.0 或更新版本。QQ 适配器须支持结构化 @ 和发图。
-2. 将本目录的 `_manifest.json`、`__init__.py`、`plugin.py`、`lookup.py`、`render.py`、`storage.py`、`star_names.json`、`fonts/` 和 `assets/` 复制到目标实例的第三方插件目录 `plugins/yumemi_star_atlas/`。同一实例安装一份 `yumemi.star-atlas`。
+2. 将本目录的 `_manifest.json`、`__init__.py`、`plugin.py`、`guide.py`、`lookup.py`、`render.py`、`storage.py`、`star_names.json`、`fonts/` 和 `assets/` 复制到目标实例的第三方插件目录 `plugins/yumemi_star_atlas/`。有讲解时一并复制顶层的 `guide.json`。同一实例安装一份 `yumemi.star-atlas`。
 3. 在目标宿主加载或重载插件，用真实 @ 试一次抽卡和图鉴。随附卡池和 106 张图像可以直接使用。插件遵守宿主的 `disabled_commands`（`yumemi.star-atlas.draw`、`yumemi.star-atlas.album`）和使用权限，以及适配器的群收发策略。
 
 ### 随附卡池与图像权利
@@ -27,6 +27,12 @@ python import_assets.py "/path/to/original-atlas.zip" "/path/to/instance/plugins
 优先使用自己的图片，或从天文机构页面获取逐张确认允许使用的图像。可从 [NASA 哈勃梅西耶图录](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/) 和 [NASA 哈勃考德威尔图录](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/) 查找候选。查看单张图像的权利说明及第三方署名，把署名和原页面分别填入 `credit`、`source`。随附的两款字体及其许可见 [SIL OFL 1.1](fonts/OFL.txt)。
 
 升级时保留卡片 ID 和实例数据目录内的 `plugins/yumemi.star-atlas/star_atlas.sqlite3`。停机后复制数据库或使用 SQLite 一致性备份。当日历史记录可能仍引用旧图片文件名，调整素材时保留仍在使用的文件。
+
+## 卡片讲解
+
+可在插件顶层放置 UTF-8 的 `guide.json`。顶层对象以卡片 ID 为键，每项包含 `story`（建议 80–140 字）、`observe`（建议 55–110 字）和 `sources`（HTTP(S) 来源 URL 数组）。普通卡显示「星图故事」和「怎样观测」，隐藏卡显示「相关看点」和「观星活动」。观测建议的地域或半球限制应写在正文。完整讲解来源保留在 `guide.json` 和注明来源的文档中。
+
+抽卡和当天重看都会读取当前讲解文件。发布新讲解时，先写好完整文件再替换旧文件。可只维护部分卡片；如果讲解文件或对应条目缺失，卡片会显示目录中的 `description`。讲解渲染在本地完成，无需模型调用。发送成功后，当前群的对话上下文会记录当前卡池中对应讲解的限长摘录，供后续追问使用。
 
 ## 查星名
 

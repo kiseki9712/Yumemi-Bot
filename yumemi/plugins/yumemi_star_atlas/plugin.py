@@ -18,10 +18,12 @@ from maibot_sdk import HookHandler, HookResult, MaiBotPlugin, Tool
 from maibot_sdk.types import ToolParameterInfo, ToolParamType
 from PIL import Image
 
+from .guide import CardGuide, guide_text, load_guides
 from .lookup import MAX_OBJECT_LENGTH, StarNameIndex, load_star_names, lookup_result, prepare_lookup, search_evidence
 
 
 _ASSETS = Path(__file__).parent / "assets"
+_GUIDE = Path(__file__).with_name("guide.json")
 _DB_FILENAME = "star_atlas.sqlite3"
 _PLUGIN_ID = "yumemi.star-atlas"
 _RESULT_CONTEXT_TTL_SECONDS = 180
@@ -168,6 +170,16 @@ def _latest_user_text(items: List[Dict[str, Any]]) -> str:
 
 def _is_star_atlas_topic(text: str) -> bool:
     return "星图" in unicodedata.normalize("NFKC", text)
+
+
+def _sent_guide_excerpt(guide: CardGuide) -> str:
+    excerpts = []
+    for part, label, limit in ((guide["story"], "讲解", 160), (guide["observe"], "观测建议", 120)):
+        text = " ".join(guide_text(part).split())
+        if text:
+            excerpt = text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+            excerpts.append(f"{label}「{excerpt}」")
+    return f" 已发送卡面摘录：{'；'.join(excerpts)}。" if excerpts else ""
 
 
 class StarAtlasPlugin(MaiBotPlugin):
@@ -343,20 +355,29 @@ class StarAtlasPlugin(MaiBotPlugin):
         from . import render, storage
 
         if command.kind == "draw":
+            guides = load_guides(_GUIDE)
             state = storage.draw(self._db_path, command.user_id, self._cards)
-            jpeg = render.render_draw(self._cards, state, command.nickname)
             card = state["card"]
+            guide = guides.get(card["id"])
+            image = render.render_draw(self._cards, state, command.nickname, guide)
             result_context = f"今日星图图片已发送，编号为 {card['id']}，名称为《{card['title']}》。"
             if state["replay"]:
                 result_context += "这是今日已抽结果的重看。"
+            if guide is not None and any(
+                current["id"] == card["id"] and current["image"] == card["image"] for current in self._cards
+            ):
+                result_context += _sent_guide_excerpt(guide)
         else:
             state = storage.progress(self._db_path, command.user_id)
-            jpeg = render.render_album(self._cards, state, command.nickname)
+            image = render.render_album(self._cards, state, command.nickname)
             result_context = "个人星图图鉴图片已发送。"
 
-        if not jpeg.startswith(b"\xff\xd8\xff") or not jpeg.endswith(b"\xff\xd9"):
-            raise ValueError("星图渲染未生成完整的 JPEG")
-        return base64.b64encode(jpeg).decode("ascii"), result_context
+        if not (
+            (image.startswith(b"\xff\xd8\xff") and image.endswith(b"\xff\xd9"))
+            or (image.startswith(b"\x89PNG\r\n\x1a\n") and image.endswith(b"IEND\xae\x42\x60\x82"))
+        ):
+            raise ValueError("星图渲染未生成完整的图片")
+        return base64.b64encode(image).decode("ascii"), result_context
 
     async def _append_result_context(self, stream_id: str, result_context: str) -> None:
         appended = await self.ctx.call_capability(

@@ -1,0 +1,967 @@
+{
+  "M1": {
+    "story": "请看这团交错的细丝，这是蟹状星云，也是一次恒星爆炸留下的残骸。公元1054年，中国天文记录中出现了一颗白昼也能见到的客星。今天我们在云心找到一颗飞快自转的中子星。哈勃连续拍摄时，甚至能看见它周围的亮纹一圈圈向外移动。",
+    "observe": "冬夜先在东南到南方认出金牛座的毕宿五和两根牛角。找到南侧角尖天关，即金牛座ζ，从它向西北移约一度。无月暗空用小望远镜低倍找椭圆淡雾，肉眼难见，也很难看出照片中的细丝。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M2": {
+    "story": "画面里这团向中心挤紧的星光，是宝瓶座的球状星团。1746年，马拉尔迪原本在观测彗星，却遇见了这团星光。两者在小望远镜里都可能像一团雾，要分辨它们，可以隔夜回到同一片星空，看看那团雾有没有相对背景星挪动。",
+    "observe": "十月晚间面向南方，先找到宝瓶座β虚宿一，再沿几乎同一赤经向北约五度。无月时用双筒扫一遍，可见一团中心稍亮的圆雾。换中口径望远镜加倍，暗空下边缘才有望露出零散星点。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-2/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M3": {
+    "story": "这团密集的星光属于猎犬座球状星团。梅西耶曾以为里面没有星，赫歇尔后来才分辨出单颗恒星。如今我们还知道，里面有许多会规律变亮变暗的变星。有些变星的周期能帮助推算它原本有多亮，再和我们看到的亮度比较，就能估计距离。",
+    "observe": "五月至六月晚间，从牧夫座亮橙色的大角星往猎犬座α常陈一走，星团在两星之间、靠近大角星的一侧。双筒能见小而圆的光团。若想试着分开外围星点，用中口径望远镜并避开月光。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-3/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M4": {
+    "story": "看这团星光，有些星又冷又暗，要靠长时间曝光才显露出来。M4是天蝎座的球状星团，里面藏着许多白矮星。它们是恒星脱去外层后留下的星核，会慢慢冷却变暗。天文学家研究其中较暗的白矮星，就像读一只走得格外慢的钟。",
+    "observe": "六月至七月晚间，在南方低空找到橙红的心宿二，向西约一度多找M4。避开月光和地平雾，小望远镜低倍可见宽松的灰白光团。心宿二太耀眼时，把它移出目镜视场再找。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-4/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M5": {
+    "story": "巨蛇座这团密集的星光来自银河系很早的年代，许多成员已超过一百二十亿岁。画面里却有些星看着很蓝，仿佛比邻居年轻。它们中有被称为蓝离散星的成员，质量交换或恒星并合都可能让老星团里出现这种显得年轻的恒星。",
+    "observe": "六月晚间在南方高处找巨蛇座头部，用星图辨认巨蛇座5号星。M5在它西北不到半度，可与这颗星同框。双筒里是浅圆斑，十几厘米口径的望远镜在好天况下可试着辨认边缘星点。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-5/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/"
+    ]
+  },
+  "M7": {
+    "story": "这片星点疏疏朗朗地铺开，是天蝎尾边的托勒密星团。早在望远镜发明前，托勒密就记录过这片光。它的恒星诞生于同一片气体与尘埃，随后一起绕银河运行。随着引力扰动逐渐拆散星团，今天仍挨在一起的星，有些将来会走散。",
+    "observe": "七月晚间从南方低处找天蝎尾针的尾宿八和尾宿九，再向东北扫约五度。北纬45度最高也只有约10度，双筒可见散开的亮星，暗空肉眼可见淡斑。北纬约55.2度以北不升出地平线，可改看更偏北的M11，或看图录。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-7/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://messier.lamost.org/seds/seds.org/messier/en/dataDec.html"
+    ]
+  },
+  "M8": {
+    "story": "照片里年轻的蓝星照着气体，暗纹则是挡光的尘埃。这里是人马座的礁湖星云。稠密的云团在引力下收缩，能孕育新星。等这些星亮起来，紫外线又把周围气体照亮并逐渐改变云的样子。同一张照片里，就藏着出生前后的两段故事。",
+    "observe": "七至八月晚间望南，在人马座茶壶认出壶嘴尖人马座γ（箕宿一），从那里向西北约六度扫。双筒下常先见星团和淡雾，暗空用小望远镜低倍能试辨横过亮雾的暗带。目镜里多是灰白色。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M9": {
+    "story": "这张图把蛇夫座球状星团M9拥挤的中心拉到了眼前。星光有冷暖之分，偏红的恒星表面通常比偏蓝的凉。星团又靠近银河中心方向，途中尘埃会削弱星光。我们看到的颜色，既带着恒星本身的温度，也可能带着一路穿过尘埃的痕迹。",
+    "observe": "七月晚间向南找蛇夫座，先认蛇夫座η（Sabik），再往东南移约三度。避开月光，十厘米级望远镜低倍搜一团小而弱的灰雾。看到核心稍亮就算找对，别指望目镜里有照片的色彩。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-9/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M10": {
+    "story": "这一簇向中央汇拢的星点是蛇夫座的M10。仔细想想，看到的恒星虽多，双星却往往挤在同一点光里。研究者发现，M10中心附近的双星比例比外围高。在密集的星团里，两颗星结伴绕行的故事，也能提供星团如何演化的线索。",
+    "observe": "夏夜面向南方，找到蛇夫座ζ，往东北约八度。也可先认蛇夫座30号星，再向西偏北约一度找M10。暗空用双筒可见模糊光斑，十几厘米口径低倍见亮核和淡外围，可与西北不远的M12比较。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-10/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://iopscience.iop.org/article/10.1088/0004-637X/743/1/11",
+      "https://www.astronomy.com/observing/run-a-mini-messier-marathon-this-summer/",
+      "https://naedine.astrolab.ru/sites/default/files/books/omeara3.pdf#page=76"
+    ]
+  },
+  "M11": {
+    "story": "请看这些亮星排成的斜阵，有人从中看见一队飞行的野鸭，M11便有了野鸭星团这个名字。盾牌座里这团星看着十分紧凑，实际是个成员很多的疏散星团。试着在照片上找一找队形，最亮的几颗容易认出，其余的星却密得几乎数不完。",
+    "observe": "八月晚间由牛郎星沿银河往南偏西下扫，找到天鹰座λ附近，再向西南约四度找星团。双筒下是一小团亮雾，十厘米级望远镜能散开不少星点。暗空先用低倍把附近星野一起收进来。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M12": {
+    "story": "蛇夫座的M12看起来仍是满满一团星，细数却发现，轻小恒星比预计的少。研究者推测，它绕银河中心运行、穿过较稠密的区域时，银河的引力逐渐带走了部分成员。这好比看见一座还很热闹的旧城，却从人口分布读出了过去的迁徙。",
+    "observe": "六至七月夜向南，在星图上先找到M10，再向西北移约三度便到M12。双筒暗空可试找浅灰斑，十厘米级小镜更稳。低倍比较两团，M12轮廓较松，外围的星在更大口径里较容易分开。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-12/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M13": {
+    "story": "眼前这团从中心向四面散开的星光，是武仙座大星团。哈雷在1714年发现它，后来才有人用望远镜把星点分开。古希腊传说常把武仙座认作英雄赫拉克勒斯。找星时用到他躯干的四边形，天上的老故事正好成了我们认路的路标。",
+    "observe": "七月晚间在头顶附近找武仙座的梯形四星，沿西边从武仙座η向ζ走约三分之一。双筒可见圆润灰斑，十几厘米口径在暗空可拆开外围一些星点。先用低倍定位，再适当提高倍率。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://www.theoi.com/greek-mythology/star-myths.html"
+    ]
+  },
+  "M14": {
+    "story": "这是蛇夫座的球状星团M14，密密的星点间曾有一次短暂的亮光。天文学家从旧照片认出，1938年这里爆发过一颗新星，几个月里又渐渐暗下去。星团里星太挤，要从今天的照片中认出当年那颗星，远没有在旧照片里认出那次闪光容易。",
+    "observe": "七月夜在南方高处辨认蛇夫座。用星图从蛇夫座β向南偏西移约八度，找赤经17时38分、赤纬负3度附近。无月时用十厘米以上望远镜低倍找圆雾，星点通常难分，城市天光下宜换暗处。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-14/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M15": {
+    "story": "飞马座的M15有个特别拥挤的亮核心。1928年，皮斯在这群老年恒星中辨认出一团行星状星云，那是衰老恒星抛出的气壳。古希腊传说里的飞马佩伽索斯曾载着柏勒洛丰作战，今晚我们也借它的头颈作向导，找到星团所在的位置。",
+    "observe": "九至十月晚间找东南至南方的飞马大四边形，沿西边伸出的马颈到鼻端亮星危宿三，再向西北约四度。双筒可见小圆斑，小望远镜里核心很亮。皮斯发现的星云远比星团难认。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-15/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://www.theoi.com/greek-mythology/star-myths.html"
+    ]
+  },
+  "M16": {
+    "story": "这一带的气体和尘埃属于鹰状星云。哈勃拍到的创生之柱，就是其中高高伸出的几道致密云柱。附近年轻恒星的紫外线照亮柱缘，也在侵蚀云柱。换用红外观测，尘埃后面会出现更多星点，其中有些正在这片云里长成。",
+    "observe": "七至八月晚间向南，沿人马座茶壶以北的银河找到M17，再向北偏西约二度半扫M16。先用双筒或小镜低倍找疏散星团，暗空用窄带滤镜试找淡雾。目镜里通常难辨照片上的创生之柱。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M17": {
+    "story": "照片放大了欧米伽星云里翻卷的亮云。这里有年轻恒星出生，强烈的辐射让周围气体发光。照片用不同颜色区分特定波段，帮助我们读出不同元素留下的信号。若换成自己的小望远镜，最值得认的倒是那一段像天鹅颈的明亮轮廓。",
+    "observe": "八月夜看南方银河，从人马座M24恒星云向北偏东约三度找M17。双筒暗空可见淡亮斑，小望远镜低倍较容易看见亮横条及一端弯钩。避月并试用窄带滤镜，弯颈和背景的反差会好些。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-17/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M19": {
+    "story": "这团星光乍看挺圆，细看却稍稍拉长。蛇夫座的M19离银河中心很近，银河的潮汐引力可能参与塑造它的轮廓。红外观测还提醒我们，前景尘埃会让有些地方显得更暗。看这样的星团，要分清我们看到的是星群本身，还是挡在眼前的一层尘。",
+    "observe": "七月夜望南方，从心宿二向东约七度，用星图找赤经17时03分、赤纬负26度附近。目标偏南，等它升到最高再看。小镜低倍可见紧凑灰斑，边缘星点和细微椭圆形都不容易分辨。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-19/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://iopscience.iop.org/article/10.1088/0004-6256/135/5/1731"
+    ]
+  },
+  "M20": {
+    "story": "这张三裂星云的照片像被暗线分开。那些暗线是遮挡后方光线的尘埃带。整片星云里还可见年轻恒星使气体发光，以及尘埃散射星光形成的反射区。把暗线和亮云对照着看，就能体会同一团尘埃在不同位置怎么改变我们收到的光。",
+    "observe": "七至八月晚间朝南，先找较亮的礁湖星云M8，再向北偏西约一度半。无月暗空用十几厘米口径低倍从中心亮星找雾。侧视时才可能分辨几道暗缝，照片里红蓝相间的颜色在目镜里很难见。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M22": {
+    "story": "这团明亮星光是人马座的球状星团M22。1665年，伊勒在找土星时意外发现它，算是人类较早认出的这类星团之一。从地球看，它的外缘铺开的范围可与满月相比。只是边缘很淡，第一眼通常只注意到亮得多的中心部分。",
+    "observe": "八月夜望南，找到人马座茶壶盖顶的斗宿二，从它向东北约二度半找M22。双筒下灰白星团颇明显。南方地平洁净时，用十几厘米口径适当加倍可见边缘星点。低空有霾就换夜晚。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-22/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M27": {
+    "story": "这块亮云是狐狸座哑铃星云的一角，亮边上散布着带细尾的气尘团块。它是人类最早发现的行星状星云，气体来自一颗衰老恒星抛出的外层。哈勃拍到的团块里，有些就像朝向画外中心恒星的小手指。随着气壳继续膨胀，这些纹路也会慢慢改变。",
+    "observe": "八月底至九月夜，在南方高空认出夏季大三角，先找其中的天箭座γ，向北约三度。暗空下用小望远镜低倍可见一块长雾，稍加倍率能试辨中间收窄的形状。窄带滤镜可增加反差。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-27/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M28": {
+    "story": "人马座的M28在照片里是紧密的星团，可还有个成员适合用耳朵打比方。这里发现了球状星团中首颗已知的毫秒脉冲星。它是一颗约三毫秒转一圈的中子星，射电波束一次次扫过我们。真要接收这串节拍，得请射电望远镜帮忙。",
+    "observe": "八月夜在南方找人马座茶壶盖顶斗宿二，向西北移不到一度就到M28。小望远镜低倍见一团紧小的灰光，外缘在更大口径下才好拆开。也可转向斗宿二东北，把它与更大的M22比较。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-28/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M30": {
+    "story": "摩羯座的M30是个很老的球状星团，图中却有显得年轻的蓝离散星。哈勃资料显示它们分成两支，研究者分别联想到恒星碰撞并合和双星交换物质。古希腊有把摩羯认作牧神潘变成的羊鱼的传说，半羊半鱼的身形也很好记。",
+    "observe": "十月夜看南方，先在摩羯座东端找摩羯座γ，再转到它南面的摩羯座41号星。M30距这颗星西边约半度。无月时小望远镜低倍见小圆雾，视宁度好再加倍看亮核。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-30/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://messier.lamost.org/seds/seds.org/messier/en/xtra/history/m-cat71.html"
+    ]
+  },
+  "M31": {
+    "story": "这一片星光是仙女座星系，照片可把暗尘带和星盘分得清清楚楚。哈勃要拍下大片星盘，得把许多小视野逐块拼起来。古希腊传说里的安德洛墨达被锁在海边，后来由珀耳修斯救下。如今用她的星座认路，我们也能从地球看见这座邻近星系。",
+    "observe": "十至十一月晚上从东北到头顶附近找仙女座，从奎宿九向北偏西依次找仙女座μ和ν，星系在ν西侧约一度半。暗空肉眼见淡斑，双筒见亮核和拉长的光晕，低倍广角比高倍更合适。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://www.theoi.com/greek-mythology/star-myths.html"
+    ]
+  },
+  "M32": {
+    "story": "这片由密到疏的星光属于M32，仙女座星系的一座致密椭圆卫星星系。它和大邻居挨得很近，却有自己的恒星群。天文学家用它研究引力微透镜。当一颗前景星恰巧经过背景星的视线，前景星的引力会让那点背景星光短暂变亮。",
+    "observe": "十一月入夜先用双筒在东北至头顶找到M31，再用望远镜低倍查看亮核以南约半度处。M32像边缘微糊的小星，与仙女座星系光晕相叠。可略加倍率确认它的外缘，目镜里很难看见细节。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-32/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/"
+    ]
+  },
+  "M33": {
+    "story": "这张图里的旋臂摊得比较开，能看见散布其间的一块块造星区。M33是本星系群的三角座星系，其中的NGC 604格外醒目。它是一大片受年轻恒星照亮的气体，尺度远超过猎户座大星云。把图拉远看，它却只是这座星系旋臂上的一处亮斑。",
+    "observe": "十至十一月晚间在东侧高空找三角座，沿三角座α朝仙女座奎宿九走约四度。选无月且通透的暗空，用双筒或广角低倍镜配合侧视找大片薄雾。它的光铺得很散，城里即使加倍也容易错过。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://science.nasa.gov/asset/hubble/firestorm-of-star-birth-in-galaxy-m33/",
+      "https://tony-flanders.com/messier-guide-late-autumn/"
+    ]
+  },
+  "M42": {
+    "story": "沿猎户的腰带往下看，M42的气尘云里，许多恒星正在诞生。几颗年轻的亮星已照亮云壁，勾出弯弯的亮边。再抬头看猎户肩上的参宿四，那颗橙红的红超巨星已走到生命晚年。2019至2020年的大变暗中，它抛出的物质冷却成尘，挡住了部分星光。它何时会爆发成超新星，目前仍无法预言。",
+    "observe": "一月晚间面向南方，先认猎户腰带三颗并排亮星，再找下方短剑的中段。暗空肉眼便有些朦胧，双筒可见张开的淡云，小望远镜能看亮翼并试分四边形星团。肩头参宿四则可直接看颜色。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://science.nasa.gov/missions/hubble/what-is-betelgeuse-inside-the-strange-volatile-star/",
+      "https://academic.oup.com/astrogeo/article/64/3/3.11/7160552"
+    ]
+  },
+  "M43": {
+    "story": "暗尘带旁这团小亮云是德梅朗星云，和M42同属一片恒星诞生区。大星云中心有几颗亮星塑造气体，M43主要由自己的一颗大质量星照亮。希腊有猎人俄里翁被蝎子刺死的传说。冬天看到猎户升起时，记得这抹小亮云藏在他的剑上。",
+    "observe": "一月夜在南方从猎户腰带找到下方短剑，再对准M42亮心，向北略偏东移约十角分。用十厘米级望远镜在暗空低倍找围绕一颗星的淡雾，稍加倍率再试辨隔开两团星云的暗缝。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://sherwood-observatory.org.uk/astronomy/finder-charts/messier-finder-charts/",
+      "https://www.theoi.com/greek-mythology/star-myths.html"
+    ]
+  },
+  "M45": {
+    "story": "这片蓝白丝缕来自金牛座的昴星团。画面右上框外是亮星墨洛珀，附近的星际尘埃借着星光显出层层纹路。希腊传说把最醒目的星想成七姐妹，宙斯把她们化作鸽子，送上天空躲开猎户。今天用双筒望去，还能看见许多没被编进传说里的小星。",
+    "observe": "十二月晴夜往东南至南方看，沿猎户腰带三星向西北，先过橙色的毕宿五，再找一小簇紧挨的星。肉眼在暗处常能数出六七颗，七倍双筒能看得更多。卡上的尘埃纹路一般要靠长曝光。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/",
+      "https://science.nasa.gov/photojournal/the-seven-sisters-pose-for-spitzer/",
+      "https://science.nasa.gov/solar-system/skywatching/night-sky-network/spot-the-young-stars-of-the-hyades-and-pleiades/"
+    ]
+  },
+  "M46": {
+    "story": "画面里那些细碎的星光，许多属于船尾座的疏散星团 M46。彩色小圆环却是恰好挡在星团前面的行星状星云 NGC 2438。它曾是一颗类太阳恒星的外层，恒星走到生命晚期，把气体抛了出去。同一幅画因此容下了两个距离不同、演化历程也不同的天体。",
+    "observe": "二三月晚间朝南，从天狼星向东略偏北约十四度。先用双筒找到较疏朗的 M47，再往东约一度找 M46。低倍下能见一片细星，想试找北缘灰淡的小环，用约二十厘米口径配星云滤镜。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-46/",
+      "https://www.skyledge.net/Messier46-hop.htm"
+    ]
+  },
+  "M49": {
+    "story": "室女座的 M49 看起来像一团中心明亮、边缘慢慢散开的光。这种平滑的模样是巨椭圆星系的典型特征。梅西耶在一七七一年记下它，那时还不知道自己已经找到后来被称为室女座星系团的第一个成员。现在用 X 射线观察，还能追踪它周围肉眼看不见的热气体。",
+    "observe": "五月无月夜在南天找室女座 ε 星，向西略偏南约五度到 ρ 星，再往西南移约四度。十厘米级望远镜用低倍找圆润的灰光，中心最容易认出，外沿会渐渐融入天幕。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-49/",
+      "https://www.skyledge.net/Messier49-hop.htm"
+    ]
+  },
+  "M51": {
+    "story": "沿着 M51 的旋臂看过去，会发现其中一条似乎搂着一团淡黄的光，那是伴星系 NGC 5195。它从主星系背后经过，近距离相互作用很可能加强了醒目的旋臂。臂上成串的亮结有不少是恒星诞生区。我们碰巧几乎正对星系盘，才能把这场相遇看得这么清楚。",
+    "observe": "四五月无月夜向北高处找北斗斗柄末端的摇光，先向西约二点二度找猎犬座24，再向南偏西约两度。小望远镜先找两团相近的朦胧亮核，二十厘米以上口径在好天况下可尝试辨认旋臂。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/",
+      "https://www.skyledge.net/Messier51-hop.htm",
+      "https://britastro.org/2018/star-hopping",
+      "https://astronomynow.com/2022/05/16/dont-miss-out-on-messier-51-the-wonderful-whirlpool-galaxy/"
+    ]
+  },
+  "M53": {
+    "story": "这团越往中央越密的星光，是后发座的球状星团 M53。它是一群年老恒星的家，却住着一批格外蓝亮的蓝离散星。有些可能在双星间交换过物质，也可能由恒星并合形成。后发座的名字则来自古代传说，贝勒尼基王后为丈夫平安剪下的头发，被说成升上了天空。",
+    "observe": "五月晚间随北斗斗柄弧线找到大角星，再向西经牧夫座 η 星找后发座 α 星。用寻星镜向东北挪约一度，低倍先见小而圆的雾团，较大口径可试着把外缘拆成细星。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-53/",
+      "https://www.skyledge.net/Messier53-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/coma-berenices-constellation/"
+    ]
+  },
+  "M54": {
+    "story": "M54 的照片里满是向中心聚拢的星。它虽挂在人马座方向，却与银河系的邻居人马座矮星系相伴。梅西耶早在一七七八年就记录了它。两个多世纪后，距离研究才揭开这层关系。望向这样一个不起眼的小光团，也是在望向银河系正在吞并的邻居。",
+    "observe": "八月晚间找正南低空的茶壶星群，沿壶底从人马座 ζ 向 ε 移约两度，再略向壶内找。北纬四十度中天也仅约十九度，宜选无遮挡的南地平。十至十五厘米镜多见小亮核，北纬约六十度起不升，低空浑浊可改看 M13。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-54/",
+      "https://www.skyledge.net/Messier54-hop.htm",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/"
+    ]
+  },
+  "M55": {
+    "story": "M55 是人马座的一团老星，照片里的星点铺得很开，中心也没挤成一团炫目的白光。它在十八世纪先由拉卡伊从南半球看到，梅西耶回到巴黎的低空视野里却很难确认，直到一七七八年才收入目录。哪怕总光量不小，光一摊开，薄雾就能把它藏起来。",
+    "observe": "八月晚间趁它过中天扫南方低空，从茶壶柄上端经下端往东南延长约两倍半。无月通透时双筒可找宽而淡的圆斑，十五厘米镜低倍能见颗粒感。北纬四十度最高约十九度，北纬约五十九度起不升，南方受挡可先赏 M22。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-55/",
+      "https://www.skyledge.net/Messier55-hop.htm",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-22/"
+    ]
+  },
+  "M56": {
+    "story": "这团夹在天琴座和天鹅座亮星之间的星光是 M56。照片中密密麻麻的恒星保留着早期宇宙物质的成分线索。它的化学组成让研究者怀疑它可能属于银河系吞并的小星系。说到天琴，希腊传说认它作俄耳甫斯的琴，能用琴声盖过塞壬的歌。",
+    "observe": "八月晚间先在高空认出织女星与天琴四边形，再把寻星镜移到天琴座 γ 星和天鹅座 β 星之间，略偏后者。十厘米镜里是淡圆斑，二十厘米镜在暗处才较容易分出边缘星。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-56/",
+      "https://www.skyledge.net/Messier56-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/lyra-constellation/"
+    ]
+  },
+  "M57": {
+    "story": "这枚浮在天琴座的光环，是一颗衰老恒星抛出的气体。我们大致沿着它的轴望进去，才会看见中心较暗、外圈鲜亮的形状。哈勃的不同波段把各类气体的辉光分开来，最中心那颗微小的白矮星仍在照亮周围。行星状星云这个旧名字，来自早期望远镜里近似行星的小圆面。",
+    "observe": "八月晚间找近天顶的织女星，再认天琴小四边形远离织女的一边。目标在 β 与 γ 星之间近中点。八至十厘米镜先用低倍找灰小圆斑，再升到约八十倍试辨暗心，通常看不到照片的彩边。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/"
+    ]
+  },
+  "M58": {
+    "story": "M58 是室女座的棒旋星系。看图时可以先认出亮核，再顺着盘面的纹理找向外伸的臂。它有趣的地方藏在中心附近。一圈非常小的区域仍在集中孕育恒星，外侧长臂里的造星活动却弱得多。星系不同部位的生活节奏，并不总是步调一致。",
+    "observe": "五月晚间朝南找室女座 ε 星，经其西南侧的 ρ 星向北约一点四度到 M59，再向西约一度找 M58。无月暗空用二十厘米镜低倍扫寻，先认微亮的核心和淡晕，棒与旋臂很难在目镜中确认。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-58/",
+      "https://www.skyledge.net/Messier59-hop.htm"
+    ]
+  },
+  "M59": {
+    "story": "室女座的 M59 是一座椭圆星系，图中星光从白亮的核心匀缓地向外淡去。它有一件光看形状猜不到的事：测量恒星光谱后，天文学家发现最内侧一小片区域的转向与外部相反。那里大约只有两百光年宽，却在星系的旋转中保留了不同的运动方向。",
+    "observe": "五月无月夜在南天由室女座 ε 往西略偏南约五度找 ρ 星，低倍再向北一点四度。十至十五厘米镜中找略扁的淡晕和亮核。把视场放宽些，东侧近邻 M60 可以一起认。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-59/",
+      "https://www.skyledge.net/Messier59-hop.htm"
+    ]
+  },
+  "M60": {
+    "story": "M60 是一座巨大的椭圆星系，光滑的星晕旁靠着一座小旋涡星系。这个大家伙身边还有一位更难辨认的邻居 M60-UCD1。它只有几百光年宽，却挤着上亿颗恒星。研究者推测，它可能曾是更大的星系，外层在近距离相遇时被剥走，只留下格外密集的核心。",
+    "observe": "五月晚间在南天从室女座 ρ 星向北约一点四度先定位 M59，再向东不到半度看 M60。小望远镜能见一团中央突亮的灰光，二十厘米以上在暗处可试找紧贴一侧的伴星系 NGC 4647。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-60/",
+      "https://www.skyledge.net/Messier59-hop.htm"
+    ]
+  },
+  "M61": {
+    "story": "M61 的星系盘几乎正对我们，弯曲的臂上缀着许多亮结，那里是新恒星成批诞生的地方。一七七九年，意大利天文学家奥里亚尼先认出了这个目标。梅西耶同一晚也看到了它，一度当成路过的彗星。正是这种望远镜里的相似，促使他不断补充自己的星云目录。",
+    "observe": "五月无月夜看南方，从室女座 η 星向北约四度找一颗五等星，再向北偏东一度多。十至十五厘米镜低倍先见灰圆斑及稍亮中心。想试辨臂的弧度，要用更大口径和通透的暗空。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-61/",
+      "https://www.skyledge.net/Messier61-hop.htm"
+    ]
+  },
+  "M62": {
+    "story": "这是蛇夫座方向的球状星团 M62，星点在核心附近挤得尤其紧。它的外形还有些偏斜，一种解释是银河系中心一带的潮汐力拉偏了部分恒星。密集处也给恒星留下很多近距离相遇的机会，钱德拉望远镜就在这里发现了不少发出 X 射线的双星。",
+    "observe": "七月晚间看南方低空，先找到红色的心宿二，从它往东南约七至八度搜索。无月通透时双筒可见雾点，二十厘米镜可试分外缘星。北纬四十度高度约二十度，宜等它过中天。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-62/",
+      "https://www.messier-objects.com/messier-62/"
+    ]
+  },
+  "M63": {
+    "story": "M63 的黄色核外，蓝亮的星团和墨色尘带一小段一小段地接起来，让它得了向日葵星系的名字。天文学家把可见光里这种不连贯的纹理叫絮状旋臂，在红外图上才更容易理出大尺度的臂。它也是梅尚在一七七九年为梅西耶星表贡献的第一个天体。",
+    "observe": "五月晚间往猎犬座高空找常陈一，即猎犬座 α 星，东北约五度找猎犬座 20 星，再向北约一点五度。十至十五厘米镜在无月暗空中通常见拉长的微光和小亮核，细碎纹理要更大口径。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-63/",
+      "https://www.skyledge.net/Messier63-hop.htm"
+    ]
+  },
+  "M64": {
+    "story": "黑眼星系最显眼的是亮核旁那弯深色尘带，好像光里被擦去了一笔。更奇特的现象藏在运动里：星系外盘的气体和内盘气体朝相反方向转。天文学家怀疑外来的气体曾被这座星系收下。不同方向流动的气体相遇，让那里又有了新恒星可以诞生的条件。",
+    "observe": "五月晚间从大角星向西，经牧夫座 η 星找到后发座 α 星，再向北偏西约四点五度。也可从后发座35向东北挪不到一度。十五至二十厘米镜先低倍认椭圆的灰晕和亮核，透明度好时升至百倍左右，用余光找核旁的暗弧。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-64/",
+      "https://www.skyledge.net/Messier64-hop.htm",
+      "https://calgary.rasc.ca/downloads/Marathon_Checklist.pdf#page=2"
+    ]
+  },
+  "M66": {
+    "story": "M66 是狮子座三重星系中很容易认出的一员。对照图中两边的旋臂，一侧张得更开，核心看起来也有点偏。邻近星系的引力可能参与塑造了这种不对称。狮子座在希腊传说中则是涅墨亚的狮子，赫拉克勒斯的第一项任务便是制服它。",
+    "observe": "四月晚间向南找狮子座后腿的 θ 星，往东南约两度半扫。十至十五厘米镜低倍可同看两团较明显的椭圆微光 M65、M66，北侧较细长的第三个成员更难，要等无月好天。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-66/",
+      "https://www.skyledge.net/Messier65-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/leo-constellation/"
+    ]
+  },
+  "M67": {
+    "story": "这幅图的细星来自巨蟹座的疏散星团 M67。对容易随时间散开的疏散星团来说，它能维持约四十亿年十分难得，成员中还有不少与太阳年龄、成分相近的星。希腊传说里的巨蟹是赫拉派去牵制赫拉克勒斯的小蟹。认星时，它恰好藏在两座亮星多的星座之间。",
+    "observe": "二至三月晚间看南方高处，在北河三与轩辕十四之间认巨蟹座，由巨蟹座 α 星向西约一点五度。双筒在暗处见一小簇朦光，小望远镜用低倍能逐渐分出许多细小星点。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-67/",
+      "https://www.skyledge.net/Messier67-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/cancer-constellation/"
+    ]
+  },
+  "M68": {
+    "story": "M68 是长蛇座方向的球状星团，图里亮暗不同的星仿佛层层叠在一起。它们靠彼此的引力维系，整个星团横跨约一百光年。长蛇座在希腊传说里是断头还会再长的九头蛇，赫拉克勒斯靠同伴灼烧断口才制伏它。真实的星团在长蛇的身躯方向，靠近乌鸦座。",
+    "observe": "四五月晚间找角宿一西南的乌鸦座四边形。沿东边的 δ 星经 β 星向南延长半段，借附近五等星定位。望远镜低倍见淡圆斑，十五至二十厘米镜可试分外侧星，南天近地处要避霾。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-68/",
+      "https://www.skyledge.net/Messier68-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/hydra-constellation/"
+    ]
+  },
+  "M69": {
+    "story": "人马座的 M69 在画面中有一个明亮而紧密的中心。对年老的球状星团来说，它的恒星含较多比氦更重的元素。天文学家把这些元素统称为金属，氧和我们骨头里的钙也包括在内。M69 的成分说明，即使都是古老星团，它们形成时所用的气体也有不同的经历。",
+    "observe": "八月晚间在南方低空找到茶壶，从壶底西端的人马座 ε 向东北约两度半找。十至十五厘米镜低倍见中心略亮的小雾团。北纬四十度最高不足十八度，北纬约五十八度起不升，或遇遮挡时可改看 M22。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-69/",
+      "https://www.astronomy.com/astronomy-for-beginners/sagittarius-in-detail/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-22/"
+    ]
+  },
+  "M70": {
+    "story": "M70 是人马座一个中心格外紧密的球状星团。照片里的亮星挤向中央，到了目镜中却常合成一个小光核。一九九五年，两位观测者在它邻近的天区各自发现了后来闻名的海尔－波普彗星。熟悉固定的背景天体，正能帮人认出一团本来不在那里的光。",
+    "observe": "八月暗夜朝正南低处，先认茶壶壶底的 ε 与 ζ 两星，在连线近中点低倍扫找。十五厘米镜通常见小圆晕和亮核，难拆成星。北纬四十度中天仅约十八度，北纬约五十八度起不升，低空不清可改看 M13。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-70/",
+      "https://www.messier-objects.com/messier-70/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/"
+    ]
+  },
+  "M71": {
+    "story": "天箭座的 M71 没有许多球状星团那样拥挤的中心，照片里一颗颗星显得更容易分开。它曾长期被当作疏散星团，直到二十世纪七十年代，研究者才逐渐认定它是较松散的球状星团。按一则希腊传说，这片小星座是赫拉克勒斯射落巨鹰、解救普罗米修斯的箭。",
+    "observe": "八九月晚间从牛郎星朝北约十度，在银河星野里辨出天箭的小箭形。对准箭杆的 δ 与 γ 星之间，再略向南。双筒在暗处只见薄雾，用十五厘米镜升到约百倍，可试分外层细星。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-71/",
+      "https://www.skyledge.net/Messier71-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/sagitta-constellation/"
+    ]
+  },
+  "M72": {
+    "story": "宝瓶座的 M72 在深空照片里是一群老星挤成的球状星团。仔细分辨背景，还能找到比星团远得多的小星系。它是梅尚协助梅西耶编目时最早发现的星团。宝瓶座另有希腊传说，说特洛伊少年伽倪墨得斯被带上奥林波斯山，为众神斟酒。",
+    "observe": "九月晚间看南天，从摩羯座 θ 星往北偏西约五度找到呈小叉形的 M73，再西移一点五度。选无月地用十五至二十厘米望远镜，低倍先辨淡圆光斑，放大后核心也只是稍亮。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-72/",
+      "https://www.skyledge.net/Messier72-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/aquarius-constellation/"
+    ]
+  },
+  "M74": {
+    "story": "M74 几乎把整个盘面转向我们，图中两条舒展的旋臂缀着蓝色新星和粉红的气体云。它的光铺开得很匀，在小望远镜里反而难找，所以叫幻影星系。双鱼座也有一则罗马传说：维纳斯与丘比特化作鱼逃离怪物堤丰，用绳把彼此系住，免得走散。",
+    "observe": "十一月无月夜在南天高处找飞马大四边形，把南边向东延伸，找到双鱼座 η 星，再向东北偏东一度多。用二十厘米级望远镜以低倍和余光找淡圆斑，通常只能确认中央稍亮。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-74/",
+      "https://www.skyledge.net/Messier74-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/pisces-constellation/"
+    ]
+  },
+  "M75": {
+    "story": "这是靠近摩羯座边界的人马座球状星团 M75。细看照片，外面的星还一颗颗分明，越到中央，光就越紧地叠在一起。它是梅西耶星表里中心最集中的球状星团。梅尚一七八〇年先找到了它，梅西耶同年秋天测定位置并收录，遥远又紧密的它在小镜里几乎会被错作一颗星。",
+    "observe": "九月晚间看南方，从牛郎星往东南找摩羯座的宽角星形，按星图在西南侧找赤经二十时零六分、赤纬负二十二度附近。十五至二十厘米镜中它像带一点雾边的星，别用肉眼找。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-75/",
+      "https://www.skyledge.net/Messier75-hop.htm"
+    ]
+  },
+  "M76": {
+    "story": "小哑铃星云是英仙座一颗濒死恒星抛出的气体。亮腰带两边还伸出较淡的瓣，早期图像受视场限制，容易只看到它的一部分。哈勃在升空三十四周年公布的图像把双瓣一同呈现，让人可以从同一张图看出，明亮的腰带和外侧气体怎样连成一体。",
+    "observe": "十一至十二月晚间看北方高空，从仙女座 γ 星附近借星图找英仙座 φ 星，再往北约一度。二十厘米级望远镜在无月暗空先找短而灰的长斑，换中倍或加星云滤镜试辨两端较亮处。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-76/",
+      "https://www.skyledge.net/Messier76-hop.htm",
+      "https://science.nasa.gov/missions/hubble/hubble-celebrates-34th-anniversary-with-little-dumbbell-nebula/",
+      "https://astrospeedrun.com/learn/o1/o1-11/"
+    ]
+  },
+  "M77": {
+    "story": "鲸鱼座的 M77 有一颗格外明亮的核心。照片中，尘带绕着它盘旋，臂上散着蓝红相间的恒星诞生区。它也是典型的赛弗特星系，核心的强辐射来自物质落向超大质量黑洞的过程。希腊传说中，鲸鱼座是波塞冬派出的海怪，后来被珀耳修斯打败。",
+    "observe": "十二月晚间看南天，从飞马大四边形南边向东延伸到鲸鱼座头部的星圈，再向南找鲸鱼座 δ 星。从它向东约四分之三度，十厘米镜低倍可见像星点的亮核和小片淡晕。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-77/",
+      "https://www.skyledge.net/Messier77-hop.htm",
+      "https://www.constellation-guide.com/constellation-list/cetus-constellation/"
+    ]
+  },
+  "M78": {
+    "story": "猎户座的M78是一片反射星云。亮斑沿着暗尘的边缘露出来，是附近恒星的光被尘粒散射后，绕了一程才来到我们眼前。梅尚在一七八〇年发现它。目镜里那团光向一侧拖开，难怪曾让找彗星的人认错。哈勃则用红外光探看藏在尘幕后、仍在成长的原恒星。",
+    "observe": "一月无月夜朝南，从猎户腰带东端的参宿一向东北挪约两度。用十至十五厘米望远镜低倍定位，再稍加倍率。暗空下可见两颗星泡在偏向一侧的灰雾里，照片的颜色和暗尘细纹留给长曝光。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-78/",
+      "https://calgary.rasc.ca/messiers.htm"
+    ]
+  },
+  "M79": {
+    "story": "猎户脚下的天兔座，藏着这个向中心越挤越亮的球状星团。古希腊诗人阿拉托斯笔下，大犬一直追在天兔后头，那是星座传说。M79里也有件耐人寻味的事：老星群中混着显得格外年轻的蓝离散星，有些可能是恒星合并，或从伴星那里取得物质后形成的。",
+    "observe": "一月晚间看南天，从猎户的参宿七往南认天兔座α、β两星，顺着α到β的方向再延约四度。暗处可用双筒试找小雾点，十五至二十厘米镜更稳，低倍是紧凑圆斑，增倍后才有机会分开外围星点。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-79/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Topics/astronomy/_Texts/secondary/ALLSTA/Lepus%2A.html"
+    ]
+  },
+  "M80": {
+    "story": "这团密密匝匝的星光是天蝎座球状星团M80。希腊传说中，天蝎曾蜇死猎人俄里翁。星团深处真正发生过的爆发，则是人类在一八六〇年看见的一颗新星。白矮星积下伴星送来的物质，表面发生热核爆发，短时间内便从成群的老星间亮了出来。",
+    "observe": "六月无月夜，等红色心宿二升到南天较高处，在它和天蝎座β星之间找，目标距心宿二约四度半、偏西北。十至十五厘米镜会见到中心很紧的灰白圆团，别和心宿二西边更宽散的M4混淆。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-80/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://www.space.com/stargazing/constellations/watch-out-for-the-giant-scorpion-hiding-in-the-summer-sky",
+      "https://www.astronomy.com/astronomy-for-beginners/riches-of-the-scorpion/"
+    ]
+  },
+  "M81": {
+    "story": "照片里的两条旋臂从暖白的隆起旁展开，蓝亮的臂段里有较年轻的恒星，中央隆起则聚着许多老星。这是波德在一七七四年发现的M81。顺着暗尘带往里看，真正藏在核心的还有一颗约七千万太阳质量的黑洞。那片平静的暖光里，容得下截然不同的尺度。",
+    "observe": "四月晚间在北天找北斗，从天玑穿过天枢，沿斗口斜线再延约一段同样距离。暗空下十倍双筒可试找一团微光，小望远镜低倍可见椭圆和亮核，并把细长的M82收入同场。旋臂通常难见。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-81/",
+      "https://www.telescopeclinic.com/hops.html"
+    ]
+  },
+  "M82": {
+    "story": "雪茄星系M82把狭长的盘侧向我们，照片上从盘面两侧伸出的红丝，是多波段合成图显出的外流。邻居M81的引力扰动促成了密集的恒星诞生。大质量恒星的风与爆炸又搅动气体，把它们推向盘外。若在展厅并排看这对邻居，可以留意它们截然不同的轮廓。",
+    "observe": "四月晚间朝北，从北斗天玑过天枢向外再延约十度。先找较亮的M81，M82就在约半度外的北侧。十五厘米镜低倍能分出它细长的灰痕，暗空下可用中倍试找斑驳暗隙，红色外流留给照片。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/",
+      "https://www.telescopeclinic.com/hops.html"
+    ]
+  },
+  "M83": {
+    "story": "这张南风车星系几乎正面朝向我们，粉红的发光气体沿旋臂点缀在暗尘边上，一些地方正结伴诞生新星。长蛇座的一则希腊传说把它想成赫拉克勒斯迎战的九头蛇。星系里真正留下许多壳状遗迹的，是超新星，它们把炼成的元素送回了星际气体。",
+    "observe": "五月末至六月无月夜朝正南，从长蛇座γ向东南约八度找。北纬四十度过中天仅约二十度高，用十五厘米镜低倍看淡斑。约北纬六十度以北不升出地平线，可改看北天M101或看哈勃图。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-83/",
+      "https://messier.lamost.org/seds/seds.org/messier/en/m/m083.html",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://freestarcharts.com/images/Articles/Messier/Single/M83_Finder_Chart.pdf#page=1"
+    ]
+  },
+  "M84": {
+    "story": "M84的老星合在一起，像一层从中央渐淡的柔光。把照片里的亮核放大，会发现有细暗尘带横过它。哈勃还曾替这里的气体测速度，核心两侧的运动显示有一个超大质量黑洞。是这些气体的动静，让我们从一团几乎沉默的光里读出中心的重力。",
+    "observe": "五月无月晚间朝南高处，从狮尾五帝座一向室女座ε走到约半程。用十五至二十厘米镜和低倍广角目镜，同场两团中偏西的是M84。它的亮心和淡晕比照片里的细尘纹容易认。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-84/",
+      "https://www.skyledge.net/Messier84-hop.htm"
+    ]
+  },
+  "M86": {
+    "story": "哈勃拍下M86亮核周围一片柔和的光，散布其间的点状光源有些是属于它的球状星团。它和近旁许多星系同属室女座星系团，光谱却显示它正朝我们这边运动：它从星系团远侧向团心坠去，自身的运动足以盖过沿这条视线的宇宙膨胀。",
+    "observe": "五月晚间从狮尾五帝座一朝室女座ε扫到中途，用十五厘米镜低倍找同视场两团。偏东、外晕略显拉长的是M86，M84在它西面。若换二十厘米口径并避开月光，还可沿旁边的淡斑追马克良链。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-86/",
+      "https://www.skyledge.net/Messier84-hop.htm"
+    ]
+  },
+  "M87": {
+    "story": "这团铺开的金白星光来自室女座巨椭圆星系M87。请看亮核右侧、略偏上的那截蓝白细束，那是接近光速的粒子喷流，动力来自物质落向中央黑洞时释放的能量。照片里亮核外还有些针尖般的光点，其中不少其实各自聚着一整团恒星。",
+    "observe": "五月晴朗无月夜看南天，从五帝座一与室女座ε的连线中段找到M84和M86，再从M86向东南移约一度。十至十五厘米镜能见柔圆的外晕和亮心。那道著名的喷流极难目视，可以回到哈勃照片细看。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/",
+      "https://www.skyledge.net/Messier84-hop.htm"
+    ]
+  },
+  "M88": {
+    "story": "倾斜的盘让M88的旋臂在照片里排得格外紧凑，弯曲的暗带一直绕向明亮的活动星系核。梅西耶在一七八一年三月的同一个夜晚登记了一批拥挤在这片天区的目标。轮到这座星系时，他已经在用一晚的观测为后来的人勾勒出一片星系群。",
+    "observe": "五月晚间向南高空，先在狮尾与室女座ε之间定位M86，再向东北约两度找M88。M91在它以东不到一度。暗空用十五至二十厘米镜，能认出带亮核的长椭圆，完整旋臂很难目视。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-88/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://www.skyledge.net/Messier88-hop.htm"
+    ]
+  },
+  "M89": {
+    "story": "在一排形状各异的星系之间，M89几乎圆得像用圆规画过。画面里泛白的核心外，有些星点是绕它运行的球状星团。再往外，这座椭圆星系还有一层很广、很淡的光包层。明亮部分的边界只是眼睛容易看见的地方，整个星系的光分布远比它舒展。",
+    "observe": "五月无月晚间看南天，沿狮尾至室女座ε找到M87，由它往东略偏北约一点二度。用二十厘米镜低至中倍寻找一枚中央变亮的小圆斑。若同场或邻近有一团明显拉长的灰光，多半是东北边的M90。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-89/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://rascmontreal.org/SkywardAccess/Skyward_2024/Skyward_2024-04-compressed.pdf#page=28"
+    ]
+  },
+  "M90": {
+    "story": "M90的盘面被暗尘画出细纹，内侧还有一些发红的恒星诞生区。它穿过室女座星系团较密的区域时，团内气体像迎面吹来的风，把盘上原可继续造星的气体扫走了许多。旋臂仍留着原来的模样，较外侧如今却鲜有新星诞生。",
+    "observe": "五月无月晚间朝南，从室女座星系群的近圆斑M89向北略偏东约零点七度。十五至二十厘米镜低倍搜寻，再稍加倍率，可见朝一条轴拉长的灰光和较亮核心。彩色造星区和盘外淡气体留给照片。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-90/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://rascmontreal.org/SkywardAccess/Skyward_2024/Skyward_2024-04-compressed.pdf#page=28"
+    ]
+  },
+  "M91": {
+    "story": "画面中央伸出的亮棒属于后发座的旋涡星系M91。它的旋臂仍在，年轻恒星却生得少，天文学家把这类星系称为贫血星系。它曾让查星表的人无处可寻。后来有人发现若把梅西耶手记里的偏移量从M89重新量起，就能落到今天认作M91的星系附近。",
+    "observe": "五月找没有月光的郊外，向南高处，从较显眼的M88朝东约一度扫过去。用二十厘米或更大口径，低倍定位后侧视找有微亮中心的淡灰斑。普通目镜里很难认出横棒，可用相邻的M88核对位置。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-91/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://naedine.astrolab.ru/sites/default/files/books/omeara3.pdf#page=20",
+      "https://www.skyledge.net/Messier88-hop.htm"
+    ]
+  },
+  "M92": {
+    "story": "武仙座的M92，照片中心白得发亮，近旁却还能数出许多独立星点。这团古老恒星只含少量比氦重的元素，给我们看见银河早期的化学模样。希腊传说给这里的武仙安上了赫拉克勒斯的名字。星团记录的则是早在人类给星空命名之前就开始的故事。",
+    "observe": "七月暗夜看头顶偏北，先认出武仙座四颗星围成的梯形，从北边一角的武仙座π向北略偏东约六度。双筒见细小圆雾，十五至二十厘米镜增倍后可试分外围星点。极暗天空下才值得肉眼挑战。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-92/",
+      "https://calgary.rasc.ca/messiers.htm",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://tony-flanders.com/messier-guide-early-summer/",
+      "https://www.chandra.si.edu/photo/constellations/hercules.html"
+    ]
+  },
+  "M94": {
+    "story": "一圈密实的亮结围住猎犬座星系M94的核心，很像给星系戴上环。亮结里有大量刚出生的恒星。一种解释是向外传播的压缩波把气体扫密，给新星凑足了原料。把视野拉到哈勃特写之外，还能找到延伸得很远、比内环暗得多的旋臂。",
+    "observe": "五月晚间看高空，从猎犬座α与β连线的中点向北约一点五度找。十至十五厘米镜低倍先找小而锐亮的核，再侧视外围淡圆晕。目标外盘很暗，小镜通常看不到照片里的环纹，别急着加高倍率。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-94/",
+      "https://tony-flanders.com/messier-guide-early-spring/"
+    ]
+  },
+  "M95": {
+    "story": "M95中间一条亮棒伸向两端，紧绕的旋臂像从棒梢接出，臂上的蓝色亮点多半指向近期诞生的恒星。它位于狮子座。按希腊传说，这头狮子是赫拉克勒斯制服的涅墨亚狮。你也可以用这副狮子的轮廓来记路，星系就在狮身那片天区。",
+    "observe": "四月晚间朝南高处，找轩辕十四与狮子座θ，沿连线到中段略偏南处。十五至二十厘米镜低倍找近邻M96，再移到它西面约四十分角。M95常是中心稍亮的淡圆斑，小镜下横棒不显眼。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-95/",
+      "https://manuals.plus/m/075d7045d5f536d1d17a76709d4e25e7b89182b451bc4303669e51221021f51b.pdf#page=199",
+      "https://www.theoi.com/greek-mythology/star-myths.html"
+    ]
+  },
+  "M96": {
+    "story": "这座旋涡星系的亮核近旁像有一团卷起的气流，暗尘绕得并不均匀，亮核也略偏离外盘中心。这是狮子座的M96。邻近星系的引力可能帮忙拉出了这种不对称。在哈勃图上，外盘成环分布的粉红气泡，还圈出了各处年轻大质量恒星正在照亮的气体。",
+    "observe": "四月无月晚间看南天，沿轩辕十四到狮子座θ的方向扫到中段稍偏南。从M95往东不到一度就是M96。十五至二十厘米镜里它像一团略扁的灰光，中心较集中，外缘和尘带远没有照片上分明。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-96/",
+      "https://manuals.plus/m/075d7045d5f536d1d17a76709d4e25e7b89182b451bc4303669e51221021f51b.pdf#page=199"
+    ]
+  },
+  "M98": {
+    "story": "M98几乎拿盘沿对着我们，图中那层扁长光带被尘埃切出深浅，核附近仍有气体和恒星诞生区。它位于后发座。古代传说说，王后贝勒尼基献出的发绺不见了，宫廷天文学家科农便指向星空，说诸神已把它挂在那里。那片发绺的方向上，还有更遥远的星系。",
+    "observe": "五月无月晚间朝南，沿狮尾五帝座一向后发座α前进约三分之一，找到五等的后发座6。往西移约半度，用二十厘米镜低至中倍侧视，寻找横在背景上的淡细条，亮星移到视场边缘会好辨一些。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-98/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://www.astronomy.org/StarWatch/February/index-2-21.html",
+      "https://rasc.ca/sites/default/files/MessierMinutesGuide_Part6.pdf#page=7"
+    ]
+  },
+  "M99": {
+    "story": "这张哈勃照片放大了M99一侧的旋臂，蓝白亮结沿弯曲的尘带分布。二〇一〇年，天文学家在一条臂上逮到一闪即逝的红色爆发，亮度介于典型新星与超新星之间。哈勃在它变暗时拍下精细影像，让研究者能把爆发的位置留在星图上，至于当时究竟发生了什么，仍有不同解释。",
+    "observe": "五月晴夜朝南，先在狮尾和后发座α之间找到后发座6，再往东南挪约一度。十五至二十厘米镜低倍可寻到一团近圆的灰光。暗空用更大口径才有机会看出臂的偏斜，爆发是旧影像记录。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-99/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://rasc.ca/sites/default/files/MessierMinutesGuide_Part6.pdf#page=7"
+    ]
+  },
+  "M100": {
+    "story": "M100的旋臂舒展，亮星沿着暗尘的曲线分布。哈勃在臂里追踪过一批造父变星，看它们怎样有规律地变亮、变暗。脉动周期会透露恒星本身有多亮，再跟我们收到的亮度一比，就能量出星系有多远。这点一点的明灭，曾帮人把宇宙的尺子校得更远。",
+    "observe": "五月无月晚间朝南高处，从五帝座一往后发座α方向认出后发座6，再沿旁边几颗五六等星走向东北约两度。十五厘米镜低倍通常只见中央稍亮的一片圆雾。造父变星太暗，业余目视分辨不了。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-100/",
+      "https://www.skyledge.net/Messier84-hop.htm",
+      "https://science.nasa.gov/missions/hubble/hubble-space-telescope-measures-precise-distance-to-the-most-remote-galaxy-yet/",
+      "https://rasc.ca/sites/default/files/MessierMinutesGuide_Part6.pdf#page=7"
+    ]
+  },
+  "M101": {
+    "story": "大熊座的风车星系M101几乎把盘面全展开给我们看，沿臂的亮斑是成群新星诞生的地方。哈勃用了五十一次曝光拼起主体，再用地面影像补白。希腊星座传说里，被变成熊的卡利斯托险些被儿子误猎，宙斯将她安置于天上，成为大熊座。",
+    "observe": "五月至六月晚间仰看北天，让北斗柄末端的摇光与开阳作底边，在两星连线北侧找近等边三角形的顶点。避开月光，用十五至二十厘米镜低倍侧视，常只见铺得很开的淡雾，别被它看似亮的总星等骗了。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-101/",
+      "https://www.telescopeclinic.com/hops.html",
+      "https://adsabs.harvard.edu/pdf/2009ASPC..409..157A#page=2"
+    ]
+  },
+  "M102": {
+    "story": "图上把纺锤星系分开的黑线，是我们从侧面看见的一层薄尘。它比外侧的星盘稍有翘曲，可能保存着久远的引力扰动。M102本身也有一桩旧疑案：梅尚后来称它重复了M101，后人按原记载找到另一片星光。这张卡沿用哈勃图录的认法，指天龙座NGC 5866。",
+    "observe": "六月晚间找北天高处，从牧夫座θ朝天龙座ι走到约三分之二处，找五等星SAO 29402，再往南约一度。十五至二十厘米镜低至中倍能见紧凑细长的光斑。照片中的细尘线很难目视。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-102/",
+      "https://www.kasonline.org/primefocus/1996/PF0396.pdf#page=8",
+      "https://messier.lamost.org/seds/seds.org/messier/en/m/m102d.html"
+    ]
+  },
+  "M104": {
+    "story": "草帽星系的帽冠有圆鼓鼓的星光，帽檐则是一道几乎侧对我们的暗尘盘。暗带虽把一部分星光遮住，其中仍有恒星在形成。哈勃还在这顶帽子周围分辨出成群的球状星团，据估计近两千个。许多星团和银河系里那些最老的星团一样年长。",
+    "observe": "五月月暗时朝南，从室女座的角宿一向西约十一度半，或从乌鸦座δ向东北约六度。十五厘米镜可见带亮心的细长灰光。透明度好时用二十厘米以上口径稍加倍率，试找沿长边压着亮晕的暗线。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/",
+      "https://freestarcharts.com/20-guides/messier/329-messier-104-m104-sombrero-galaxy-spiral-galaxy"
+    ]
+  },
+  "M105": {
+    "story": "狮子座的M105外表很平顺，亮心外一层柔光慢慢淡去。哈勃测到靠中心的恒星跑得很快，由此推知中心藏着超大质量黑洞。还有一段目录往事：天文学家海伦·霍格找到梅尚描述这座星系的旧信，一九四七年，它终于补入梅西耶星表。",
+    "observe": "四月晚间面向南天，在轩辕十四和狮子座θ之间找M95、M96，再从M96向北略偏东约一度。低倍用十五厘米镜，M105像带亮心的圆斑。口径更大时可在旁边看到淡一些的NGC 3384。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-105/",
+      "https://manuals.plus/m/075d7045d5f536d1d17a76709d4e25e7b89182b451bc4303669e51221021f51b.pdf#page=199"
+    ]
+  },
+  "M106": {
+    "story": "猎犬座的M106有旋臂绕过亮核，有些影像里还浮着两缕红色细丝。那对额外的臂并非成列的恒星，而是受激的气体。天文学家把它和中心黑洞附近的剧烈活动联系起来。哈勃拍下了这座星系的大部分细节，地面上业余观测者的图像也帮忙补齐了视野。",
+    "observe": "五月晚间向北部高空，在北斗天玑与猎犬座β之间找接近中点的位置。十至十五厘米镜能见亮核和沿一条轴扩开的淡光。先用低倍看整体，异常旋臂在普通目镜里难见，留到多波段照片里辨认。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-106/",
+      "https://tony-flanders.com/messier-guide-early-spring/"
+    ]
+  },
+  "M107": {
+    "story": "M107是蛇夫座一个较疏松的球状星团，亮点从中间散向边缘，哈勃能把许多年老的成员一颗颗分开。按一支希腊传说，蛇夫是名医阿斯克勒庇俄斯，能让死者重获生命，惹来宙斯的雷霆。星团的长寿另有缘由：其中许多低质量恒星燃烧得慢，早已亮过数十亿年。",
+    "observe": "七月晚间朝南找蛇夫座ζ，从它向南偏西约三度，方向大致朝天蝎座β。无月夜用十至十五厘米镜先看一团边缘松、中心渐亮的灰光。若天空够暗，可用二十厘米镜增倍尝试拆出外层星粒。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-107/",
+      "https://tony-flanders.com/messier-guide-early-summer/",
+      "https://chandra.cfa.harvard.edu/photo/constellations/ophiuchus.html"
+    ]
+  },
+  "M108": {
+    "story": "M108几乎以侧面对着我们，星盘拉成窄长的一片，中央没有很突出的隆起，因而得名冲浪板。借着细看这条斑驳的星盘，天文学家发现其中还有庞大的气体壳，有些可能由年轻大质量恒星的星风和超新星撑开。卡面只截取了斑驳的星盘一角，拉远视野才会看见冲浪板般的轮廓。",
+    "observe": "四月暗夜在北天找到北斗天璇，向东南约一点五度，用十五至二十厘米镜低倍找断续的细灰条。可顺同一方向再挪不到一度找较圆的猫头鹰星云M97。先在宽视场认清一条一圆，再分开细看。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-108/",
+      "https://www.telescopeclinic.com/hops.html",
+      "https://calgary.rasc.ca/messiers.htm"
+    ]
+  },
+  "M109": {
+    "story": "卡面上，弯曲的暗尘带绕过明亮的星系核心。把视野拉宽，才容易看清两条旋臂从中央亮棒的两端附近伸出。这是藏在北斗斗身旁的大熊座棒旋星系。希腊传说有一版说，化成熊的卡利斯托被送上天，成了大熊座。眼前这片星光来自远在那些斗星背后的另一座星系。",
+    "observe": "春夜朝北找高悬的北斗，从天玑朝东南挪约四十角分。选无月暗空，用十五厘米以上望远镜低倍找微亮的灰色椭圆，再把天玑移出视野减轻眩光。目镜里多半只见亮核，旋臂很难辨认。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-109/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://www.rasc.ca/sites/default/files/MessierMinutesGuide_Part%205.pdf#page=3"
+    ]
+  },
+  "M110": {
+    "story": "卡面上，密密的星点围出柔和的亮区。这是仙女座大星系的椭圆形小卫星。椭圆星系通常少有冷气体与尘埃，M110 却能在中心附近找到暗尘和年轻蓝星。按希腊传说，仙女座是被缚在岩石上、后来获珀耳修斯解救的安德洛墨达。",
+    "observe": "秋夜面向东北至高空，从仙女座的奎宿九往北经仙女座 μ 星找 M31。看清主星系亮核后，用十至十五厘米望远镜低倍向西北移约半度，侧视较松散的灰白椭圆。小双筒通常先看见主星系。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://calgary.rasc.ca/messiers.htm"
+    ]
+  },
+  "C6": {
+    "story": "这只猫眼的瞳孔是一颗演化晚期恒星，内侧有交叠的气壳，外面还套着一圈圈较淡的纹路。哈勃影像显示至少十一层环，它们是从侧面投影出来的一层层气壳。早在十九世纪，赫金斯就用光谱在这里辨认出发光气体，给当时难以分辨的星云提供了新线索。",
+    "observe": "夏末秋初晚间往北高空看。先认天龙座 δ 星，再用星图按赤经约十八时、赤纬北六十七度落镜。十厘米镜中先找偏蓝绿的小圆斑，再升到百倍确认它有面；照片上的细环通常看不到。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-6/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://skyandtelescope.org/astronomy-news/observing-news/first-planetary-nebula-spectrum-08142014/"
+    ]
+  },
+  "C11": {
+    "story": "卡里的薄亮弧包着一颗偏离圆心的恒星，看上去像有人把肥皂泡吹歪了。真实的推手是炽热恒星吹出的高速星风，它把周围气体扫成壳，朝较密气体的一侧膨胀较慢。希腊传说中，仙后座那位王后因夸耀美貌，引来了海神的惩罚。",
+    "observe": "秋夜看北方高处的仙后座，顺王良四到王良一的连线再延长约同样距离，找星团 M52，再向西南移约半度。暗空下用二十厘米镜低倍配 UHC 滤镜找星旁微雾，完整泡边很难目视。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-11/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://www.skyledge.net/Messier52-hop.htm"
+    ]
+  },
+  "C20": {
+    "story": "卡面像有一小圈云被搅出了旋纹。这是哈勃从北美洲星云里截下的一角，旋纹旁有仍在演化的年轻恒星。把视野拉大，才会看到整个发射区为何得名：前景暗尘挡住一部分辉光，刻出近似墨西哥湾的凹口，观测时可从这道明暗交界入手，慢慢找出星云的轮廓。",
+    "observe": "夏末秋初，找到高悬的天津四，往东约三度扫。无月暗空下用七倍双筒找宽阔淡雾，也可用低倍广角镜加 UHC 滤镜，从墨西哥湾一带的明暗边缘辨形；城市里很容易把雾光淹没。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-20/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://www.rasc.ca/sites/default/files/publications/JRASC-2000-06.pdf#page=60"
+    ]
+  },
+  "C27": {
+    "story": "眉月边缘的亮结像一截被打散的珠串。这里的核心是大质量沃尔夫–拉叶星：它现在的快风追上恒星早先抛出的慢风，把物质扫成壳，壳又碎成照片里的亮团。赫歇尔在十八世纪末发现这片微光，如今我们能从它的形状读出同一颗恒星不同时期的风。",
+    "observe": "夏末夜里取天鹅座北十字中心的天津一，向西南约两度。选透明无月夜，用二十厘米左右望远镜低至中倍配 OⅢ 滤镜，侧视中央星附近一段浅弧。目镜里先见局部亮边，整圈更难。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-27/",
+      "https://www.skyledge.net/NGC6888-hop.htm"
+    ]
+  },
+  "C33": {
+    "story": "卡上长长的细丝是东面纱星云的一小段。很久以前，一次超新星爆发把冲击波推入周围的星际气体；我们接近侧看那些发光的薄层，于是看见一道道密集的亮边。哈勃把不同元素的发射分配给不同颜色，好让我们追出这些细丝的走向。",
+    "observe": "夏末秋初天鹅座在高空时，从天鹅座 52 星向东北偏东扫约二点五度，找东边长弧。暗空下用十五厘米以上望远镜、低倍广角和 OⅢ 滤镜慢扫，亮段像细灰丝；目镜不会呈现照片的配色。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-33/",
+      "https://www.rasc.ca/sites/default/files/publications/ObserversHandbook-1985.pdf#page=170",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://skyandtelescope.org/stargazing-and-observing/celestial-objects-to-watch/explore-veil-nebula/"
+    ]
+  },
+  "C39": {
+    "story": "明亮的内圈外面，淡壳上垂着一根根彗尾状细丝，这是双子座的行星状星云 NGC 2392。中心恒星抛出的气体被照亮，才有这层层外衣。按希腊传说，双子座的卡斯托耳和波吕丢刻斯一凡一神，后来分享不死之身；那对亮星也是找这片小云的路标。",
+    "observe": "冬末晚间看南方高空的双子，从北河三循星图到双子座 δ 星，再向东南偏东约二点五度。十厘米镜低倍能找出邻星旁的蓝灰小盘，提到百倍更容易确认它有面，外壳的细丝很难看到。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-39/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://www.space.com/stargazing/what-to-look-for-in-night-sky-december-2026"
+    ]
+  },
+  "C46": {
+    "story": "这朵像彗星的小扇子由尘埃反射星光，扇尖附近是年轻的麒麟座 R 星。它前方的尘埃团能投下移动的影子，短短数周到数月间，照片里的亮纹就可能改样。哈勃曾研究它的变化，它还是帕洛马山海尔望远镜拍下的首个天体目标。",
+    "observe": "冬夜向南，从参宿四朝南河三的方向找麒麟座圣诞树星团，从麒麟座 S 星向南偏西约一点二度定位。十至十五厘米望远镜中倍下，暗空里可见一小缕三角烟雾。隔月同设置拍照，比用肉眼追变化可靠。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-46/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://academic.oup.com/mnras/article/540/1/52/8124826",
+      "https://astro.caltech.edu/palomar/about/history.html",
+      "https://britastro.org/vss/obj-mon.html",
+      "https://www.asc.ohio-state.edu/trittmann.1/CaldwellPictures.html"
+    ]
+  },
+  "C55": {
+    "story": "两端细细伸出的亮结，让这团气体在照片里有点像戴环的土星。宝瓶座这颗行星状星云来自晚年恒星抛出的外层气体，细长突起在主壳之外。赫歇尔十八世纪便发现了它，后来罗斯勋爵用更大的望远镜看出这种外形，为它留下了土星星云的称呼。",
+    "observe": "初秋晚间向南看，借星图找到宝瓶座 ν 星，再往西约一点三度。十厘米镜低倍下近似星点，逐步升至百倍以上可辨淡蓝绿椭圆；两端突起需较大口径和稳定气流，普通目镜里主要看中央亮盘。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-55/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://www.astronomy.com/science/saturn-nebula/"
+    ]
+  },
+  "C59": {
+    "story": "照片里像眼睛的双层轮廓，是长蛇座一颗濒死恒星留下的发光气壳。它叫木星幽灵，也称木魂星云，因为视直径和木星所见大小相仿。按古希腊传说，赫拉克勒斯斩下九头蛇的头时，伤口又冒出新头，伊俄拉俄斯用火封住伤口才助他制服长蛇。",
+    "observe": "春夜向南找橙色的星宿一，用星图沿长蛇身向东找到长蛇座 μ 星，再朝南约两度。十厘米镜用八十至一百二十倍，会见到与星点不同的小蓝绿椭圆；大些的口径才更容易分出亮环。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-59/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://nadc.china-vo.org/astrodict/termdetails?id=1590"
+    ]
+  },
+  "C63": {
+    "story": "看卡面内缘，那些像拖着尾巴的小点是密实气尘结。它们朝向中央热星的一头被照亮，背后便留下细长的尾影。螺旋星云是较近的行星状星云，离我们约六百五十光年，哈勃因此能把这些在普通目镜里混成一团的细节逐一分开。",
+    "observe": "秋夜向南方较低处找宝瓶座 υ 星，目标约在它西南一度多。无月暗空用七至十倍双筒可试找淡圆雾；小镜配低倍广角和 OⅢ 滤镜更易辨出中间较暗，目镜里通常没有卡面的放射纹。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/"
+    ]
+  },
+  "C69": {
+    "story": "中间的暗腰把两边发亮的气体分开，给天蝎座的蝴蝶星云勾出双翼。厚尘带藏住炽热中心，抛出的物质沿两极伸展。希腊传说有一版说，猎人俄里翁夸口能杀尽野兽，于是大地派出蝎子；两者被放在相隔很远的天区，便有了夏蝎冬猎的轮换。",
+    "observe": "夏夜天蝎过正南时，从尾端亮星尾宿八沿蝎身向西约四度找。二十厘米镜加 OⅢ，常只见拉长的淡斑，双翼难全见。北纬约五十二度五十六分及以北不升，可改看夏夜高处的天琴座 M57。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-69/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=NGC+6302",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/"
+    ]
+  },
+  "C74": {
+    "story": "亮环里那颗显眼的星很容易抢走目光。南环星云的气体却主要来自更暗的伴星，那颗恒星在生命末期甩出外层，留下白矮星。卡面来自哈勃。另一张韦布中红外图把较暗的中心星和它周围的尘埃拍得格外清楚。",
+    "observe": "春初晚间朝正南低空，按船帆座 NGC 3132 星图定位；十五厘米以上镜中倍找带星点的灰白小椭圆。北纬约四十九度三十四分及以北不升；南面受遮挡时，夏夜可改找天琴座 M57 看小灰环。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-74/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://science.nasa.gov/svs/the-webb-space-telescope-studies-the-southern-ring-nebula/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/",
+      "https://science.nasa.gov/asset/webb/southern-ring-nebula-miri-compass-image/"
+    ]
+  },
+  "C83": {
+    "story": "卡面只截下这座侧向星系的一部分，星光间夹着深色尘带。可见光很难穿透这些尘埃，射电观测却在核心附近找到了异常强的水分子脉泽。这是首个被发现的水兆脉泽：特定条件下，水分子会放大微波讯号，帮天文学家探到被遮住的活动区域。",
+    "observe": "春末晚间等它过正南，按半人马座 NGC 4945 星图找；北纬三十五度仅高约五度。透明暗空用二十厘米镜侧视细长灰痕。北纬约四十度三十二分及以北不升，中纬度可改看同季北天的 M82。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-83/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/"
+    ]
+  },
+  "C92": {
+    "story": "卡上明亮的云壁与暗尘交错，属于银河系里一座巨大的恒星育儿室。里面的海山二在十九世纪发生大喷发，一度成为夜空中数一数二的亮星。按希腊传说，船底座所在的旧南船座象征阿尔戈号，伊阿宋和伙伴搭它出海寻找金羊毛。",
+    "observe": "春夜等它过正南，从船底座 η 星辨认周围宽广雾区。北纬约三十度零八分及以北，中心不升；更南也要地平清透，低倍双筒才好找灰雾。中纬度可在冬夜用双筒看猎户腰带南侧的 M42。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-92/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://www.theoi.com/greek-mythology/star-myths.html",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+    ]
+  },
+  "C103": {
+    "story": "照片里，亮星旁的云壁被挖出空腔，暗气尘向外伸展，像蜘蛛伏过的网。这座恒星育儿室在大麦哲伦云中。辐射和星风来自刚诞生的大质量恒星，它们一边把周围的气体推开，一边改变下一批恒星可以在哪里形成。",
+    "observe": "北纬约二十度五十四分及以北不升。若去南半球，十二月至二月晚间先找南天大麦哲伦云，再找东北侧亮结；双筒见灰白雾团，中型镜能辨弯丝。中国中纬度冬夜可用小镜看猎户腰带南侧的 M42，能见到灰雾包着亮星。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-103/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://esawebb.org/news/weic2212/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+    ]
+  },
+  "C106": {
+    "story": "哈勃把这团挤得发亮的星光拆成了一颗颗恒星，暖色的亮点里有进入晚年的红巨星。天文学家还用杜鹃座47追踪刚形成的白矮星，看到它们随时间从拥挤中心向外散开。很多恒星长久地彼此引力牵动，才会在一张看似静止的星团照片背后留下这种迁移。",
+    "observe": "北纬约十七度五十五分及以北不升。若去南半球，十至十一月晚间找南天小麦哲伦云西侧，肉眼见微糊星点，双筒见圆团。中国中纬度可在初夏找高空武仙座四边形西侧，用十五厘米镜辨认 M13 颗粒状的边缘。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-106/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/"
+    ]
+  },
+  "C109": {
+    "story": "亮心外的一圈薄雾在卡面围成略扁的壳。这是蝘蜓座的行星状星云，来自一颗年老恒星甩出的外层。裸露的热核照亮气体，让原本幽暗的壳显形。约翰·赫歇尔在十九世纪赴南非巡天时发现它，后来它被收入新总表，编号 NGC 3195。",
+    "observe": "北纬约九度零八分及以北不升。到南半球可在三至五月晚间在南天按赤经十时九分、赤纬南八十一度附近定位，用二十厘米镜中倍找仿佛胀开的灰星。中国中纬度可在夏夜用小镜看天琴座两颗亮星之间的 M57。",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-109/",
+      "https://www.saguaroastro.org/the-caldwell-catalog/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/"
+    ]
+  },
+  "P01": {
+    "story": "图标上亮眼的蓝缎带在金色饰扣两旁展开，让人想到梦美的讲解员装束。真实星空里也有一簇适合接住这抹蓝色的星：昴星团。那些著名的蓝雾是尘埃在散射星光。按希腊传说，那里住着擎天神阿特拉斯和普勒俄涅的七个女儿。",
+    "observe": "冬季晴晚从南天猎户腰带朝毕宿五方向延伸，找一小簇聚拢的星。先用肉眼数，再拿七倍双筒数同一小片，把两次结果画下来。照片中漂亮的蓝雾很淡，双筒里的主角是清楚的星点。",
+    "sources": [
+      "https://store.steampowered.com/app/316720/",
+      "https://science.nasa.gov/image-article/apod-2019-november-7-messier-45-the-daughters-of-atlas-and-pleione/",
+      "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/"
+    ]
+  },
+  "P02": {
+    "story": "这张本篇截图从下方仰看封印都市的街灯，灯杆和圆灯头掠过灰蒙蒙的雨幕。现实里，街灯会让眼睛来不及适应黑暗，向上散射的灯光还会抬高天空背景。想知道一盏灯究竟会借走多少星光，可以用冬夜最熟悉的猎户座来做一次小测量。",
+    "observe": "冬夜选猎户升到南边时，站在安全位置，先在灯边数腰带附近看得清的星，再到能挡住直射光的暗处等约二十分钟，数同一区域。只用肉眼，记下两处星数和月光情况，同晚比较。",
+    "sources": [
+      "https://key.visualarts.gr.jp/product/planetarian/story/",
+      "https://science.nasa.gov/solar-system/skywatching/night-sky-network/check-your-sky-quality-with-orion/",
+      "https://science.nasa.gov/solar-system/how-to-find-good-places-to-stargaze/"
+    ]
+  },
+  "P03": {
+    "story": "雨中探过窗框的金属机身，露出一只红色的圆形感光部件。这是本篇虚构的巡逻机器人。那一点红让我想起猎户座的参宿四：它的橙红来自较低的表面温度，和蓝白的参宿七隔着腰带相望时，两颗亮星的颜色差别格外容易察觉。",
+    "observe": "冬夜等猎户升到南方高空，先找排成一线的腰带三星，再看对角的参宿四与参宿七。肉眼轮流观察，在纸上给两颗星各记一个颜色；若差别不明显，用七倍双筒微微离焦，把星点放大成小光斑再比。",
+    "sources": [
+      "https://store.steampowered.com/app/316720/",
+      "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/"
+    ]
+  },
+  "P04": {
+    "story": "前传的成就图标里，耶拿星象仪的黑色球面排着一圈圈镜头，靠支架悬在穹顶下方。现实中的蔡司团队曾在耶拿测试早期光学星象仪，让穹顶上的星点模拟天空转动。到了户外，把北极星当作近乎固定的图钉，也能亲眼追到这场转动。",
+    "observe": "春夜先找北斗，从天璇穿过天枢，把距离延长约五倍找北极星。用肉眼在纸上画下北斗斗柄绕北极星的方向，一小时后站回原处重画。保留屋檐作参照，就能看出两次斗柄朝向不同。",
+    "sources": [
+      "https://store.steampowered.com/app/2983350/",
+      "https://key.visualarts.gr.jp/product/planetarian/story/",
+      "https://www.zeiss.com/corporate/en/about-zeiss/past/history/technological-milestones/planetariums.html",
+      "https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/"
+    ]
+  },
+  "P05": {
+    "story": "前传成就图标的玻璃球装着覆雪建筑和几棵小树，球底托住薄薄一层白。夜空也有一颗看起来像被轻轻照亮的灰白球：月牙刚露面时，地球先把太阳光反射到月球，月面再把一点光送回我们眼里。亮月牙旁因此能浮出完整的圆轮廓。",
+    "observe": "春季找朔后两三天，日落后向西找细月牙。先用肉眼看亮边旁的暗面，再用七倍双筒找淡灰圆盘。连续两晚画下亮弧和暗部，顺手记月亮离地平线多高，比较哪晚的暗面更容易看清。",
+    "sources": [
+      "https://store.steampowered.com/app/2983350/",
+      "https://science.nasa.gov/moon/moon-phases/"
+    ]
+  },
+  "P06": {
+    "story": "这张前传角色图标里，仓桥里美穿着深色外套站在楼梯旁。她所在的故事把镜头留给天象馆同事的日常。我们也来练一句能带人认星的讲解：牛郎和织女是传说中隔着天河相望的人；在今夜的星图上，它们与天津四连成夏季大三角。",
+    "observe": "夏夜向东到头顶找亮白的织女星，再朝东找天津四、向东南找牛郎星。先自己肉眼描出不等边三角，再请同伴只靠你的方位提示重找；无月郊野可加一道题，看看银河穿过三角的哪一侧。",
+    "sources": [
+      "https://store.steampowered.com/app/2983350/",
+      "https://science.nasa.gov/solar-system/skywatching/night-sky-network/summer-triangle-corner-altair/",
+      "https://folklore.usc.edu/qixi-festival/"
+    ]
+  }
+}

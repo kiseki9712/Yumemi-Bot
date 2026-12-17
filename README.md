@@ -28,7 +28,11 @@
 - **查看图鉴**。发送 `@梦美 我的星图`，查看已有卡片和收集进度，不消耗当天的抽取机会。
 - **核对星名**。可以问「北落师门对应什么星表编号？」或「开阳星是哪一颗？」插件优先查本地卡池、别名和星名索引，遇到一名多义会保留候选。需要进一步查证时依赖宿主已配置的联网搜索。
 
-完整版的 106 张卡图随星图插件的 `assets/` 提供。安装时应保留该目录和卡池清单。下方两张都是常规卡。隐藏款可能涉及原作剧情，希望保留惊喜的读者可以直接在群里抽取。 [星图插件说明](yumemi/plugins/yumemi_star_atlas/README.md)
+**106 张卡都有中文讲解。** 抽取图上的常规卡附「星图故事」和「怎样观测」，介绍画面里的天体、观测史或明确标注的传说，并提供找星与观测建议。隐藏卡附「相关看点」和「观星活动」，可能涉及原作剧情。下方预览只展示常规卡。
+
+观测建议以**中国中纬度的晚间**为基准。出发前用所在地和日期查星图，确认目标在地平线上方，并避开月光、灯光和遮挡。每张常规卡会说明大致季节、找星路径、器材和目镜中的实际效果。偏南目标在较高纬度可能贴近地平线或根本不升起，可以按卡上的提示换看其他目标，或欣赏图录影像。
+
+**如何核对来源。** 记下抽卡图上的卡片编号，在插件顶层的 `guide.json` 中查同一 ID。讲解与观测建议的参考链接仅保存在该条的 `sources` 字段中。要核查配图出处或署名，用同一 ID 在 `assets/catalog.json` 查看 `source` 和 `credit`。两份文件均包含隐藏卡条目。 [讲解与核查链接](yumemi/plugins/yumemi_star_atlas/guide.json) · [卡池与图片署名](yumemi/plugins/yumemi_star_atlas/assets/catalog.json)
 
 <img src="yumemi/plugins/yumemi_star_atlas/assets/M31.jpg" alt="梦美星图常规卡 M31 仙女座星系的配图" width="360">
 
@@ -128,9 +132,9 @@ MaiBot WebUI、NapCat WebUI 和 OneBot 使用各自的端口与凭据。部署�
 | 插件 | 安装内容及验证 |
 | --- | --- |
 | 群头衔 | 把 [群头衔插件](yumemi/plugins/yumemi_group_titles/README.md) 的 `_manifest.json` 和顶层 Python 文件放入实例的 `plugins/yumemi_group_titles/`。确保 SnowLuma 已加载。使用允许名单内的 QQ 群测试普通聊天中的发言人或真实 @ 成员群资料。专属头衔取自成员详情，客户端气泡上的显示文案取决于对端能否提供。 |
-| 星图与查星名 | 把 [星图插件](yumemi/plugins/yumemi_star_atlas/README.md) 的 `_manifest.json`、运行所需的顶层 Python 文件、`star_names.json`、`fonts/` 和完整的 `assets/` 放入实例的 `plugins/yumemi_star_atlas/`。保留目录结构。星图要求 Pillow **12.3.0** 或更新版本，以及支持结构化 @ 和发图的 QQ 适配器。 |
+| 星图与查星名 | 把 [星图插件](yumemi/plugins/yumemi_star_atlas/README.md) 的 `_manifest.json`、运行所需的顶层 Python 文件（含 `guide.py`）、`guide.json`、`star_names.json`、`fonts/` 和完整的 `assets/` 放入实例的 `plugins/yumemi_star_atlas/`。保留目录结构。星图要求 Pillow **12.3.0** 或更新版本，以及支持结构化 @ 和发图的 QQ 适配器。 |
 
-星图插件内置 **106 张图**（100 张常规卡、6 张隐藏卡）和 [卡池清单](yumemi/plugins/yumemi_star_atlas/assets/catalog.json)。安装时把整个 `assets/` 目录随插件复制，无需另行下载或导入原素材 ZIP。图片署名和来源见卡池清单。
+完整的 `assets/` 内含 **106 张图**（100 张常规卡、6 张隐藏卡）和 `catalog.json`，可直接随插件复制。逐卡讲解的 `guide.json` 与 `plugin.py` 放在同一级；省略该文件仍可抽卡，但抽卡图不会显示逐卡讲解。
 
 启动后，在 MaiBot WebUI 检查两个插件的加载状态。用 QQ 客户端真实 @ 机器人，再发送「抽取今日星图」或「我的星图」。查星名由星图插件提供。卡池之外符合索引或星表编号的查询还需要启用宿主联网搜索，可用「北落师门」验证。
 
@@ -189,6 +193,7 @@ MaiBot WebUI、NapCat WebUI 和 OneBot 使用各自的端口与凭据。部署�
 | QQ 已登录，Bot 收不到消息 | 确认 NapCat 使用正向 WebSocket，SnowLuma 已启用，端口、令牌两端一致。核对目标群号或私聊账号进入允许名单，并检查适配器级规则是否拦截。 |
 | 快捷脚本拒绝连接或一直等不到适配器 | 确认可用的 IPv4 回环监听属于指定的 NapCat 进程，且该端口没有额外的非回环监听。核对 WebUI 端口和 OneBot 端口是否填反、是否指向另一份 NapCat。出现 HTTP 重定向时检查本机原始 WebUI 地址与端口配置。 |
 | 星图插件未加载或发命令后无图 | 核对目标实例目录、插件依赖、`assets/catalog.json` 与图像文件名，以及字体目录。群里使用真实 @，检查群名单和 `disabled_commands`。 |
+| 抽卡图缺少讲解 | 检查实例插件顶层是否有 `guide.json`，其中的键是否与 `assets/catalog.json` 的卡片 ID 一致。 |
 | `Stop` 超时或备份提示运行租约被占用 | 等待实际宿主与 Worker 退出，核对 `Status` 和当前进程归属后再备份。备份遇到符号链接或目录联接会拒绝执行，先检查工作区中的对应路径。 |
 
 ## 隐私与局限

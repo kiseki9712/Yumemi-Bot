@@ -458,16 +458,28 @@ async def test_plain_text_mention_gets_guidance_without_drawing(
 
 @pytest.mark.asyncio
 async def test_non_atlas_followup_receives_recent_result_in_both_prompt_stages(
-    harness: SimpleNamespace, snowluma: SimpleNamespace
+    harness: SimpleNamespace, snowluma: SimpleNamespace, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    guide = tmp_path / "guide.json"
+    guide.write_text(json.dumps({"vega-blue": {
+        "story": "织女星位于天琴座。", "observe": "先找夏季大三角。",
+        "sources": ["https://example.org/reference"],
+    }}, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(atlas_plugin, "_GUIDE", guide)
     await harness.plugin.on_load()
     message = await qq_message(snowluma, "抽取今日星图", mention=BOT_ID)
     await harness.deliver(message)
+    (action, params), = harness.actions
+    assert action == "send_msg"
+    (segment,) = params["message"]
+    assert segment["type"] == "image"
+    (appended,) = harness.context_appends
+    assert appended["segments"] == [{"type": "text", "data": appended["visible_text"]}]
 
     planner = await harness.plugin.add_planner_context(
         items=[
             _prompt_item("SystemMessageItem", "现有系统提示", "system"),
-            _prompt_item("UserMessageItem", "她不给你", "user"),
+            _prompt_item("UserMessageItem", "图里说该怎么看？", "user"),
         ],
         item_schema_version=1,
         session_id=message.session_id,
@@ -477,7 +489,7 @@ async def test_non_atlas_followup_receives_recent_result_in_both_prompt_stages(
 
     replyer = await harness.plugin.add_replyer_context(
         session_id=message.session_id,
-        match_text="她不给你",
+        match_text="图里说该怎么看？",
         extra_prompt="原有要求",
     )
     assert replyer["action"] == "continue"
@@ -485,6 +497,17 @@ async def test_non_atlas_followup_receives_recent_result_in_both_prompt_stages(
     assert "原有要求" in replyer_prompt
     assert "今日星图图片已发送" in replyer_prompt
     assert "不要声称没有星图工具" in replyer_prompt
+
+    for context in (appended["visible_text"], planner_prompt, replyer_prompt):
+        assert "织女星位于天琴座。" in context
+        assert "先找夏季大三角。" in context
+        assert "https://" not in context
+    assert "不要为同一请求再次回复或发送" in planner_prompt
+    assert "不要再次发送或重复告知" in replyer_prompt
+    other_group = await harness.plugin.add_replyer_context(
+        session_id="other-group", match_text="图里说该怎么看？", extra_prompt="",
+    )
+    assert other_group == {"action": "continue"}
 
     exact_text = await harness.plugin.add_replyer_context(
         session_id=message.session_id,

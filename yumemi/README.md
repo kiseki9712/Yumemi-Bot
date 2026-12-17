@@ -4,7 +4,7 @@
 
 ## 本次同步
 
-- [星图与核对星名](plugins/yumemi_star_atlas/README.md) · 查看星图，核对星体名称。插件包随附的 `assets/` 包含卡池和 106 张配图，安装时一并复制即可使用。若检出的版本缺少配图，按插件说明导入有权使用的素材。
+- [星图与核对星名](plugins/yumemi_star_atlas/README.md) · 106 张卡均附中文讲解。常规卡的「怎样观测」以中国中纬度晚间为基准，隐藏卡提供「观星活动」。讲解来源链接仅保存在 `guide.json` 的 `sources` 字段中，按卡片 ID 查询。配图署名与出处见 `assets/catalog.json`。 [观测条件与来源核对](../README.md#每日星图与星名查证)
 - [群头衔](plugins/yumemi_group_titles/README.md) · 查询 QQ 群成员的专属头衔和群等级。
 - **表情选择与冷却** · 表情终选时，`fast_model` 会收到回复正文、目标消息片段和候选表情标签。回复成功发送表情后，同一会话暂停自动配图 90 秒。
 - **FAISS 中文路径** · 修复 Windows 下中文路径中的索引读写问题。
@@ -29,7 +29,7 @@ Omitting `-ApplyModels` still initializes the instance, applies the persona, and
 .\.yumemi-runtime\venv\Scripts\python.exe -B yumemi\config\install.py --host-dir .yumemi-runtime\workspace\host --instance-dir .yumemi-runtime\workspace\bots\INSTANCE_ID --select
 ```
 
-The instance plugin directory is `.yumemi-runtime/<workspace>/bots/<instance-id>/plugins/`. `Init` installs SnowLuma there. Install the [star atlas](plugins/yumemi_star_atlas/README.md) and [group titles](plugins/yumemi_group_titles/README.md) separately by following their plugin instructions.
+The instance plugin directory is `.yumemi-runtime/<workspace>/bots/<instance-id>/plugins/`. `Init` installs SnowLuma there. Install the [star atlas](plugins/yumemi_star_atlas/README.md) and [group titles](plugins/yumemi_group_titles/README.md) separately. For the star atlas, copy `_manifest.json`, the runtime Python files (including `guide.py`), `guide.json`, `star_names.json`, `fonts/`, and the entire `assets/` directory into the instance's `plugins/yumemi_star_atlas/`. Keep `guide.json` beside `plugin.py` so drawn cards include their guides. [Full installation checklist](../README.md#4-安装群头衔和星图插件)
 
 ## Connect QQ through OneBot
 
