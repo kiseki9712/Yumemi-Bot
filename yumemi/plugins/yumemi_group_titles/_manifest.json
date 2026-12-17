@@ -1,0 +1,35 @@
+{
+  "manifest_version": 2,
+  "id": "yumemi.group-titles",
+  "name": "梦美群头衔",
+  "version": "0.1.0",
+  "description": "向普通 QQ 群聊提供发言人与真实 @ 成员的群资料。",
+  "author": {
+    "name": "梦美机器人项目",
+    "url": "https://github.com/kiseki9712/Yumemi-Bot"
+  },
+  "license": "UNLICENSED",
+  "urls": {
+    "repository": "https://github.com/kiseki9712/Yumemi-Bot"
+  },
+  "host_application": {
+    "min_version": "1.4.10",
+    "max_version": "1.4.10"
+  },
+  "sdk": {
+    "min_version": "2.24.0",
+    "max_version": "2.24.0"
+  },
+  "dependencies": [
+    {
+      "type": "plugin",
+      "id": "maibot-team.snowluma-adapter",
+      "version_spec": "==1.3.3"
+    }
+  ],
+  "capabilities": ["api.call", "message.get_by_id"],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": ["zh-CN"]
+  }
+}

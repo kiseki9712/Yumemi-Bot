@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "id": "yumemi.star-atlas",
+  "name": "梦美星图",
+  "version": "0.2.0",
+  "description": "在 QQ 群中 @ 梦美抽取今日星图、查看图鉴，并为梦美提供天体名称查证工具。",
+  "author": {
+    "name": "梦美机器人项目",
+    "url": "https://github.com/kiseki9712/Yumemi-Bot"
+  },
+  "license": "UNLICENSED",
+  "urls": {
+    "repository": "https://github.com/kiseki9712/Yumemi-Bot"
+  },
+  "host_application": {
+    "min_version": "1.4.10",
+    "max_version": "1.4.10"
+  },
+  "sdk": {
+    "min_version": "2.24.0",
+    "max_version": "2.24.0"
+  },
+  "dependencies": [
+    {
+      "type": "python_package",
+      "name": "Pillow",
+      "version_spec": ">=12.3.0"
+    }
+  ],
+  "capabilities": [
+    "chat.open_session",
+    "config.get",
+    "maisaka.context.append",
+    "send.image",
+    "send.text",
+    "web.search"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": ["zh-CN"]
+  }
+}

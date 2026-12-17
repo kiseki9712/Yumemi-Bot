@@ -1,0 +1,9 @@
+[
+  {
+    "id": "my-card-001",
+    "title": "我的第一张星图",
+    "hidden": false,
+    "image": "my-image.jpg",
+    "description": "填写你自己的观测记录或讲解。"
+  }
+]

@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+/assets/
+/config.toml
+/data/
+/temp/
+*.sqlite*
+*.db
+*.db-*
+*.zip

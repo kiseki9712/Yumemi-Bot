@@ -1,0 +1,2248 @@
+{
+  "iau": [
+    "Absolutno",
+    "Acamar",
+    "Achernar",
+    "Achird",
+    "Acrab",
+    "Acrux",
+    "Acubens",
+    "Adhafera",
+    "Adhara",
+    "Adhil",
+    "Aerostaticus",
+    "Agaanim",
+    "Ain",
+    "Ainalrami",
+    "Aiolos",
+    "Aladfar",
+    "Aladud",
+    "Alasia",
+    "Alawaidh",
+    "Alaybasan",
+    "Albaldah",
+    "Albali",
+    "Albireo",
+    "Alchiba",
+    "Alcor",
+    "Alcyone",
+    "Aldebaran",
+    "Alderamin",
+    "Aldhanab",
+    "Aldhibah",
+    "Aldulfin",
+    "Alfarasalkamil",
+    "Alfirk",
+    "Algedi",
+    "Algenib",
+    "Algieba",
+    "Algol",
+    "Algorab",
+    "Alhena",
+    "Alioth",
+    "Aljanah",
+    "Alkaid",
+    "Alkalban",
+    "Alkalurops",
+    "Alkaphrah",
+    "Alkarab",
+    "Alkes",
+    "Almaaz",
+    "Almabid",
+    "Almach",
+    "Almighzal",
+    "Alnaamaat",
+    "Alnair",
+    "Alnasl",
+    "Alnilam",
+    "Alnitak",
+    "Alniyat",
+    "Alphard",
+    "Alphecca",
+    "Alpheratz",
+    "Alpherg",
+    "Alqiladah",
+    "Alqubba",
+    "Alrakis",
+    "Alrescha",
+    "Alruba",
+    "Alrumh",
+    "Alsaaid",
+    "Alsafi",
+    "Alsamaka",
+    "Alsciaukat",
+    "Alsephina",
+    "Alshain",
+    "Alshat",
+    "Altair",
+    "Altais",
+    "Alterf",
+    "Aludra",
+    "Alula Australis",
+    "Alula Borealis",
+    "Alwasl",
+    "Alya",
+    "Alzirr",
+    "Amadioha",
+    "Amansinaya",
+    "Anadolu",
+    "Ancha",
+    "Angetenar",
+    "Aniara",
+    "Ankaa",
+    "Anser",
+    "Antares",
+    "Antinous",
+    "Anunitu",
+    "Apamvatsa",
+    "Apdu",
+    "Arcalís",
+    "Arcturus",
+    "Aret",
+    "Arin-majlep",
+    "Arkab Posterior",
+    "Arkab Prior",
+    "Arneb",
+    "Arshaljawza",
+    "Ascella",
+    "Asellus Australis",
+    "Asellus Borealis",
+    "Ashlesha",
+    "Aspidiske",
+    "Asterope",
+    "Asuusiha",
+    "Atakoraka",
+    "Athebyne",
+    "Atik",
+    "Atlas",
+    "Atria",
+    "Aurwandilsta",
+    "Avior",
+    "Axólotl",
+    "Ayeyarwady",
+    "Azelfafage",
+    "Azha",
+    "Azmidi",
+    "Añañuca",
+    "Bade",
+    "Baekdu",
+    "Bagu",
+    "Baijiu",
+    "Bajamar Star",
+    "Bake-eo",
+    "Baltesha",
+    "Barnard's Star",
+    "Baten Kaitos",
+    "Batsũ̀",
+    "Bawy",
+    "Beehive Proplyd",
+    "Beemim",
+    "Beid",
+    "Belel",
+    "Bellatrix",
+    "Berehynia",
+    "Betelgeuse",
+    "Bharani",
+    "Bibhā",
+    "Bibing",
+    "Bie",
+    "Biham",
+    "Blaze Star",
+    "Bodu",
+    "Bosona",
+    "Botein",
+    "Brachium",
+    "Bubup",
+    "Buna",
+    "Bunda",
+    "Buranun",
+    "Butterfly Star",
+    "Bélénos",
+    "Calvera",
+    "Canopus",
+    "Capella",
+    "Caph",
+    "Castor",
+    "Castula",
+    "Cebalrai",
+    "Ceibo",
+    "Celaeno",
+    "Cervantes",
+    "Cexing",
+    "Chalawan",
+    "Chamukuy",
+    "Chaophraya",
+    "Chara",
+    "Chasoň",
+    "Chechia",
+    "Chertan",
+    "Chugao",
+    "Citadelle",
+    "Citalá",
+    "Cocibolca",
+    "Copernicus",
+    "Cor Caroli",
+    "Cujam",
+    "Cursa",
+    "Custos",
+    "Dabih",
+    "Dajiangjunbei",
+    "Dalim",
+    "Danfeng",
+    "Darlugal",
+    "Deltoton",
+    "Deneb",
+    "Deneb Algedi",
+    "Denebola",
+    "Dhanishta",
+    "Dhanuśarāgra",
+    "Diadem",
+    "Dilmun",
+    "Dingolay",
+    "Diphda",
+    "Diya",
+    "Dofida",
+    "Dombay",
+    "Dschubba",
+    "Dubhe",
+    "Dust-Ball",
+    "Dziban",
+    "Dìwö",
+    "Ebla",
+    "Edasich",
+    "Electra",
+    "Elgafar",
+    "Elkurud",
+    "Elnath",
+    "Eltanin",
+    "Emiw",
+    "Enduri Senggu",
+    "Enif",
+    "Errai",
+    "Fafnir",
+    "Fang",
+    "Fawaris",
+    "Felis",
+    "Felixvarela",
+    "Fenmu",
+    "Filetdor",
+    "Flegetonte",
+    "Flying Saucer",
+    "Fomalhaut",
+    "Formosa",
+    "Franz",
+    "Frosty Leo",
+    "Fuer",
+    "Fulu",
+    "Fumalsamakah",
+    "Funi",
+    "Furud",
+    "Fuyue",
+    "Gacrux",
+    "Gaja",
+    "Gajahmina",
+    "Gakyid",
+    "Gang",
+    "Gar",
+    "Garnet Star",
+    "Gasha",
+    "Geminga",
+    "Genghe",
+    "Giausar",
+    "Gienah",
+    "Gigir",
+    "Ginan",
+    "Gloas",
+    "Gnomon",
+    "Gomeisa",
+    "Gouguo",
+    "Grumium",
+    "Guahayona",
+    "Guanna",
+    "Guansuo",
+    "Gudja",
+    "Gumala",
+    "Guniibuu",
+    "Guqi",
+    "Hadar",
+    "Haedus",
+    "Hamal",
+    "Hassaleh",
+    "Hatysa",
+    "Heka",
+    "Helvetios",
+    "Heng",
+    "Heryibwia",
+    "Heze",
+    "Hoerikwaggo",
+    "Hoggar",
+    "Holoea",
+    "Homam",
+    "Honores",
+    "Horna",
+    "Hru",
+    "Huagai",
+    "Hunahpú",
+    "Hunor",
+    "Hydor",
+    "Idigna",
+    "Iklil",
+    "Illyrian",
+    "Imai",
+    "Inquill",
+    "Intan",
+    "Intercrus",
+    "Irena",
+    "Islee",
+    "Itonda",
+    "Izar",
+    "Jabbah",
+    "Jian",
+    "Jiantai",
+    "Jishui",
+    "Jiu",
+    "Jordanus",
+    "Juanshe",
+    "Junnanmen",
+    "Kaewkosin",
+    "Kaffaljidhma",
+    "Kaffalmusalsala",
+    "Kalasungsang",
+    "Kalausi",
+    "Kamelos",
+    "Kamuy",
+    "Kang",
+    "Karaka",
+    "Kaus Australis",
+    "Kaus Borealis",
+    "Kaus Media",
+    "Kautoki",
+    "Kaveh",
+    "Keid",
+    "Kenemu",
+    "Khambalia",
+    "Khepdenreret",
+    "Khiba",
+    "Kitalpha",
+    "Kleeia",
+    "Kochab",
+    "Koeia",
+    "Koit",
+    "Komondor",
+    "Kornephoros",
+    "Kosjenka",
+    "Kraz",
+    "Krios",
+    "Kronos",
+    "Kuda",
+    "Kui",
+    "Kulou",
+    "Kurhah",
+    "La Superba",
+    "Lang-Exster",
+    "Larawag",
+    "Leepwal",
+    "Leidian",
+    "Lembu",
+    "Lerna",
+    "Lesath",
+    "Libertas",
+    "Lich",
+    "Liesma",
+    "Ligong",
+    "Lilii Borea",
+    "Lintangkumba",
+    "Lionrock",
+    "Lucilinburhuc",
+    "Lumbung",
+    "Lusitânia",
+    "Maasym",
+    "Macondo",
+    "Maenalus",
+    "Mago",
+    "Magur",
+    "Mahasim",
+    "Mahsati",
+    "Maia",
+    "Malmok",
+    "Marfik",
+    "Markab",
+    "Markeb",
+    "Marsic",
+    "Maru",
+    "Matar",
+    "Matrichakra",
+    "Matza",
+    "Mazaalai",
+    "Mebsuta",
+    "Megrez",
+    "Meissa",
+    "Mekbuda",
+    "Meleph",
+    "Menkalinan",
+    "Menkar",
+    "Menkent",
+    "Menkib",
+    "Merak",
+    "Merga",
+    "Meridiana",
+    "Merope",
+    "Mesarthim",
+    "Miaplacidus",
+    "Mimosa",
+    "Minchir",
+    "Minelauva",
+    "Mintaka",
+    "Mira",
+    "Mirach",
+    "Miram",
+    "Mirfak",
+    "Mirzam",
+    "Misam",
+    "Mizar",
+    "Moldoveanu",
+    "Montuno",
+    "Morava",
+    "Moriah",
+    "Moth",
+    "Mothallah",
+    "Mouhoun",
+    "Mpingo",
+    "Muliphein",
+    "Muning",
+    "Muphrid",
+    "Muscida",
+    "Musica",
+    "Muspelheim",
+    "Márohu",
+    "Mönch",
+    "Naga",
+    "Nahn",
+    "Naledi",
+    "Nandou",
+    "Naos",
+    "Nashira",
+    "Natasha",
+    "Necklace",
+    "Neichu",
+    "Nekkar",
+    "Nembus",
+    "Nenque",
+    "Nervia",
+    "Nganurganity",
+    "Niandao",
+    "Nihal",
+    "Nikawiy",
+    "Ninnisig",
+    "Noquisi",
+    "Nosaxa",
+    "Nunki",
+    "Nusakan",
+    "Nushagak",
+    "Nyamien",
+    "Násti",
+    "Nüchuang",
+    "Ogma",
+    "Okab",
+    "Orkaria",
+    "Pabilsang",
+    "Pagru",
+    "Paikauhale",
+    "Paloma",
+    "Paradys",
+    "Parumleo",
+    "Paushna",
+    "Peacock",
+    "Peony Star",
+    "Petra",
+    "Phact",
+    "Phecda",
+    "Pherkad",
+    "Pherkad Minor",
+    "Phoenicia",
+    "Phyllon Kissinou",
+    "Piautos",
+    "Pili",
+    "Pincoya",
+    "Ping",
+    "Pipirima",
+    "Pipit",
+    "Pipoltr",
+    "Pistol Star",
+    "Pleione",
+    "Poerava",
+    "Polaris",
+    "Polaris Australis",
+    "Polis",
+    "Pollux",
+    "Pongaponga",
+    "Porrima",
+    "Praecipua",
+    "Prima Hyadum",
+    "Procyon",
+    "Propus",
+    "Protome",
+    "Proxima Centauri",
+    "Psalterium",
+    "Pulcherrima",
+    "Puwuh Atarung",
+    "Qedty",
+    "Qigong",
+    "Quadrans",
+    "Ramus",
+    "Ran",
+    "Rana",
+    "Rangifer",
+    "Rapeto",
+    "Rasalas",
+    "Rasalgethi",
+    "Rasalhague",
+    "Rasalnaqa",
+    "Rastaban",
+    "Red Rectangle",
+    "Regulus",
+    "Revati",
+    "Rhombus",
+    "Rigel",
+    "Rigil Kentaurus",
+    "Rosalíadecastro",
+    "Rosette Eye",
+    "Rotanev",
+    "Ruchbah",
+    "Rukbat",
+    "Sabik",
+    "Saclateni",
+    "Sadachbia",
+    "Sadalbari",
+    "Sadalmelik",
+    "Sadalsuud",
+    "Sadr",
+    "Safina",
+    "Sagarmatha",
+    "Saiph",
+    "Salm",
+    "Sansuna",
+    "Sapaki",
+    "Sargas",
+    "Sarin",
+    "Sarvvis",
+    "Sawyqed",
+    "Sceptrum",
+    "Scheat",
+    "Schedar",
+    "Secunda Hyadum",
+    "Segin",
+    "Seginus",
+    "Shakata",
+    "Shakh",
+    "Sham",
+    "Shama",
+    "Shangcheng",
+    "Shangwei",
+    "Shaomin",
+    "Shaowei",
+    "Sharjah",
+    "Shatabhisha",
+    "Shaula",
+    "Sheliak",
+    "Shengong",
+    "Sheratan",
+    "Shimu",
+    "Shugi-Enmesharra",
+    "Sika",
+    "Simmakh",
+    "Sirius",
+    "Situla",
+    "Siwarha",
+    "Skat",
+    "Solaris",
+    "Solitaire",
+    "Southern Crab",
+    "Speedy Mic",
+    "Spica",
+    "Stella Ludoviciana",
+    "Stellio",
+    "Stephanos",
+    "Sterrennacht",
+    "Stribor",
+    "Sualocin",
+    "Subra",
+    "Suhail",
+    "Sukhurmashu",
+    "Sulafat",
+    "Syrma",
+    "Sāmaya",
+    "Tabit",
+    "Taika",
+    "Taiyangshou",
+    "Taiyi",
+    "Talitha",
+    "Tangra",
+    "Tania Australis",
+    "Tania Borealis",
+    "Tapecue",
+    "Tarandus",
+    "Tarazed",
+    "Tarf",
+    "Taygeta",
+    "Tegmine",
+    "Tejat",
+    "Telum",
+    "Tengshe",
+    "Tepennekhet",
+    "Tepiamenit",
+    "Terebellum",
+    "Tevel",
+    "Theemin",
+    "Thuban",
+    "Tiaki",
+    "Tianbang",
+    "Tianbian",
+    "Tiancang",
+    "Tianchan",
+    "Tianfu",
+    "Tiangang",
+    "Tianguan",
+    "Tianhun",
+    "Tianji",
+    "Tianjinnan",
+    "Tianjiu",
+    "Tianlin",
+    "Tiansi",
+    "Tianyi",
+    "Tianyue",
+    "Timir",
+    "Tislit",
+    "Titawin",
+    "Tobo",
+    "Tojil",
+    "Toliman",
+    "Tonatiuh",
+    "Tonglingxing",
+    "Torcular",
+    "Triminus",
+    "Tugongli",
+    "Tuiren",
+    "Tupi",
+    "Tupã",
+    "Tureis",
+    "Tusizuo",
+    "Udang",
+    "Udkadua",
+    "Ukdah",
+    "Uklun",
+    "Ulfskeptr",
+    "Unukalhai",
+    "Uridim",
+    "Urquchillay",
+    "Uruk",
+    "Uñallamacha",
+    "Uúba",
+    "Vega",
+    "Veritate",
+    "Vindemiatrix",
+    "Waiping",
+    "Wasat",
+    "Wattle",
+    "Wazn",
+    "Weixiu",
+    "Wezen",
+    "Wouri",
+    "Wurren",
+    "Xami",
+    "Xamidimura",
+    "Xihe",
+    "Xuange",
+    "Yaqana",
+    "Yed Posterior",
+    "Yed Prior",
+    "Yildun",
+    "Yunyu",
+    "Yunü",
+    "Yuyu",
+    "Zaniah",
+    "Zaurak",
+    "Zavijava",
+    "Zembra",
+    "Zhang",
+    "Zhou",
+    "Zibal",
+    "Zibbatu",
+    "Zosma",
+    "Zubenelgenubi",
+    "Zubenelhakrabi",
+    "Zubeneschamali",
+    "Zuogeng",
+    "Zuoqi",
+    "Áldu"
+  ],
+  "chinese": {
+    "七公六": [
+      "mu Boo"
+    ],
+    "七公增五": [
+      "bet Boo"
+    ],
+    "丈人一": [
+      "alf Col"
+    ],
+    "三台一": [
+      "iot UMa"
+    ],
+    "三台三": [
+      "lam UMa"
+    ],
+    "三台五": [
+      "nu UMa"
+    ],
+    "三台六": [
+      "ksi UMa"
+    ],
+    "三台四": [
+      "mu UMa"
+    ],
+    "三角形三": [
+      "alf TrA"
+    ],
+    "上卫增一（紫微左垣）": [
+      "bet Cep"
+    ],
+    "上台一": [
+      "iot UMa"
+    ],
+    "上台二": [
+      "kap UMa"
+    ],
+    "上台增四": [
+      "31 Lyn"
+    ],
+    "上弼": [
+      "ksi Dra",
+      "zet Dra"
+    ],
+    "上衛增一（紫微左垣）": [
+      "bet Cep"
+    ],
+    "上輔": [
+      "lam Dra"
+    ],
+    "上辅": [
+      "lam Dra"
+    ],
+    "下台一": [
+      "nu UMa"
+    ],
+    "下台二": [
+      "ksi UMa"
+    ],
+    "东上将": [
+      "alf Com"
+    ],
+    "东上相": [
+      "gam Vir"
+    ],
+    "东次将": [
+      "eps Vir"
+    ],
+    "东次相": [
+      "del Vir",
+      "eps Vir"
+    ],
+    "中台一": [
+      "lam UMa"
+    ],
+    "中台二": [
+      "mu UMa"
+    ],
+    "九州殊口增十一": [
+      "omi2 Eri"
+    ],
+    "九斿增四": [
+      "53 Eri"
+    ],
+    "九洲殊口二": [
+      "omi1 Eri"
+    ],
+    "九洲殊口增十一": [
+      "omi2 Eri"
+    ],
+    "二台二": [
+      "kap UMa"
+    ],
+    "五帝座一": [
+      "bet Leo"
+    ],
+    "五諸侯三（井宿）": [
+      "iot Gem"
+    ],
+    "五诸侯三（井宿）": [
+      "iot Gem"
+    ],
+    "五車一": [
+      "iot Aur"
+    ],
+    "五車三": [
+      "bet Aur"
+    ],
+    "五車二": [
+      "alf Aur"
+    ],
+    "五車五": [
+      "bet Tau"
+    ],
+    "五车一": [
+      "iot Aur"
+    ],
+    "五车三": [
+      "bet Aur"
+    ],
+    "五车二": [
+      "alf Aur"
+    ],
+    "五车五": [
+      "bet Tau"
+    ],
+    "井宿一": [
+      "mu Gem"
+    ],
+    "井宿七": [
+      "zet Gem"
+    ],
+    "井宿三": [
+      "gam Gem"
+    ],
+    "井宿五": [
+      "eps Gem"
+    ],
+    "井宿四": [
+      "ksi Gem"
+    ],
+    "亢宿二": [
+      "iot Vir"
+    ],
+    "亢宿增七": [
+      "mu Vir"
+    ],
+    "伐三": [
+      "iot Ori"
+    ],
+    "候": [
+      "alf Oph"
+    ],
+    "內階一": [
+      "omi UMa"
+    ],
+    "內階增七": [
+      "pi UMa",
+      "pi2 UMa"
+    ],
+    "內階增九": [
+      "pi UMa"
+    ],
+    "内阶一": [
+      "omi UMa"
+    ],
+    "内阶增七": [
+      "pi UMa",
+      "pi2 UMa"
+    ],
+    "内阶增九": [
+      "pi UMa"
+    ],
+    "军市一": [
+      "bet CMa"
+    ],
+    "刍贽一": [
+      "rho Cep"
+    ],
+    "刍贽增二": [
+      "omi Cet"
+    ],
+    "列肆二": [
+      "lam Oph"
+    ],
+    "势四": [
+      "46 LMi"
+    ],
+    "勢四": [
+      "46 LMi"
+    ],
+    "勾陈一": [
+      "alf UMi"
+    ],
+    "勾陈二": [
+      "del UMi"
+    ],
+    "勾陈四": [
+      "ksi UMi"
+    ],
+    "勾陈增九": [
+      "eta UMi"
+    ],
+    "勾陈增五": [
+      "lam UMi"
+    ],
+    "勾陳一": [
+      "alf UMi"
+    ],
+    "勾陳二": [
+      "del UMi"
+    ],
+    "勾陳四": [
+      "ksi UMi"
+    ],
+    "勾陳增九": [
+      "eta UMi"
+    ],
+    "勾陳增五": [
+      "lam UMi"
+    ],
+    "北斗一": [
+      "alf UMa"
+    ],
+    "北斗七": [
+      "eta UMa"
+    ],
+    "北斗三": [
+      "gam UMa"
+    ],
+    "北斗二": [
+      "bet UMa"
+    ],
+    "北斗五": [
+      "eps UMa"
+    ],
+    "北斗六": [
+      "zet UMa"
+    ],
+    "北斗四": [
+      "del UMa"
+    ],
+    "北极一": [
+      "gam UMi"
+    ],
+    "北极二": [
+      "bet UMi"
+    ],
+    "北极星": [
+      "alf UMi"
+    ],
+    "北極一": [
+      "gam UMi"
+    ],
+    "北極二": [
+      "bet UMi"
+    ],
+    "北極星": [
+      "alf UMi"
+    ],
+    "北河三": [
+      "bet Gem"
+    ],
+    "北河二": [
+      "alf Gem"
+    ],
+    "北落师门": [
+      "alf PsA"
+    ],
+    "北落師門": [
+      "alf PsA"
+    ],
+    "十字架一": [
+      "gam Cru"
+    ],
+    "十字架三": [
+      "bet Cru"
+    ],
+    "十字架二": [
+      "alf Cru"
+    ],
+    "南极": [
+      "sig Oct"
+    ],
+    "南極": [
+      "sig Oct"
+    ],
+    "南河三": [
+      "alf CMi"
+    ],
+    "南河二": [
+      "bet CMi"
+    ],
+    "南船五": [
+      "bet Car"
+    ],
+    "南門二": [
+      "alf Cen"
+    ],
+    "南门二": [
+      "alf Cen"
+    ],
+    "危宿一": [
+      "alf Aqr"
+    ],
+    "危宿三": [
+      "eps Peg"
+    ],
+    "危宿二": [
+      "tet Peg"
+    ],
+    "卷舌三": [
+      "ksi Per"
+    ],
+    "卷舌四": [
+      "zet Per"
+    ],
+    "卷舌增七": [
+      "omi Per"
+    ],
+    "厕一": [
+      "alf Lep"
+    ],
+    "厕二": [
+      "bet Lep"
+    ],
+    "参宿一": [
+      "ksi Ori"
+    ],
+    "参宿七": [
+      "bet Ori"
+    ],
+    "参宿三": [
+      "del Ori"
+    ],
+    "参宿二": [
+      "eps Ori"
+    ],
+    "参宿五": [
+      "gam Ori"
+    ],
+    "参宿六": [
+      "kap Ori"
+    ],
+    "参宿四": [
+      "alf Ori"
+    ],
+    "参宿增三": [
+      "eta Ori"
+    ],
+    "参宿增三十六": [
+      "ups Ori"
+    ],
+    "参旗六": [
+      "pi3 Ori"
+    ],
+    "參宿一": [
+      "ksi Ori"
+    ],
+    "參宿七": [
+      "bet Ori"
+    ],
+    "參宿三": [
+      "del Ori"
+    ],
+    "參宿二": [
+      "eps Ori"
+    ],
+    "參宿五": [
+      "gam Ori"
+    ],
+    "參宿六": [
+      "kap Ori"
+    ],
+    "參宿四": [
+      "alf Ori"
+    ],
+    "參宿增三": [
+      "eta Ori"
+    ],
+    "參宿增三十六": [
+      "ups Ori"
+    ],
+    "參旗六": [
+      "pi3 Ori"
+    ],
+    "右執法": [
+      "bet Vir"
+    ],
+    "右执法": [
+      "bet Vir"
+    ],
+    "右摄提一": [
+      "eta Boo"
+    ],
+    "右攝提一": [
+      "eta Boo"
+    ],
+    "右旗三": [
+      "del Aql"
+    ],
+    "右更四": [
+      "omi Psc"
+    ],
+    "右枢": [
+      "alf Dra"
+    ],
+    "右樞": [
+      "alf Dra"
+    ],
+    "右轄": [
+      "alf Crv"
+    ],
+    "右辖": [
+      "alf Crv"
+    ],
+    "吳越": [
+      "ksi Aql"
+    ],
+    "吳越增一": [
+      "eps Aql"
+    ],
+    "吴越": [
+      "ksi Aql"
+    ],
+    "吴越增一": [
+      "eps Aql"
+    ],
+    "土司空": [
+      "bet Cet"
+    ],
+    "坟墓二": [
+      "gam Aqr"
+    ],
+    "垒壁阵三": [
+      "gam Cap"
+    ],
+    "垒壁阵四": [
+      "del Cap"
+    ],
+    "墳墓二": [
+      "gam Aqr"
+    ],
+    "壁宿一": [
+      "gam Peg"
+    ],
+    "壁宿二": [
+      "alf And"
+    ],
+    "壘壁陣三": [
+      "gam Cap"
+    ],
+    "壘壁陣四": [
+      "del Cap"
+    ],
+    "外屏七": [
+      "alf Psc"
+    ],
+    "大角": [
+      "alf Boo"
+    ],
+    "大陵五": [
+      "bet Per"
+    ],
+    "大陵六": [
+      "rho Per"
+    ],
+    "大陵四": [
+      "kap Per"
+    ],
+    "大陵增十八": [
+      "ome Per"
+    ],
+    "天仓一": [
+      "iot Cet"
+    ],
+    "天仓二": [
+      "eta Cet"
+    ],
+    "天仓四": [
+      "ksi Cet"
+    ],
+    "天倉一": [
+      "iot Cet"
+    ],
+    "天倉二": [
+      "eta Cet"
+    ],
+    "天倉四": [
+      "ksi Cet"
+    ],
+    "天关": [
+      "ksi Tau"
+    ],
+    "天厨一": [
+      "del Dra"
+    ],
+    "天厨三": [
+      "eps Dra"
+    ],
+    "天厨二": [
+      "sig Dra"
+    ],
+    "天园九": [
+      "nu2 Eri"
+    ],
+    "天园六": [
+      "tet Eri"
+    ],
+    "天囷一": [
+      "alf Cet"
+    ],
+    "天囷三": [
+      "lam Cet"
+    ],
+    "天囷八": [
+      "gam Cet"
+    ],
+    "天園九": [
+      "nu2 Eri"
+    ],
+    "天園六": [
+      "tet Eri"
+    ],
+    "天垒城一": [
+      "ksi Aqr"
+    ],
+    "天壘城一": [
+      "ksi Aqr"
+    ],
+    "天大将军一": [
+      "gam And"
+    ],
+    "天大將軍一": [
+      "gam And"
+    ],
+    "天市右垣一": [
+      "bet Her"
+    ],
+    "天市右垣七": [
+      "alf Ser"
+    ],
+    "天市右垣三": [
+      "kap Her"
+    ],
+    "天市右垣九": [
+      "del Oph"
+    ],
+    "天市右垣十": [
+      "eps Oph"
+    ],
+    "天市右垣十一": [
+      "zet Oph"
+    ],
+    "天市左垣一": [
+      "del Her"
+    ],
+    "天市左垣七": [
+      "sig Ser",
+      "tet Ser"
+    ],
+    "天市左垣二": [
+      "lam Her"
+    ],
+    "天市左垣六": [
+      "ksi Aql"
+    ],
+    "天市左垣十一": [
+      "eta Oph"
+    ],
+    "天廚一": [
+      "del Dra"
+    ],
+    "天廚三": [
+      "eps Dra"
+    ],
+    "天廚二": [
+      "sig Dra"
+    ],
+    "天弁七": [
+      "lam Aql"
+    ],
+    "天权": [
+      "del UMa"
+    ],
+    "天枢": [
+      "alf UMa"
+    ],
+    "天枪一": [
+      "kap Boo"
+    ],
+    "天枪三": [
+      "tet Boo"
+    ],
+    "天枪二": [
+      "iot Boo"
+    ],
+    "天棓一": [
+      "ksi Dra"
+    ],
+    "天棓三": [
+      "bet Dra"
+    ],
+    "天棓二": [
+      "nu Dra"
+    ],
+    "天棓四": [
+      "gam Dra"
+    ],
+    "天棓增九": [
+      "mu Dra"
+    ],
+    "天槍一": [
+      "kap Boo"
+    ],
+    "天槍三": [
+      "tet Boo"
+    ],
+    "天槍二": [
+      "iot Boo"
+    ],
+    "天樞": [
+      "alf UMa"
+    ],
+    "天樽二": [
+      "del Gem"
+    ],
+    "天權": [
+      "del UMa"
+    ],
+    "天津一": [
+      "gam Cyg"
+    ],
+    "天津九": [
+      "eps Cyg"
+    ],
+    "天津四": [
+      "alf Cyg"
+    ],
+    "天津增三十七": [
+      "omi2 Cyg"
+    ],
+    "天津增三十四": [
+      "ome2 Cyg"
+    ],
+    "天淵一": [
+      "bet Sgr",
+      "bet2 Sgr"
+    ],
+    "天淵三": [
+      "alf Sgr"
+    ],
+    "天淵二": [
+      "bet Sgr",
+      "bet1 Sgr"
+    ],
+    "天渊一": [
+      "bet Sgr",
+      "bet2 Sgr"
+    ],
+    "天渊三": [
+      "alf Sgr"
+    ],
+    "天渊二": [
+      "bet Sgr",
+      "bet1 Sgr"
+    ],
+    "天狼": [
+      "alf CMa"
+    ],
+    "天狼增四": [
+      "gam CMa"
+    ],
+    "天玑": [
+      "gam UMa"
+    ],
+    "天璇": [
+      "bet UMa"
+    ],
+    "天璣": [
+      "gam UMa"
+    ],
+    "天社一": [
+      "gam Vel"
+    ],
+    "天紀二": [
+      "zet Her"
+    ],
+    "天纪二": [
+      "zet Her"
+    ],
+    "天船一": [
+      "eta Per"
+    ],
+    "天船三": [
+      "alf Per"
+    ],
+    "天苑一": [
+      "gam Eri"
+    ],
+    "天苑三": [
+      "del Eri"
+    ],
+    "天苑九": [
+      "tau2 Eri"
+    ],
+    "天苑五": [
+      "zet Eri"
+    ],
+    "天苑六": [
+      "eta Eri"
+    ],
+    "天苑增三": [
+      "alf For"
+    ],
+    "天苑增四": [
+      "alf For"
+    ],
+    "天記": [
+      "lam Vel"
+    ],
+    "天记": [
+      "lam Vel"
+    ],
+    "天鉤五": [
+      "alf Cep"
+    ],
+    "天鉤六": [
+      "ksi Cep"
+    ],
+    "天钩五": [
+      "alf Cep"
+    ],
+    "天钩六": [
+      "ksi Cep"
+    ],
+    "天關": [
+      "ksi Tau"
+    ],
+    "天阴四": [
+      "del Ari"
+    ],
+    "天陰四": [
+      "del Ari"
+    ],
+    "太子": [
+      "gam UMi"
+    ],
+    "太微右垣一": [
+      "bet Vir"
+    ],
+    "太微右垣五": [
+      "del Leo"
+    ],
+    "太微右垣四": [
+      "tet Leo"
+    ],
+    "太微左垣一": [
+      "eta Vir"
+    ],
+    "太微左垣三": [
+      "del Vir"
+    ],
+    "太微左垣二": [
+      "gam Vir"
+    ],
+    "太微左垣五": [
+      "alf Com"
+    ],
+    "太微左垣四": [
+      "eps Vir"
+    ],
+    "太阳守": [
+      "chi UMa"
+    ],
+    "太陽守": [
+      "chi UMa"
+    ],
+    "奎宿七": [
+      "nu And"
+    ],
+    "奎宿九": [
+      "bet And"
+    ],
+    "女史增一": [
+      "psi Dra"
+    ],
+    "女宿一": [
+      "eps Aqr"
+    ],
+    "娄宿一": [
+      "bet Ari"
+    ],
+    "娄宿三": [
+      "alf Ari"
+    ],
+    "娄宿二": [
+      "gam Ari"
+    ],
+    "娄宿增六": [
+      "alf Tri"
+    ],
+    "婁宿一": [
+      "bet Ari"
+    ],
+    "婁宿三": [
+      "alf Ari"
+    ],
+    "婁宿二": [
+      "gam Ari"
+    ],
+    "婁宿增六": [
+      "alf Tri"
+    ],
+    "子二": [
+      "bet Col"
+    ],
+    "孔雀十一": [
+      "alf Pav"
+    ],
+    "孙增一": [
+      "zet CMa"
+    ],
+    "孫增一": [
+      "zet CMa"
+    ],
+    "宋": [
+      "eta Oph"
+    ],
+    "宗正一": [
+      "bet Oph"
+    ],
+    "室宿一": [
+      "alf Peg"
+    ],
+    "室宿二": [
+      "bet Peg"
+    ],
+    "少卫增八（紫微左垣）": [
+      "gam Cep"
+    ],
+    "少宰": [
+      "eta Dra"
+    ],
+    "少衛增八（紫微左垣）": [
+      "gam Cep"
+    ],
+    "尾宿七": [
+      "kap Sco"
+    ],
+    "尾宿三": [
+      "zet Sco"
+    ],
+    "尾宿九": [
+      "ups Sco"
+    ],
+    "尾宿二": [
+      "eps Sco"
+    ],
+    "尾宿五": [
+      "tet Sco"
+    ],
+    "尾宿八": [
+      "lam Sco"
+    ],
+    "左執法": [
+      "eta Vir"
+    ],
+    "左执法": [
+      "eta Vir"
+    ],
+    "左旗一": [
+      "alf Sge"
+    ],
+    "左枢": [
+      "iot Dra"
+    ],
+    "左樞": [
+      "iot Dra"
+    ],
+    "帝": [
+      "bet UMi"
+    ],
+    "帝座": [
+      "alf Her"
+    ],
+    "常陈一": [
+      "alf CVn"
+    ],
+    "常陈四": [
+      "bet CVn"
+    ],
+    "常陳一": [
+      "alf CVn"
+    ],
+    "常陳四": [
+      "bet CVn"
+    ],
+    "库楼七": [
+      "gam Cen"
+    ],
+    "库楼三": [
+      "tet Cen"
+    ],
+    "庫樓七": [
+      "gam Cen"
+    ],
+    "庫樓三": [
+      "tet Cen"
+    ],
+    "廁一": [
+      "alf Lep"
+    ],
+    "廁二": [
+      "bet Lep"
+    ],
+    "建三": [
+      "pi Sgr"
+    ],
+    "开阳": [
+      "zet UMa"
+    ],
+    "开阳增一": [
+      "80 UMa"
+    ],
+    "弧矢一": [
+      "del CMa"
+    ],
+    "弧矢七": [
+      "eps CMa"
+    ],
+    "弧矢二": [
+      "eta CMa"
+    ],
+    "弧矢六": [
+      "kap1 Pup"
+    ],
+    "弧矢增二十二": [
+      "zet Pup"
+    ],
+    "弧矢增十七": [
+      "ksi Pup"
+    ],
+    "徐": [
+      "sig Ser",
+      "tet Ser"
+    ],
+    "心宿一": [
+      "sig Sco"
+    ],
+    "心宿三": [
+      "tau Sco"
+    ],
+    "心宿二": [
+      "alf Sco"
+    ],
+    "房宿三": [
+      "del Sco"
+    ],
+    "房宿四": [
+      "bet Sco"
+    ],
+    "折威七": [
+      "sig Lib"
+    ],
+    "招搖": [
+      "gam Boo"
+    ],
+    "招摇": [
+      "gam Boo"
+    ],
+    "搖光": [
+      "eta UMa"
+    ],
+    "摇光": [
+      "eta UMa"
+    ],
+    "敗瓜一": [
+      "eps Del"
+    ],
+    "敗臼一": [
+      "gam Gru"
+    ],
+    "斗一": [
+      "ome Her"
+    ],
+    "斗宿三": [
+      "mu1 Sgr"
+    ],
+    "斗宿二": [
+      "lam Sgr"
+    ],
+    "斗宿六": [
+      "ksi Sgr"
+    ],
+    "斗宿四": [
+      "sig Sgr"
+    ],
+    "星宿一": [
+      "alf Hya"
+    ],
+    "昴宿一": [
+      "17 Tau"
+    ],
+    "昴宿七": [
+      "27 Tau"
+    ],
+    "昴宿三": [
+      "21 Tau"
+    ],
+    "昴宿二": [
+      "19 Tau"
+    ],
+    "昴宿五": [
+      "23 Tau"
+    ],
+    "昴宿六": [
+      "eta Tau"
+    ],
+    "昴宿四": [
+      "20 Tau"
+    ],
+    "昴宿增六": [
+      "16 Tau"
+    ],
+    "昴宿增十二": [
+      "28 Tau"
+    ],
+    "晉": [
+      "kap Her"
+    ],
+    "晋": [
+      "kap Her"
+    ],
+    "東上將": [
+      "alf Com"
+    ],
+    "東上相": [
+      "gam Vir"
+    ],
+    "東次將": [
+      "eps Vir"
+    ],
+    "東次相": [
+      "del Vir",
+      "eps Vir"
+    ],
+    "杵二（箕宿）": [
+      "alf Ara"
+    ],
+    "柱一（毕宿）": [
+      "eps Aur"
+    ],
+    "柱一（畢宿）": [
+      "eps Aur"
+    ],
+    "柱三（毕宿）": [
+      "eta Aur"
+    ],
+    "柱三（畢宿）": [
+      "eta Aur"
+    ],
+    "柱二（毕宿）": [
+      "zet Aur",
+      "zet Car"
+    ],
+    "柱二（畢宿）": [
+      "zet Aur",
+      "zet Car"
+    ],
+    "柳宿二": [
+      "sig Hya"
+    ],
+    "柳宿增三": [
+      "alf Cnc"
+    ],
+    "柳宿增十": [
+      "bet Cnc"
+    ],
+    "梁": [
+      "del Oph"
+    ],
+    "梗河一": [
+      "eps Boo"
+    ],
+    "楚": [
+      "eps Oph"
+    ],
+    "毕宿一": [
+      "eps Tau"
+    ],
+    "毕宿三": [
+      "del1 Tau"
+    ],
+    "毕宿五": [
+      "alf Tau"
+    ],
+    "毕宿四": [
+      "gam Tau"
+    ],
+    "氐宿一": [
+      "alf Lib"
+    ],
+    "氐宿三": [
+      "gam Lib"
+    ],
+    "氐宿四": [
+      "bet Lib"
+    ],
+    "氐宿增一": [
+      "del Lib"
+    ],
+    "氐宿增十": [
+      "nu Lib"
+    ],
+    "水位四": [
+      "zet Cnc"
+    ],
+    "水委一": [
+      "alf Eri"
+    ],
+    "河中": [
+      "bet Her"
+    ],
+    "河鼓一": [
+      "bet Aql"
+    ],
+    "河鼓三": [
+      "gam Aql"
+    ],
+    "河鼓二": [
+      "alf Aql"
+    ],
+    "泣二": [
+      "tet Aqr"
+    ],
+    "海石一": [
+      "eps Car"
+    ],
+    "海石二": [
+      "iot Car"
+    ],
+    "渐台三": [
+      "gam Lyr"
+    ],
+    "渐台二": [
+      "bet Lyr"
+    ],
+    "漸台三": [
+      "gam Lyr"
+    ],
+    "漸台二": [
+      "bet Lyr"
+    ],
+    "火鳥六": [
+      "alf Phe"
+    ],
+    "火鸟六": [
+      "alf Phe"
+    ],
+    "牛宿一": [
+      "bet Cap",
+      "bet1 Cap",
+      "bet2 Cap"
+    ],
+    "牛宿二": [
+      "alf Cap",
+      "alf2 Cap"
+    ],
+    "牛宿增七": [
+      "nu Cap"
+    ],
+    "牛宿增六": [
+      "alf1 Cap"
+    ],
+    "狗国四": [
+      "59 Sgr"
+    ],
+    "狗國四": [
+      "59 Sgr"
+    ],
+    "玄戈增二": [
+      "38 Boo"
+    ],
+    "玉井三": [
+      "bet Eri"
+    ],
+    "玉衡": [
+      "eps UMa"
+    ],
+    "王良一": [
+      "bet Cas"
+    ],
+    "王良三": [
+      "eta Cas"
+    ],
+    "王良四": [
+      "alf Cas"
+    ],
+    "瓠瓜一": [
+      "alf Del"
+    ],
+    "瓠瓜四": [
+      "bet Del"
+    ],
+    "畢宿一": [
+      "eps Tau"
+    ],
+    "畢宿三": [
+      "del1 Tau"
+    ],
+    "畢宿五": [
+      "alf Tau"
+    ],
+    "畢宿四": [
+      "gam Tau"
+    ],
+    "离宫二": [
+      "mu Peg"
+    ],
+    "离宫五": [
+      "tau Peg"
+    ],
+    "离宫四": [
+      "eta Peg"
+    ],
+    "积尸": [
+      "pi Per"
+    ],
+    "積尸": [
+      "pi Per"
+    ],
+    "策": [
+      "gam Cas"
+    ],
+    "箕宿一": [
+      "gam Sgr"
+    ],
+    "箕宿三": [
+      "eps Sgr"
+    ],
+    "箕宿二": [
+      "del Sgr"
+    ],
+    "紫微右垣一": [
+      "alf Dra"
+    ],
+    "紫微右垣三": [
+      "lam Dra"
+    ],
+    "紫微左垣一": [
+      "iot Dra"
+    ],
+    "紫微左垣三": [
+      "eta Dra"
+    ],
+    "紫微左垣四": [
+      "ksi Dra",
+      "zet Dra"
+    ],
+    "織女一": [
+      "alf Lyr"
+    ],
+    "織女增三": [
+      "mu Lyr"
+    ],
+    "织女一": [
+      "alf Lyr"
+    ],
+    "织女增三": [
+      "mu Lyr"
+    ],
+    "羽林军二十六": [
+      "del Aqr"
+    ],
+    "羽林軍二十六": [
+      "del Aqr"
+    ],
+    "翼宿一": [
+      "alf Crt"
+    ],
+    "老人": [
+      "alf Car"
+    ],
+    "芻贽一": [
+      "rho Cep"
+    ],
+    "芻贽增二": [
+      "omi Cet"
+    ],
+    "虚宿一": [
+      "bet Aqr"
+    ],
+    "虚宿二": [
+      "alf Equ"
+    ],
+    "虚梁三": [
+      "kap Aqr"
+    ],
+    "虛宿一": [
+      "bet Aqr"
+    ],
+    "虛宿二": [
+      "alf Equ"
+    ],
+    "虛梁三": [
+      "kap Aqr"
+    ],
+    "蜀": [
+      "alf Ser"
+    ],
+    "螣蛇四": [
+      "pi1 Cyg"
+    ],
+    "西上相": [
+      "del Leo"
+    ],
+    "西咸四": [
+      "eta Lib"
+    ],
+    "西次相": [
+      "tet Leo"
+    ],
+    "角宿一": [
+      "alf Vir"
+    ],
+    "角宿二": [
+      "zet Vir"
+    ],
+    "觜宿一": [
+      "lam Ori"
+    ],
+    "貫索三": [
+      "bet CrB"
+    ],
+    "貫索四": [
+      "alf CrB"
+    ],
+    "败瓜一": [
+      "eps Del"
+    ],
+    "败臼一": [
+      "gam Gru"
+    ],
+    "贯索三": [
+      "bet CrB"
+    ],
+    "贯索四": [
+      "alf CrB"
+    ],
+    "赵": [
+      "lam Her"
+    ],
+    "趙": [
+      "lam Her"
+    ],
+    "軍市一": [
+      "bet CMa"
+    ],
+    "軒轅七": [
+      "kap Leo"
+    ],
+    "軒轅九": [
+      "eps Leo"
+    ],
+    "軒轅八": [
+      "lam Leo"
+    ],
+    "軒轅十": [
+      "mu Leo"
+    ],
+    "軒轅十一": [
+      "ksi Leo"
+    ],
+    "軒轅十二": [
+      "gam Leo"
+    ],
+    "軒轅十五": [
+      "omi Leo"
+    ],
+    "軒轅十四": [
+      "alf Leo"
+    ],
+    "軫宿一": [
+      "gam Crv"
+    ],
+    "軫宿三": [
+      "del Crv"
+    ],
+    "軫宿二": [
+      "eps Crv"
+    ],
+    "軫宿四": [
+      "bet Crv"
+    ],
+    "輦道二": [
+      "eta Lyr"
+    ],
+    "輦道增七": [
+      "bet Cyg"
+    ],
+    "轩辕七": [
+      "kap Leo"
+    ],
+    "轩辕九": [
+      "eps Leo"
+    ],
+    "轩辕八": [
+      "lam Leo"
+    ],
+    "轩辕十": [
+      "mu Leo"
+    ],
+    "轩辕十一": [
+      "ksi Leo"
+    ],
+    "轩辕十二": [
+      "gam Leo"
+    ],
+    "轩辕十五": [
+      "omi Leo"
+    ],
+    "轩辕十四": [
+      "alf Leo"
+    ],
+    "轸宿一": [
+      "gam Crv"
+    ],
+    "轸宿三": [
+      "del Crv"
+    ],
+    "轸宿二": [
+      "eps Crv"
+    ],
+    "轸宿四": [
+      "bet Crv"
+    ],
+    "辇道二": [
+      "eta Lyr"
+    ],
+    "辇道增七": [
+      "bet Cyg"
+    ],
+    "造父四": [
+      "mu Cep"
+    ],
+    "鉞": [
+      "eta Gem"
+    ],
+    "鍵閉": [
+      "nu Sco"
+    ],
+    "钺": [
+      "eta Gem"
+    ],
+    "键闭": [
+      "nu Sco"
+    ],
+    "開陽": [
+      "zet UMa"
+    ],
+    "開陽增一": [
+      "80 UMa"
+    ],
+    "閣道三": [
+      "del Cas"
+    ],
+    "閣道二": [
+      "eps Cas"
+    ],
+    "閣道五": [
+      "nu Cas"
+    ],
+    "閣道四": [
+      "tet Cas"
+    ],
+    "阁道三": [
+      "del Cas"
+    ],
+    "阁道二": [
+      "eps Cas"
+    ],
+    "阁道五": [
+      "nu Cas"
+    ],
+    "阁道四": [
+      "tet Cas"
+    ],
+    "離宮二": [
+      "mu Peg"
+    ],
+    "離宮五": [
+      "tau Peg"
+    ],
+    "離宮四": [
+      "eta Peg"
+    ],
+    "雷电一": [
+      "ksi Peg",
+      "zet Peg"
+    ],
+    "雷電一": [
+      "ksi Peg",
+      "zet Peg"
+    ],
+    "霹雳一": [
+      "bet Psc"
+    ],
+    "霹靂一": [
+      "bet Psc"
+    ],
+    "韓": [
+      "zet Oph"
+    ],
+    "韩": [
+      "zet Oph"
+    ],
+    "馬腹一": [
+      "bet Cen"
+    ],
+    "騎官十": [
+      "alf Lup"
+    ],
+    "騎官四": [
+      "bet Lup"
+    ],
+    "马腹一": [
+      "bet Cen"
+    ],
+    "骑官十": [
+      "alf Lup"
+    ],
+    "骑官四": [
+      "bet Lup"
+    ],
+    "鬼宿三": [
+      "gam Cnc"
+    ],
+    "鬼宿四": [
+      "del Cnc"
+    ],
+    "魏": [
+      "del Her"
+    ],
+    "鱉六": [
+      "alf CrA"
+    ],
+    "鳖六": [
+      "alf CrA"
+    ],
+    "鶴一": [
+      "alf Gru"
+    ],
+    "鶴二": [
+      "bet Gru"
+    ],
+    "鹤一": [
+      "alf Gru"
+    ],
+    "鹤二": [
+      "bet Gru"
+    ],
+    "齊增五": [
+      "alf Vul"
+    ],
+    "齐增五": [
+      "alf Vul"
+    ]
+  }
+}
