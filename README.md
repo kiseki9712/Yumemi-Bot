@@ -129,6 +129,12 @@ MaiBot WebUI、NapCat WebUI 和 OneBot 使用各自的端口与凭据。部署�
 .\.yumemi-runtime\venv\Scripts\python.exe -B -c "from importlib.metadata import version; print(version('maibot-plugin-sdk'))"
 ```
 
+如果显示的版本不是 `2.24.0`，为当前运行环境安装清单要求的版本后再启动插件。
+
+```powershell
+uv pip install --python .\.yumemi-runtime\venv\Scripts\python.exe "maibot-plugin-sdk==2.24.0"
+```
+
 | 插件 | 安装内容及验证 |
 | --- | --- |
 | 群头衔 | 把 [群头衔插件](yumemi/plugins/yumemi_group_titles/README.md) 的 `_manifest.json` 和顶层 Python 文件放入实例的 `plugins/yumemi_group_titles/`。确保 SnowLuma 已加载。使用允许名单内的 QQ 群测试普通聊天中的发言人或真实 @ 成员群资料。专属头衔取自成员详情，客户端气泡上的显示文案取决于对端能否提供。 |
