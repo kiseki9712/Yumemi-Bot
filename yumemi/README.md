@@ -1,5 +1,13 @@
 # Yumemi Bot
 
+## 本次同步
+
+- [星图与核对星名](plugins/yumemi_star_atlas/README.md) · 查看星图，核对星体名称。
+- [群头衔](plugins/yumemi_group_titles/README.md) · 查询 QQ 群成员的专属头衔和群等级。
+- **表情选择与冷却** · 表情终选时，`fast_model` 会收到回复正文、目标消息片段和候选表情标签。回复成功发送表情后，同一会话暂停自动配图 90 秒。
+- **FAISS 中文路径** · 修复 Windows 下中文路径中的索引读写问题。
+- [Windows 快捷启动与重连](ops/README.md)
+
 Yumemi Bot uses the MaiBot v1.4.10 host and its existing chat, memory, image, and tool systems. The deployment scripts keep the runtime workspace under `.yumemi-runtime` and the model credentials in environment variables.
 
 ## Install and initialize
