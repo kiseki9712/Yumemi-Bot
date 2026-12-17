@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from uuid import uuid4
 
 import base64
+import json
 
 from src.chat.message_receive.message import SessionMessage
 from src.chat.utils.utils import is_bot_self
@@ -68,6 +69,33 @@ MAI_REPLIER_ATTACHMENT_HINTS = {
     "en-US": ("Images sent with this reply: {count}", "This reply will be sent with a sticker", "This reply will be sent as audio"),
     "ja-JP": ("この返信には画像が{count}枚添付されます", "この返信にはスタンプが添付されます", "この返信は音声で送信されます"),
 }
+
+OPTIONAL_STICKER_HINTS = {
+    "zh-CN": "系统可能会发送配套表情包。正文须独立完整，不承诺发送表情包，也不要让对方看附图。",
+    "en-US": "The system may send a sticker. Write a complete, standalone reply. Do not promise a sticker or ask the reader to look at an attachment.",
+    "ja-JP": "スタンプが添付される場合があります。本文だけで完結させ、スタンプの送信を約束したり、添付画像を見るよう促したりしないでください。",
+}
+
+
+def _is_explicit_sticker_reference(reference: Any) -> bool:
+    """识别直接引用的上下文表情，包括工具参数中的 JSON 字符串。"""
+    if isinstance(reference, str) and reference.strip().startswith("{"):
+        try:
+            reference = json.loads(reference)
+        except json.JSONDecodeError:
+            return False
+    if not isinstance(reference, dict) or reference.keys() - {"msg_id", "index"}:
+        return False
+    message_id = reference.get("msg_id")
+    return isinstance(message_id, str) and bool(message_id.strip())
+
+
+def reply_sticker_hint(reference: Any, explicit_hint: str) -> str:
+    if not reference:
+        return ""
+    if _is_explicit_sticker_reference(reference):
+        return explicit_hint
+    return OPTIONAL_STICKER_HINTS.get(get_locale(), OPTIONAL_STICKER_HINTS["zh-CN"])
 
 
 def _resize_reply_image(part: ContextImagePart, max_side: int) -> ContextImagePart:
@@ -388,8 +416,8 @@ class ChatReplyPromptMixin:
             image_count = len(self._normalize_attachment_items(reply_tool_args.get("attach_pic")))
             if image_count:
                 lines.append(image_hint.format(count=image_count))
-            if reply_tool_args.get("attach_emoji"):
-                lines.append(emoji_hint)
+            if sticker_hint := reply_sticker_hint(reply_tool_args.get("attach_emoji"), emoji_hint):
+                lines.append(sticker_hint)
             if reply_tool_args.get("attach_voice") in ("voice_only", "with_text"):
                 lines.append(voice_hint)
             combined_reference = "\n".join(lines)

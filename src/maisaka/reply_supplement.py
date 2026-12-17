@@ -196,17 +196,47 @@ class SupplementResources:
 class ReplySupplement:
     plan: ReplySupplementPlan
     target_message: Optional[SessionMessage]
-    attachments: asyncio.Task[List[Optional[BaseMessageComponentModel]]]
+    attachments: asyncio.Task[List[Union[BaseMessageComponentModel, EmojiNode, None]]]
     metadata: Dict[str, Any]
     attachment_failures: List[str]
+    session_id: str
 
-    async def compose(self, body: List[PostProcessedReplyMessage]) -> List[PostProcessedReplyMessage]:
+    async def compose(
+        self, body: List[PostProcessedReplyMessage], *,
+        target_message: Optional[SessionMessage] = None,
+    ) -> List[PostProcessedReplyMessage]:
         """按顺序展开正文；相邻 @ 拼入正文，图片和表情作为独立消息发送。"""
         if not body:
             raise ValueError("回复补充器不能替代空正文发送消息")
         result: List[PostProcessedReplyMessage] = []
         pending: List[BaseMessageComponentModel] = []
+        reply_text = "\n".join(
+            item.text for message in body for item in message.sequence.components if isinstance(item, TextComponent)
+        )
+        has_explicit_emoji = any(isinstance(part, EmojiNode) and not part.is_semantic for part in self.plan.parts)
+        semantic_attempted = False
         for component in await self.attachments:
+            if isinstance(component, EmojiNode):
+                # 显式引用优先。一份回复最多执行一次自动表情终选。
+                if has_explicit_emoji or semantic_attempted:
+                    continue
+                semantic_attempted = True
+                try:
+                    selected = await BuiltinToolRuntimeContext.load_emoji_by_description(
+                        component.emotion or component.description or "", self.session_id,
+                        content=component.content or "", reply_text=reply_text,
+                        target_message=target_message or self.target_message,
+                    )
+                except Exception as exc:
+                    self.attachment_failures.append("表情包")
+                    logger.warning(
+                        f"attach_emoji resolution=failed source=semantic path=supplement error={type(exc).__name__}"
+                    )
+                    continue
+                if selected is None:
+                    continue
+                component = selected
+                logger.info("attach_emoji resolution=resolved source=semantic path=supplement")
             if component is None:
                 body[0].sequence.components = cast(
                     List[StandardMessageComponents], [*pending, *body[0].sequence.components],
@@ -257,15 +287,15 @@ def resolve_supplement(
             parts.append(part)
     attachment_failures: List[str] = []
     attachments = asyncio.create_task(_resolve_supplement_attachments(parts, resources, attachment_failures))
-    return ReplySupplement(plan, quote, attachments, metadata, attachment_failures)
+    return ReplySupplement(plan, quote, attachments, metadata, attachment_failures, resources.session_id)
 
 
 async def _resolve_supplement_attachments(
     parts: List[Union[BaseMessageComponentModel, EmojiNode, None]],
     resources: SupplementResources,
     failures: List[str],
-) -> List[Optional[BaseMessageComponentModel]]:
-    components: List[Optional[BaseMessageComponentModel]] = []
+) -> List[Union[BaseMessageComponentModel, EmojiNode, None]]:
+    components: List[Union[BaseMessageComponentModel, EmojiNode, None]] = []
     for part in parts:
         if isinstance(part, ImageComponent):
             try:
@@ -278,26 +308,23 @@ async def _resolve_supplement_attachments(
                 failures.append("图片")
                 logger.warning(f"回复补充器图片加载失败: session={resources.session_id}", exc_info=True)
         elif isinstance(part, EmojiNode):
-            source = "semantic" if part.is_semantic else "context"
+            if part.is_semantic:
+                components.append(part)
+                continue
             try:
-                if part.is_semantic:
-                    emoji = await BuiltinToolRuntimeContext.load_emoji_by_description(
-                        part.emotion or part.description or "", resources.session_id, content=part.content or "",
-                    )
-                else:
-                    source_id = resources.resolve_id(part.source or "", resources.context_emojis)
-                    emoji = await BuiltinToolRuntimeContext.load_context_emoji(
-                        resources.context_emojis[source_id], part.index if part.index is not None else 0,
-                    )
+                source_id = resources.resolve_id(part.source or "", resources.context_emojis)
+                emoji = await BuiltinToolRuntimeContext.load_context_emoji(
+                    resources.context_emojis[source_id], part.index if part.index is not None else 0,
+                )
             except Exception as exc:
                 failures.append("表情包")
                 logger.warning(
-                    f"attach_emoji resolution=failed source={source} path=supplement error={type(exc).__name__}",
+                    f"attach_emoji resolution=failed source=context path=supplement error={type(exc).__name__}",
                     exc_info=True,
                 )
             else:
                 components.append(emoji)
-                logger.info(f"attach_emoji resolution=resolved source={source} path=supplement")
+                logger.info("attach_emoji resolution=resolved source=context path=supplement")
         else:
             components.append(part)
     return components

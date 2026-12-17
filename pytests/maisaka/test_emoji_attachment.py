@@ -128,7 +128,7 @@ async def test_attach_emoji_routes_semantic_fields_to_their_indexes(monkeypatch,
         "正文", {"attach_emoji": reference}, skip_post_process=True,
     )
 
-    load.assert_awaited_once_with(emotion, "session", content=content)
+    load.assert_awaited_once_with(emotion, "session", content=content, reply_text="正文", target_message=None)
     assert items[1].sequence.components == [emoji]
 
 
@@ -145,9 +145,9 @@ async def test_attach_emoji_json_string_unpacks_emotion_and_content(monkeypatch)
     monkeypatch.setattr(BuiltinToolRuntimeContext, "load_emoji_by_description", load)
     context = _runtime_context(SimpleNamespace(session_id="session"))
 
-    await context._resolve_emoji_attachment('{"emotion":"害羞","content":"捂脸偷看"}')
+    await context._resolve_emoji_attachment('{"emotion":"害羞","content":"捂脸偷看"}', reply_text="正文")
 
-    load.assert_awaited_once_with("害羞", "session", content="捂脸偷看")
+    load.assert_awaited_once_with("害羞", "session", content="捂脸偷看", reply_text="正文", target_message=None)
 
 
 @pytest.mark.asyncio
@@ -170,7 +170,8 @@ async def test_supplement_exposes_reply_target_while_attachment_is_pending(monke
     target = SimpleNamespace(message_id="target")
     emoji = EmojiComponent(binary_hash="example", binary_data=b"emoji")
 
-    async def load(*args, **kwargs):
+    async def load(emotion, session_id, *, content, reply_text, target_message):
+        assert (emotion, session_id, content, reply_text, target_message) == ("开心", "session", "", "正文", target)
         started.set()
         await release.wait()
         return emoji
@@ -184,13 +185,21 @@ async def test_supplement_exposes_reply_target_while_attachment_is_pending(monke
         context_emojis={}, session_id="session",
     )
     supplement = resolve_supplement(plan, resources, {})
+    assert supplement.target_message is target
+    assert await supplement.attachments == [None, plan.parts[1]]
+    assert not started.is_set()
+    body = [PostProcessedReplyMessage(MessageSequence([TextComponent("正文")]))]
+    composition = asyncio.create_task(supplement.compose(body))
     try:
         await asyncio.wait_for(started.wait(), timeout=2)
         assert supplement.target_message is target
-        assert not supplement.attachments.done()
+        assert not composition.done()
     finally:
         release.set()
-        assert await supplement.attachments == [None, emoji]
+        items = await composition
+    assert len(items) == 2
+    assert _text(items[0].sequence.components[0]) == "正文"
+    assert items[1].sequence.components == [emoji]
 
 
 @pytest.mark.asyncio

@@ -28,7 +28,7 @@ except ImportError:
 
 from src.common.logger import get_logger
 from ..utils.quantization import QuantizationType
-from ..utils.io import atomic_write, atomic_save_path
+from ..utils.io import atomic_write
 
 logger = get_logger("A_Memorix.VectorStore")
 
@@ -1019,6 +1019,8 @@ class VectorStore:
 
     def _loaded_index_matches_metadata_unlocked(self) -> bool:
         if not isinstance(self._index, faiss.IndexIDMap2):
+            return False
+        if self._index.d != self.dimension or not self._index.is_trained:
             return False
         return self._faiss_id_multiset(self._index) == self._expected_active_id_multiset_unlocked()
 
@@ -2676,17 +2678,29 @@ class VectorStore:
                 reason = "缺少索引文件"
             elif not meta.get("index_sha256"):
                 reason = "历史索引缺少校验值"
-            elif self._file_sha256(idx_path) != meta["index_sha256"]:
-                reason = "索引 SHA-256 校验失败"
             else:
                 try:
-                    self._index = faiss.read_index(str(idx_path))
-                except RuntimeError as exc:
-                    reason = f"FAISS 加载失败: {exc}"
+                    index_bytes = idx_path.read_bytes()
+                except FileNotFoundError:
+                    reason = "索引文件读取时消失"
                 else:
-                    if self._loaded_index_matches_metadata_unlocked():
-                        return
-                    reason = "索引 ID 与元数据不一致"
+                    if hashlib.sha256(index_bytes).hexdigest() != meta["index_sha256"]:
+                        reason = "索引 SHA-256 校验失败"
+                        del index_bytes
+                    else:
+                        try:
+                            index_buffer = np.frombuffer(index_bytes, dtype=np.uint8)
+                            self._index = faiss.deserialize_index(index_buffer)
+                        except RuntimeError as exc:
+                            reason = f"FAISS 加载失败: {exc}"
+                            del index_buffer
+                            del index_bytes
+                        else:
+                            del index_buffer
+                            del index_bytes
+                            if self._loaded_index_matches_metadata_unlocked():
+                                return
+                            reason = "索引结构或 ID 与元数据不一致"
 
             logger.warning(f"{idx_path}: {reason}，从原始向量重建索引")
             self._rebuild_loaded_index_unlocked()
@@ -2698,9 +2712,10 @@ class VectorStore:
             _write_json_object(meta_path, meta)
 
     def _write_index_with_digest(self, path: Path) -> str:
-        with atomic_save_path(path) as tmp:
-            faiss.write_index(self._index, tmp)
-            digest = self._file_sha256(Path(tmp))
+        index_buffer = faiss.serialize_index(self._index)
+        with atomic_write(path, mode="wb") as index_file:
+            index_file.write(memoryview(index_buffer))
+            digest = hashlib.sha256(index_buffer).hexdigest()
         return digest
 
     def _migrate_from_npy(self, npy_path, idx_path, data_dir):

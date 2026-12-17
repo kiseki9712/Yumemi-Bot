@@ -12,6 +12,7 @@ import asyncio
 import json
 import numpy as np
 import random
+import re
 import sqlite3
 import threading
 
@@ -40,6 +41,15 @@ _COOLDOWN_EXPANSION_WINDOW = 0.18
 _COOLDOWN_EXPANSION_MIN_SCORE = 0.3
 _MATCH_TEMPERATURE = 0.05
 _MATCH_CANDIDATE_LIMIT = 10
+_REPLY_CANDIDATE_LIMIT = 5
+_MIN_CANDIDATE_SCORE = 0.45
+_COSINE_ROUNDING_TOLERANCE = 1e-6
+_IMAGE_TEXT_LABEL = r"(?:图中文字|画面文字|图片文字|文字|(?:the )?visible (?:words|text))"
+_IMAGE_TEXT_PATTERNS = (
+    re.compile(rf"""{_IMAGE_TEXT_LABEL}\s*[:：]?\s*["“「](.+?)["”」]""", re.I),
+    re.compile(rf"{_IMAGE_TEXT_LABEL}\s*[:：]\s*(.+)", re.I),
+    re.compile(r"^「(.+?)」(?:という文字|の文字)$"),
+)
 
 
 def _select_match(
@@ -57,6 +67,15 @@ def _select_match(
             and best_score - scores[key] <= _COOLDOWN_EXPANSION_WINDOW
             and scores[key] > _COOLDOWN_EXPANSION_MIN_SCORE
         )
+    weights = _match_weights(candidates, scores, emojis, now, recent_hashes)
+    return random.choices(candidates, weights=weights, k=1)[0]
+
+
+def _match_weights(
+    candidates: List[str], scores: Dict[str, float], emojis: Dict[str, MaiEmoji],
+    now: datetime, recent_hashes: List[str],
+) -> List[float]:
+    best_score = scores[candidates[0]]
     weights: List[float] = []
     # 从旧到新覆盖，同一表情以最后一次发送为准。
     sends_since_use = {key: len(recent_hashes) - index - 1 for index, key in enumerate(recent_hashes)}
@@ -68,7 +87,7 @@ def _select_match(
         count_recovery = min(1.0, sends_since_use.get(key, RECENT_EMOJI_WINDOW) / RECENT_EMOJI_WINDOW)
         cooldown_weight = _RECENT_USE_WEIGHT + (1.0 - _RECENT_USE_WEIGHT) * min(recovery, count_recovery)
         weights.append(exp((scores[key] - best_score) / _MATCH_TEMPERATURE) * cooldown_weight)
-    return random.choices(candidates, weights=weights, k=1)[0]
+    return weights
 
 
 class EmojiTags(BaseModel):
@@ -87,6 +106,19 @@ class EmojiTags(BaseModel):
         if self.emotion_tags:
             texts["emotion"] = "、".join(self.emotion_tags)
         return texts
+
+
+class EmojiCandidate(EmojiTags):
+    """供回复模型终选的表情。emoji_hash 可用于加载原图。"""
+
+    emoji_hash: str
+    score: float
+    description: str
+    image_text: Optional[str] = None
+
+
+class _NoIndexedEmoji(ValueError):
+    pass
 
 
 class RecognizedEmojiTags(EmojiTags):
@@ -537,7 +569,9 @@ async def backfill_emoji_index() -> None:
             break
 
 
-async def match_emoji_description(emotion: str, session_id: str, *, content: str = "") -> str:
+async def _match_emoji_scores(
+    emotion: str, session_id: str, *, content: str,
+) -> Tuple[Dict[str, float], Dict[str, MaiEmoji], Dict[str, EmojiTags]]:
     """只查询指定的维度。多个维度同时指定时对余弦相似度取平均。"""
     queries = {axis: text.strip() for axis, text in (("emotion", emotion), ("content", content)) if text.strip()}
     if not queries:
@@ -556,7 +590,7 @@ async def match_emoji_description(emotion: str, session_id: str, *, content: str
         indexed = await asyncio.to_thread(_indexed_descriptions, _axis_key(config_key, axis))
         candidates = {key: labels for key, labels in candidates.items() if labels.get(axis) in indexed}
     if not candidates:
-        raise ValueError("当前没有完成所需维度向量索引的可用表情包。")
+        raise _NoIndexedEmoji("当前没有完成所需维度向量索引的可用表情包。")
     client = EmbeddingServiceClient(request_type="emoji.attach.semantic", session_id=session_id)
     query_vectors = await asyncio.gather(
         *(client.embed_text(text) for text in queries.values()), return_exceptions=True,
@@ -573,6 +607,74 @@ async def match_emoji_description(emotion: str, session_id: str, *, content: str
         )
         totals = {key: totals[key] + score for key, score in scores.items()}
     if not totals:
-        raise ValueError("当前 Embedding 模型空间中没有已索引的可用表情包。")
+        raise _NoIndexedEmoji("当前 Embedding 模型空间中没有已索引的可用表情包。")
     scores = {key: total / len(queries) for key, total in totals.items()}
+    return scores, emojis, tags_by_hash
+
+
+async def match_emoji_description(emotion: str, session_id: str, *, content: str = "") -> str:
+    """按指定维度匹配并抽取一张表情。"""
+    try:
+        scores, emojis, _ = await _match_emoji_scores(emotion, session_id, content=content)
+    except _NoIndexedEmoji as exc:
+        raise ValueError(str(exc)) from None
     return _select_match(scores, emojis, datetime.now(), list(emoji_manager.recent_emoji_hashes.copy()))
+
+
+def _extract_image_text(content_tags: List[str]) -> Optional[str]:
+    """提取内容标签中明确标注的图中文字。"""
+    texts: Dict[str, None] = {}
+    for tag in content_tags:
+        for pattern in _IMAGE_TEXT_PATTERNS:
+            match = pattern.fullmatch(tag)
+            if match and (text := match[1].strip()):
+                texts[text] = None
+                break
+    return "\n".join(texts) or None
+
+
+async def match_emoji_candidates(
+    emotion: str, session_id: str, *, content: str = "",
+) -> List[EmojiCandidate]:
+    """检索最多五张高分表情供终选，语义第一名始终排在首位。"""
+    try:
+        scores, emojis, tags_by_hash = await _match_emoji_scores(emotion, session_id, content=content)
+    except _NoIndexedEmoji:
+        return []
+
+    # 使用与索引相同的精度比较阈值，保留 float32 中的 0.45。
+    minimum_score = float(np.float32(_MIN_CANDIDATE_SCORE))
+    ranked = sorted(
+        (
+            key for key, score in scores.items()
+            if minimum_score <= score <= 1 + _COSINE_ROUNDING_TOLERANCE
+        ),
+        key=lambda key: (-scores[key], key),
+    )[:_MATCH_CANDIDATE_LIMIT]
+    if not ranked:
+        return []
+
+    best = ranked[0]
+    recent_hashes = list(emoji_manager.recent_emoji_hashes.copy())
+    window = _MATCH_SCORE_WINDOW
+    # 只有第一名刚发过且常规窗口没有替代时，才考虑扩窗。
+    if len(ranked) > 1 and best in recent_hashes and scores[best] - scores[ranked[1]] > window:
+        window = _COOLDOWN_EXPANSION_WINDOW
+    candidates = [key for key in ranked if scores[best] - scores[key] <= window]
+    weights = _match_weights(candidates, scores, emojis, datetime.now(), recent_hashes)
+    alternatives = sorted(
+        zip(candidates[1:], weights[1:], strict=True),
+        key=lambda item: (-item[1], -scores[item[0]], item[0]),
+    )
+    selected = [best, *(key for key, _ in alternatives[:_REPLY_CANDIDATE_LIMIT - 1])]
+    return [
+        EmojiCandidate(
+            emoji_hash=key,
+            score=scores[key],
+            description=emojis[key].description,
+            emotion_tags=tags_by_hash[key].emotion_tags,
+            content_tags=tags_by_hash[key].content_tags,
+            image_text=_extract_image_text(tags_by_hash[key].content_tags),
+        )
+        for key in selected
+    ]

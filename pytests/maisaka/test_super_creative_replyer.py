@@ -121,7 +121,7 @@ def test_mai_replier_attachment_hints_follow_analysis(replyer, voice_mode: str) 
             reply_tool_args={
                 "chat_anlyze": "对方想看猫图。",
                 "attach_pic": [{"msg_id": "42", "index": 0}, {"msg_id": "42", "index": 1}],
-                "attach_emoji": {"emotion": "开心"},
+                "attach_emoji": {"msg_id": "42", "index": 0},
                 "attach_voice": voice_mode,
                 "expression_intent": {"focus": "第二张图"},
             },
@@ -132,14 +132,51 @@ def test_mai_replier_attachment_hints_follow_analysis(replyer, voice_mode: str) 
     ) in get_item_text(items[1])
 
 
-def test_emoji_attachment_prompt_does_not_use_collage_index(replyer):
+@pytest.mark.parametrize("reference", [{"msg_id": "42", "index": 0}, '{"msg_id":"42","index":0}'])
+def test_emoji_attachment_prompt_does_not_use_collage_index(replyer, reference):
     with use_locale("zh-CN"):
         prompt = replyer.generator._build_reply_attachment_prompt(
-            chat_history=[], reply_message=None, reply_tool_args={"attach_emoji": {"emotion": "开心"}},
+            chat_history=[], reply_message=None, reply_tool_args={"attach_emoji": reference},
         )
     assert "第 {" not in prompt
     assert "号表情包" not in prompt
     assert "当前文字回复后还会单独发送一张配套表情包，无需在正文中描写表情包或输出编号。" in prompt
+
+
+@pytest.mark.parametrize("mai_replier", [False, True])
+@pytest.mark.parametrize("reference", [{"emotion": "开心"}, "开心", '{"content":"猫"}'])
+@pytest.mark.parametrize("locale, standalone, no_promise, no_attachment_reference", [
+    ("zh-CN", "正文须独立完整", "不承诺发送表情包", "不要让对方看附图"),
+    ("en-US", "complete, standalone reply", "Do not promise a sticker", "ask the reader to look at an attachment"),
+    ("ja-JP", "本文だけで完結", "スタンプの送信を約束したり", "添付画像を見るよう促したり"),
+])
+def test_semantic_sticker_hint_keeps_reply_standalone(
+    replyer, mai_replier, reference, locale, standalone, no_promise, no_attachment_reference,
+):
+    with use_locale(locale):
+        items = replyer.generator._build_reply_request_messages(
+            chat_history=[], reply_message=None, reply_reason="", mai_replier=mai_replier,
+            reply_tool_args={"attach_emoji": reference},
+        )
+    prompt = get_item_text(items[1])
+    for expected in (standalone, no_promise, no_attachment_reference):
+        assert expected in prompt
+    for guaranteed in (
+        "系统发送", "The system will send these attachments", "上記の添付はシステムが送信",
+        "这条回复会和表情包一起发送", "This reply will be sent with a sticker", "この返信にはスタンプが添付されます",
+    ):
+        assert guaranteed not in prompt
+
+
+def test_semantic_sticker_stays_optional_with_confirmed_picture(replyer):
+    with use_locale("zh-CN"):
+        prompt = replyer.generator._build_reply_attachment_prompt(
+            chat_history=[], reply_message=None,
+            reply_tool_args={"attach_pic": [{"msg_id": "42"}], "attach_emoji": {"content": "猫"}},
+        )
+    assert "当前文字回复后还会另外发送图片" in prompt
+    assert "上述附件由系统发送" in prompt
+    assert prompt.index("上述附件由系统发送") < prompt.index("系统可能会发送配套表情包")
 
 
 def test_reply_intent_is_separate_from_conversation_analysis(replyer):

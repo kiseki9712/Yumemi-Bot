@@ -97,6 +97,23 @@ def test_search_applies_allowed_ids_before_top_k(tmp_path: Path) -> None:
     assert ids == ["allowed"]
     assert scores == pytest.approx([0.8])
 
+
+def test_index_round_trip_supports_unicode_paths(tmp_path: Path) -> None:
+    data_dir = tmp_path / "梦美长期记忆" / "vectors"
+    store = VectorStore(dimension=2, data_dir=data_dir, buffer_size=1)
+    store.add(_vector(), ["unicode-path-memory"])
+    store._force_train_small_data()
+    store.save()
+
+    assert (data_dir / "vectors.index").is_file()
+
+    reloaded = VectorStore(dimension=2, data_dir=data_dir)
+    reloaded.load()
+    ids, scores = reloaded.search(_vector()[0], k=1)
+
+    assert ids == ["unicode-path-memory"]
+    assert scores == pytest.approx([1.0])
+
 def test_v1_id_mismatch_exposes_structured_integrity_error_and_trusted_view(tmp_path: Path) -> None:
     data_dir = tmp_path / "vectors"
     fingerprint = {"hash": "embedding-fingerprint-v1"}
@@ -1394,7 +1411,7 @@ def test_clear_accepts_committed_pair_from_previous_dimension(tmp_path: Path) ->
     assert reloaded.num_vectors == 0
 
 @pytest.mark.parametrize("legacy", [False, True])
-def test_unverified_index_is_rebuilt_before_native_load(
+def test_unverified_index_is_rebuilt_before_deserialization(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, legacy: bool
 ) -> None:
     store = VectorStore(dimension=2, data_dir=tmp_path, buffer_size=1)
@@ -1410,11 +1427,11 @@ def test_unverified_index_is_rebuilt_before_native_load(
         meta["index_sha256"] = "0" * 64
     meta_path.write_text(json.dumps(meta), encoding="utf-8")
 
-    def reject_unverified_read(path: str) -> None:
-        pytest.fail(f"Attempted native load of unverified index: {path}")
+    def reject_unverified_read(index_buffer: np.ndarray) -> None:
+        pytest.fail(f"Attempted deserialization of unverified index: {index_buffer.size} bytes")
 
     with monkeypatch.context() as patch:
-        patch.setattr(vector_store_module.faiss, "read_index", reject_unverified_read)
+        patch.setattr(vector_store_module.faiss, "deserialize_index", reject_unverified_read)
         VectorStore(dimension=2, data_dir=tmp_path).load()
 
     repaired_meta = json.loads(meta_path.read_text(encoding="utf-8"))

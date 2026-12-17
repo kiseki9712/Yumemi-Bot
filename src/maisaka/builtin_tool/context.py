@@ -335,12 +335,16 @@ class BuiltinToolRuntimeContext:
             return parsed
         raise ValueError("attach_emoji 需要上下文表情引用、情绪或画面描述。")
 
-    async def _resolve_emoji_attachment(self, reference: Any) -> EmojiComponent:
+    async def _resolve_emoji_attachment(
+        self, reference: Any, *, reply_text: str, target_message: Optional[SessionMessage] = None,
+    ) -> Optional[EmojiComponent]:
         """把 attach_emoji 参数解析为表情包组件。"""
 
         reference = self._normalize_emoji_attachment_reference(reference)
         if isinstance(reference, str):
-            return await self.load_emoji_by_description(reference, self.runtime.session_id)
+            return await self.load_emoji_by_description(
+                reference, self.runtime.session_id, reply_text=reply_text, target_message=target_message,
+            )
         if isinstance(reference, dict):
             if reference.keys() & {"emotion", "content"}:
                 if reference.keys() - {"emotion", "content"} or any(
@@ -352,7 +356,8 @@ class BuiltinToolRuntimeContext:
                 if not emotion and not content:
                     raise ValueError("语义表情引用至少需要一项非空的情绪或画面描述。")
                 return await self.load_emoji_by_description(
-                    emotion, self.runtime.session_id, content=content,
+                    emotion, self.runtime.session_id, content=content, reply_text=reply_text,
+                    target_message=target_message,
                 )
             source_id = reference.get("msg_id")
             index = reference.get("index", 0)
@@ -384,10 +389,21 @@ class BuiltinToolRuntimeContext:
         return EmojiComponent(binary_hash=emoji.binary_hash, content=emoji.content, binary_data=emoji.binary_data)
 
     @staticmethod
-    async def load_emoji_by_description(emotion: str, session_id: str, *, content: str = "") -> EmojiComponent:
-        from src.emoji_system.semantic_match import match_emoji_description
+    async def load_emoji_by_description(
+        emotion: str,
+        session_id: str,
+        *,
+        content: str = "",
+        reply_text: str,
+        target_message: Optional[SessionMessage] = None,
+    ) -> Optional[EmojiComponent]:
+        from src.maisaka.emoji_selection import select_emoji_hash
 
-        emoji_hash = await match_emoji_description(emotion, session_id, content=content)
+        emoji_hash = await select_emoji_hash(
+            emotion, session_id, content=content, reply_text=reply_text, target_message=target_message,
+        )
+        if emoji_hash is None:
+            return None
         return await BuiltinToolRuntimeContext.load_emoji_attachment(emoji_hash)
 
     @staticmethod
@@ -456,6 +472,7 @@ class BuiltinToolRuntimeContext:
         attachments: Optional[Dict[str, Any]] = None,
         *,
         resolved_attachments: Optional[Awaitable[ResolvedReplyAttachments]] = None,
+        target_message: Optional[SessionMessage] = None,
         skip_post_process: bool = False,
         enable_splitter: bool = True,
         enable_chinese_typo: bool = True,
@@ -482,7 +499,10 @@ class BuiltinToolRuntimeContext:
         ]
         resolved = (
             await resolved_attachments if resolved_attachments is not None
-            else await self.resolve_reply_attachments(attachments)
+            else await self.resolve_reply_attachments(
+                attachments, reply_text="\n".join(segment.text.strip() for segment in segments if segment.text.strip()),
+                target_message=target_message,
+            )
         )
         if not resolved.mentions and not resolved.images and resolved.emoji is None:
             return items
@@ -501,7 +521,8 @@ class BuiltinToolRuntimeContext:
         return items
 
     async def resolve_reply_attachments(
-        self, attachments: Optional[Dict[str, Any]],
+        self, attachments: Optional[Dict[str, Any]], *,
+        reply_text: str = "", target_message: Optional[SessionMessage] = None,
     ) -> ResolvedReplyAttachments:
         """在生成正文的同时解析已经确定的附件参数。"""
         attachment_args = dict(attachments or {})
@@ -529,29 +550,16 @@ class BuiltinToolRuntimeContext:
                 source = {dict: "context", str: "semantic"}.get(type(normalized_emoji), "invalid")
                 if isinstance(normalized_emoji, dict) and normalized_emoji.keys() & {"emotion", "content"}:
                     source = "semantic"
-                emoji = await self._resolve_emoji_attachment(normalized_emoji)
+                emoji = await self._resolve_emoji_attachment(
+                    normalized_emoji, reply_text=reply_text, target_message=target_message,
+                )
             except Exception as exc:
                 logger.warning(
-                    f"attach_emoji resolution=failed source={source} error={type(exc).__name__}", exc_info=True
+                    f"attach_emoji resolution=failed source={source} error={type(exc).__name__}"
                 )
             else:
-                emotion = ""
-                content = ""
-                if isinstance(normalized_emoji, dict):
-                    raw_emotion = normalized_emoji.get("emotion", "")
-                    raw_content = normalized_emoji.get("content", "")
-                    if isinstance(raw_emotion, str):
-                        emotion = raw_emotion.strip()
-                    if isinstance(raw_content, str):
-                        content = raw_content.strip()
-                elif isinstance(normalized_emoji, str):
-                    emotion = normalized_emoji.strip()
-                detail = ""
-                if emotion:
-                    detail += f" emotion={emotion}"
-                if content:
-                    detail += f" content={content}"
-                logger.info(f"attach_emoji resolution=resolved source={source}{detail}")
+                if emoji is not None:
+                    logger.info(f"attach_emoji resolution=resolved source={source}")
 
         return ResolvedReplyAttachments(at_components, image_components, emoji)
 

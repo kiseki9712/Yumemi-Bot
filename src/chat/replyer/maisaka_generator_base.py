@@ -67,7 +67,7 @@ from .creative_language import (
 )
 from .gemini_output import GeminiReplyFormatError, normalize_gemini_reply
 from .maisaka_expression_selector import maisaka_expression_selector
-from .reply_prompt import ChatReplyPromptMixin
+from .reply_prompt import ChatReplyPromptMixin, reply_sticker_hint
 
 logger = get_logger("replyer")
 
@@ -322,12 +322,14 @@ class BaseMaisakaReplyGenerator(ChatReplyPromptMixin):
                 f"当前文字回复后还会另外发送图片{self._join_chinese_items(image_targets)}。"
             )
 
-        if reply_tool_args.get("attach_emoji"):
-            lines.append("当前文字回复后还会单独发送一张配套表情包，无需在正文中描写表情包或输出编号。")
+        explicit_sticker_hint = "当前文字回复后还会单独发送一张配套表情包，无需在正文中描写表情包或输出编号。"
+        sticker_hint = reply_sticker_hint(reply_tool_args.get("attach_emoji"), explicit_sticker_hint)
+        if sticker_hint == explicit_sticker_hint:
+            lines.append(sticker_hint)
+            sticker_hint = ""
 
-        if not lines:
-            return ""
-        return self._load_prompt("reply_attachments", attachments="\n".join(lines))
+        confirmed_prompt = self._load_prompt("reply_attachments", attachments="\n".join(lines)) if lines else ""
+        return "\n".join(part for part in (confirmed_prompt.rstrip(), sticker_hint) if part)
 
     @staticmethod
     def _get_chat_prompt_for_chat(chat_id: str, is_group_chat: Optional[bool]) -> str:

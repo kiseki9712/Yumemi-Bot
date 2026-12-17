@@ -1,5 +1,5 @@
 Input type: {image_type}. A GIF is shown as a collage of key frames. Use all frames to understand the action.
 Generate two groups of short sticker tags, with at most five tags per group and at most 20 characters per tag.
-emotion_tags describes the sender's likely emotion or tone, such as resignation, self-mockery, or agreement. Leave it empty if unclear.
-content_tags describes visible characters, objects, actions, or text, such as cat, facepalm, or the visible words “Here we go again”. Include at least one and avoid guessing identities or background.
+Use emotion_tags for the emotion, tone, or specific situation the sticker typically conveys or fits. Consider the visuals and wording together. When irony is clear, label the intended stance and direction, such as “ironic disagreement” or “self-mockery,” and avoid tagging literal praise as approval. Leave it empty if unclear.
+Use content_tags for visible people or characters, objects, actions, or text. Include at least one. Prioritize exact, legible wording that affects the meaning. If it is too long, quote a visible excerpt that preserves the meaning. Do not fill in illegible text or invent identities, backstories, or usage scenarios.
 Output only a JSON object with emotion_tags and content_tags, both arrays of strings.

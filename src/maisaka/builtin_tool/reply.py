@@ -11,7 +11,7 @@ from src.chat.message_receive.message import SessionMessage
 from src.chat.replyer.replyer_manager import replyer_manager
 from src.chat.utils.utils import get_bot_account, is_bot_self
 from src.cli.maisaka_cli_sender import CLI_PLATFORM_NAME, render_cli_message
-from src.common.data_models.message_component_data_model import TextComponent, VoiceComponent
+from src.common.data_models.message_component_data_model import EmojiComponent, TextComponent, VoiceComponent
 from src.common.data_models.reply_generation_data_models import ReplyGenerationResult, build_reply_monitor_detail
 from src.common.llm_json import parse_llm_json
 from src.common.logger import get_logger
@@ -23,6 +23,7 @@ from src.core.tooling import (
     ToolInvocation,
     ToolSpec,
 )
+from src.maisaka.auto_emoji_cooldown import record_reply_emoji_sent
 from src.maisaka.context.message_adapter import build_visible_text_from_sequence, parse_speaker_content
 from src.maisaka.context.message_id_alias import to_display_message_id
 from src.maisaka.context.messages import InternalContextMessage, LLMContextMessage, SessionBackedMessage
@@ -701,10 +702,14 @@ async def _execute_reply(
             await prepare_extensions()
             reply_tool_args["_plugin_reply_prompt"] = extension_execution.extra_prompt
         resolved_attachments = None
+        deferred_attachments = None
         if supplement_runner is None and any(
             invocation_arguments.get(key) is not None for key in ("attach_at", "attach_pic", "attach_emoji")
         ):
-            resolved_attachments = start_attachment_resolution(invocation_arguments)
+            if invocation_arguments.get("attach_emoji") is not None:
+                deferred_attachments = invocation_arguments
+            else:
+                resolved_attachments = start_attachment_resolution(invocation_arguments)
         generation = replyer.generate_reply_with_context(
             reply_reason="",
             tool_call_id=call_id,
@@ -795,13 +800,15 @@ async def _execute_reply(
     try:
         reply_items = await tool_ctx.post_process_reply_message_items_async(
             reply_text,
+            attachments=deferred_attachments,
             resolved_attachments=resolved_attachments,
+            target_message=target_message,
             skip_post_process=post_process_options["skip_post_process"],
             enable_splitter=post_process_options["enable_splitter"],
             enable_chinese_typo=post_process_options["enable_chinese_typo"],
         )
         if supplement is not None:
-            reply_items = await supplement.compose(reply_items)
+            reply_items = await supplement.compose(reply_items, target_message=target_message)
             if supplement.attachment_failures:
                 record_attachment_failures(supplement.attachment_failures)
     except Exception as exc:
@@ -907,6 +914,7 @@ async def _execute_reply(
             sent = True
         else:
             previous_sent_message = None
+            body_delivered = False
             for index, reply_item in enumerate(reply_items):
                 reply_sequence = reply_item.sequence
                 segment = reply_segments[index]
@@ -925,6 +933,10 @@ async def _execute_reply(
                     or isinstance(part, VoiceComponent) and voice_mode != "with_text"
                     for part in reply_sequence.components
                 )
+                optional_emoji = (
+                    supplement is None and body_delivered and bool(reply_sequence.components)
+                    and all(isinstance(part, EmojiComponent) for part in reply_sequence.components)
+                )
                 sent_message = await send_service._send_to_target_with_message(
                     message_sequence=reply_sequence,
                     stream_id=tool_ctx.runtime.session_id,
@@ -937,7 +949,7 @@ async def _execute_reply(
                     typing=index > 0,
                     sync_to_maisaka_history=True,
                     maisaka_source_kind="guided_reply",
-                    raise_on_hook_abort=not attachment_only,
+                    raise_on_hook_abort=not (attachment_only or optional_emoji),
                 )
                 if sent_message is None:
                     send_results.append(
@@ -956,9 +968,22 @@ async def _execute_reply(
                             if part.format_name in attachment_types
                         ] or ["附件"])
                         continue
+                    if optional_emoji:
+                        logger.warning(f"{tool_ctx.runtime.log_prefix} 正文已送达，独立表情发送失败: index={index}")
+                        continue
                     sent = False
                     break
                 sent = True
+                if supplement is None and not body_delivered and isinstance(sent_message, SessionMessage):
+                    body_delivered = any(
+                        isinstance(part, TextComponent) and part.text.strip()
+                        or isinstance(part, VoiceComponent) and voice_mode != "with_text"
+                        for part in sent_message.raw_message.components
+                    )
+                if isinstance(sent_message, SessionMessage) and any(
+                    isinstance(component, EmojiComponent) for component in sent_message.raw_message.components
+                ):
+                    record_reply_emoji_sent(tool_ctx.runtime.session_id)
                 sent_message_id = sent_message.message_id.strip()
                 if sent_message_id:
                     sent_message_ids.append(sent_message_id)
