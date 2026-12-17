@@ -207,6 +207,14 @@ async def build_person_profile_injection_messages(
     if not integration_config.enable_person_profile_injection:
         return []
 
+    strict = integration_config.strict_session_scope
+    session_id = anchor_message.session_id
+    if strict:
+        if not session_id:
+            logger.debug("严格会话画像注入已跳过：锚点消息没有会话 ID")
+            return []
+        pending_messages = [message for message in pending_messages or () if message.session_id == session_id]
+
     candidates = collect_person_profile_candidates(
         anchor_message,
         pending_messages,
@@ -219,8 +227,21 @@ async def build_person_profile_injection_messages(
         str(message.processed_plain_text or "").strip()
         for message in [anchor_message, *(pending_messages or ())]
         if str(message.processed_plain_text or "").strip()
-    )[:1000]
+    )[:1000] if not strict else ""
+
     async def query_candidate(candidate: PersonProfileCandidate) -> str:
+        if strict:
+            if not candidate.user_id:
+                logger.debug("严格会话画像注入已跳过候选：缺少平台用户 ID")
+                return ""
+            profile = await memory_service.get_person_profile(
+                candidate.person_id, chat_id=session_id, limit=PROFILE_QUERY_LIMIT, require_session_scope=True,
+            )
+            if not profile.summary.strip():
+                return ""
+            display_name = _candidate_name(candidate.person_name, candidate.user_id, candidate.person_id)
+            return _format_profile_person_block(display_name, profile.summary)
+
         try:
             payload = await memory_service.profile_admin(
                 action="query",

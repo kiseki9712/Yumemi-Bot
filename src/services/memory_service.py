@@ -383,15 +383,33 @@ class MemoryService:
             logger.warning(f"长期记忆写入文本失败: {exc}")
             return MemoryWriteResult(success=False, detail=str(exc))
 
-    async def get_person_profile(self, person_id: str, *, chat_id: str = "", limit: int = 10) -> PersonProfileResult:
+    async def get_person_profile(
+        self, person_id: str, *, chat_id: str = "", limit: int = 10, require_session_scope: bool = False,
+    ) -> PersonProfileResult:
+        """Read MaiBot's host profile, optionally requiring its scoped response."""
         clean_person_id = str(person_id or "").strip()
         if not clean_person_id:
+            return PersonProfileResult()
+        if require_session_scope and not chat_id.strip():
+            logger.debug("严格会话画像已跳过：缺少会话 ID")
             return PersonProfileResult()
         try:
             payload = await self._invoke(
                 "get_person_profile",
                 {"person_id": clean_person_id, "chat_id": chat_id, "limit": max(1, int(limit))},
             )
+            if require_session_scope:
+                # The host's strict route supplies this marker. The direct SDK
+                # profile tool ignores chat_id and returns an unscoped snapshot.
+                if not isinstance(payload, dict) or payload.get("success") is not True:
+                    logger.debug("严格会话画像已跳过：宿主未返回成功结果")
+                    return PersonProfileResult()
+                if payload.get("profile_source") != "current_session":
+                    logger.warning("严格会话画像已拒绝：宿主未确认画像来自当前会话")
+                    return PersonProfileResult()
+                if payload.get("person_id") != clean_person_id:
+                    logger.warning("严格会话画像已拒绝：宿主返回的人物与请求不一致")
+                    return PersonProfileResult()
             return self._coerce_profile_result(payload)
         except Exception as exc:
             logger.warning(f"获取人物画像失败: {exc}")
