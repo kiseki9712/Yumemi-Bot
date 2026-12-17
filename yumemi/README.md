@@ -1,48 +1,55 @@
 # Yumemi Bot
 
+[中文部署指南（仓库首页）](../README.md#部署)
+
 ## 本次同步
 
-- [星图与核对星名](plugins/yumemi_star_atlas/README.md) · 查看星图，核对星体名称。
+- [星图与核对星名](plugins/yumemi_star_atlas/README.md) · 查看星图，核对星体名称。插件包随附的 `assets/` 包含卡池和 106 张配图，安装时一并复制即可使用。若检出的版本缺少配图，按插件说明导入有权使用的素材。
 - [群头衔](plugins/yumemi_group_titles/README.md) · 查询 QQ 群成员的专属头衔和群等级。
 - **表情选择与冷却** · 表情终选时，`fast_model` 会收到回复正文、目标消息片段和候选表情标签。回复成功发送表情后，同一会话暂停自动配图 90 秒。
 - **FAISS 中文路径** · 修复 Windows 下中文路径中的索引读写问题。
 - [Windows 快捷启动与重连](ops/README.md)
 
-Yumemi Bot uses the MaiBot v1.4.10 host and its existing chat, memory, image, and tool systems. The deployment scripts keep the runtime workspace under `.yumemi-runtime` and the model credentials in environment variables.
+Yumemi Bot uses the MaiBot v1.4.10 host and its existing chat, memory, image, and tool systems. The deployment scripts keep the runtime workspace and host model catalog under `.yumemi-runtime`. The model installer reads credentials from the process environment and writes them to that Git-ignored catalog.
 
 ## Install and initialize
 
-Run these commands in PowerShell from the MaiBot repository root.
+On Windows x64, open PowerShell at the repository root with Git on PATH. `Install` requires at least 6 GiB of free space and installs uv 0.13.14 and Python 3.13.18. Set `DEEPSEEK_API_KEY` and `DASHSCOPE_API_KEY` in the same PowerShell session before the second command.
 
 ```powershell
 .\yumemi\ops\deploy.ps1 Install
 .\yumemi\ops\deploy.ps1 Init -Workspace workspace -Port 18001 -ApplyModels
 ```
 
-Before `Init -ApplyModels`, set `DEEPSEEK_API_KEY` and `DASHSCOPE_API_KEY` in the process environment. MaiBot reads DeepSeek credentials for chat and web search, and DashScope credentials for `text-embedding-v4`. The installer does not copy credential values into the repository.
+The model overlay uses `deepseek-flash` for both chat aliases and DashScope's `text-embedding-v4` for embeddings. DeepSeek chat and web search share `DEEPSEEK_API_KEY`. On an already configured instance, `Init -ApplyModels` selects the overlay model lists and fills in missing task settings. Existing task settings such as `max_tokens` and `hard_timeout` are retained.
 
-To inspect the model configuration plan without changing it, omit `-ApplyModels` and review the reported missing environment variable names. Set credentials before applying the model overlay.
+Omitting `-ApplyModels` still initializes the instance, applies the persona, and installs SnowLuma. It prints whether the credentials are present and skips the model overlay. To preview the model changes after initialization, run the model installer with `--select` and omit `--apply`. Replace `INSTANCE_ID` with the directory name under `.yumemi-runtime/workspace/bots/`.
+
+```powershell
+.\.yumemi-runtime\venv\Scripts\python.exe -B yumemi\config\install.py --host-dir .yumemi-runtime\workspace\host --instance-dir .yumemi-runtime\workspace\bots\INSTANCE_ID --select
+```
+
+The instance plugin directory is `.yumemi-runtime/<workspace>/bots/<instance-id>/plugins/`. `Init` installs SnowLuma there. Install the [star atlas](plugins/yumemi_star_atlas/README.md) and [group titles](plugins/yumemi_group_titles/README.md) separately by following their plugin instructions.
 
 ## Connect QQ through OneBot
 
-The initialized bot includes the pinned MaiBot SnowLuma OneBot adapter. In NapCat, create a OneBot V11 forward WebSocket server listening on `127.0.0.1:3001`. In the bot's `plugins/MaiBot-SnowLuma-Adapter/config.toml`, keep the client host and port aligned with NapCat. If you enable token authentication, set the same token in NapCat and the adapter's `[client].token` field. Keep the endpoint on loopback. Then sign in to the QQ account in NapCat using its normal QR login flow.
-
-`InstallNapCat` stages the pinned Windows Node package. It does not launch NapCat or perform QQ login.
+`InstallNapCat` stages the pinned NapCat 4.18.42 Windows Node package and requires at least 4 GiB of free space. With a supported local QQ installation, launch it from the repository root.
 
 ```powershell
-.\yumemi\ops\deploy.ps1 InstallNapCat -Workspace workspace -Port 18001
+.\yumemi\ops\deploy.ps1 InstallNapCat -Workspace workspace
+.\.yumemi-runtime\napcat-4.18.42\napcat.bat
 ```
 
-After staging, launch `\.yumemi-runtime\napcat-4.18.42\napcat.bat` from PowerShell. NapCat needs a supported local QQ installation. Complete its first-run setup and QR login, then leave NapCat running while MaiBot is online.
+Complete first-run setup and QR login in NapCat. Create a OneBot V11 forward WebSocket server on `127.0.0.1:3001` and leave NapCat running. The adapter's `config.toml` is in the instance's `plugins/MaiBot-SnowLuma-Adapter/` directory. Keep its client endpoint on loopback and match the OneBot port and any token configured in NapCat. NapCat's own WebUI uses a separate port.
 
 After NapCat has connected, start and inspect MaiBot.
 
 ```powershell
-.\yumemi\ops\deploy.ps1 Start -Workspace workspace -Port 18001
-.\yumemi\ops\deploy.ps1 Status -Workspace workspace -Port 18001
+.\yumemi\ops\deploy.ps1 Start -Workspace workspace
+.\yumemi\ops\deploy.ps1 Status -Workspace workspace
 ```
 
-The adapter policy starts with group and private messages blocked. Review the bot instance's `config/adapter_policy.toml` and allow only the test group and private accounts intended for validation before using it.
+The MaiBot WebUI port is saved during the first `Init` and defaults to `18001`. `Start` uses the saved port. Keep both default actions in the instance's `config/adapter_policy.toml` set to `block` and add allow rules for the intended test group and private accounts. A `running` status confirms the bot process is running. Use the [reconnection guide](ops/README.md) to check the OneBot connection.
 
 ## Memory scope
 
@@ -54,7 +61,7 @@ Run offline configuration checks before connecting an account.
 
 ```powershell
 .\.yumemi-runtime\venv\Scripts\python.exe -B yumemi\config\probe.py --smoke
-.\.yumemi-runtime\venv\Scripts\python.exe -B -m yumemi.persona.smoke --instance-dir .yumemi-runtime\workspace\bots\<instance-id> --host-dir .yumemi-runtime\workspace\host
+.\.yumemi-runtime\venv\Scripts\python.exe -B -m yumemi.persona.smoke --instance-dir .yumemi-runtime\workspace\bots\INSTANCE_ID --host-dir .yumemi-runtime\workspace\host
 .\.yumemi-runtime\venv\Scripts\python.exe -B -m yumemi.qa.replay offline --out .yumemi-runtime\evidence\offline.jsonl
 .\yumemi\ops\deploy.ps1 Smoke -Workspace workspace -Port 18001
 ```

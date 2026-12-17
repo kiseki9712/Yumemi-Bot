@@ -5,21 +5,22 @@
 ## 安装和导入卡池
 
 1. 使用 MaiBot 1.4.10、插件 SDK 2.24.0 和 Pillow 12.3.0 或更新版本。QQ 适配器须支持结构化 @ 和发图。
-2. 将本目录的 `_manifest.json`、顶层 Python 文件（import_assets.py 可留在发布目录）、`star_names.json` 和 `fonts/` 复制到**目标实例**的第三方插件目录 `plugins/yumemi_star_atlas/`。同一实例安装一份 `yumemi.star-atlas`。开发仓库可独立维护，本项目的 `yumemi/plugins/` 目录存放源码快照。
-3. 按下文导入完整卡池。只想试装时，在安装目录建立 `assets/`，将 [示例卡池](examples/catalog.json) 复制为 `assets/catalog.json`，把一张自备图片保存为 `assets/my-image.jpg`。然后按需增添卡片和配图。插件加载时检查目录及图片，至少需要一张有效卡片。
-4. 在目标宿主加载或重载插件，用真实 @ 试一次抽卡和图鉴。插件遵守宿主的 `disabled_commands`（`yumemi.star-atlas.draw`、`yumemi.star-atlas.album`）和使用权限，以及适配器的群收发策略。
+2. 将本目录的 `_manifest.json`、`__init__.py`、`plugin.py`、`lookup.py`、`render.py`、`storage.py`、`star_names.json`、`fonts/` 和 `assets/` 复制到目标实例的第三方插件目录 `plugins/yumemi_star_atlas/`。同一实例安装一份 `yumemi.star-atlas`。
+3. 在目标宿主加载或重载插件，用真实 @ 试一次抽卡和图鉴。随附卡池和 106 张图像可以直接使用。插件遵守宿主的 `disabled_commands`（`yumemi.star-atlas.draw`、`yumemi.star-atlas.album`）和使用权限，以及适配器的群收发策略。
 
-### 用原素材包恢复 106 张卡
+### 随附卡池与图像权利
 
-随附的 [完整卡池目录](catalog.json) 含 100 张常规卡和 6 张隐藏卡，沿用原卡号和图片文件名。讲解采用基于卡池事实重新撰写的简述，来源和图像署名保留在对应卡片中。
+[随附卡池](assets/catalog.json) 包含 100 张常规卡和 6 张隐藏卡。每张卡的图像署名和来源页面分别记录在 `credit`、`source` 字段中。常规卡来源见对应天文机构页面，隐藏卡涉及 VISUAL ARTS / Key。第三方图片仍受各自的权利和使用条款约束，随附图片也不授予将图片另行转载、改作或商用的权限。进行这些操作前请逐图核对来源的条款及所需授权。字体许可见 [SIL OFL 1.1](fonts/OFL.txt)。
 
-如已持有可在目标实例使用的原素材 ZIP，从本目录执行下列命令，将两个示例路径换成你自己的路径。请在首次加载插件前运行，或在升级时先停止目标 worker 并备份、移开该插件已有的 assets 目录。
+### 从原素材包恢复或替换卡池
+
+随附的 106 张图像与原素材 ZIP 的对应条目逐字节一致，保留了原始嵌入元数据。若你持有可在目标实例使用的原 ZIP，也可用导入器恢复同一套原图和公开卡池目录。请在首次加载前操作，或在升级时先停止目标 worker 并备份、移开目标插件已有的 `assets/`。
 
 ```sh
 python import_assets.py "/path/to/original-atlas.zip" "/path/to/instance/plugins/yumemi_star_atlas"
 ```
 
-导入器读取 ZIP 中的 `sky/` 与 `planetarian/`，检查卡池要求的 106 个条目，将图像平铺到目标 `assets/`，并安装公开的 `assets/catalog.json`。原 ZIP 里的索引与网页无需导入。也可手动将这两个目录内的图像平铺，再将随附的 `catalog.json` 放入同一个 `assets/`，保留文件名。`catalog.json` 中的 `image` 字段可用来给自备替换图对照命名。
+导入器从本目录的 [恢复用卡池目录](catalog.json) 读取卡号和文件名，检查 ZIP 中的 `sky/` 与 `planetarian/`，将图像平铺到目标 `assets/` 并写入目录文件。也可按 `image` 字段为自备图片命名，或从 [示例卡池](examples/catalog.json) 开始自定义卡池。
 
 卡池是 JSON 对象数组。每项必填 `id`、`title`、`image`、`description`（非空字符串）及 `hidden`（布尔值）。`image` 是 `assets/` 中的单个文件名，例如 JPEG 或 PNG。可选字段包括文字型 `type`、`constellation`、`credit`、`source` 和数值型 `distance_ly`。自定义卡建议使用 `my-card-001` 一类的 ID。插件对部分真实梅西耶、考德威尔编号附带查证别名，使用这些编号时应对应正确的天体。
 

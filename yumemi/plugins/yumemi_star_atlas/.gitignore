@@ -1,7 +1,10 @@
 __pycache__/
 .pytest_cache/
 .venv/
-/assets/
+/assets/*
+!/assets/catalog.json
+!/assets/*.jpg
+!/assets/*.png
 /config.toml
 /data/
 /temp/
